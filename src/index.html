@@ -2,20 +2,26 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>IRON TIDE 2D V3.6.1  •  태그 • 8강 토너먼트</title>
+<title>IRON TIDE 2D V3.6.5  •  태그 • 8강 토너먼트</title>
 <meta name="theme-color" content="#0d0a17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IRON TIDE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+@WEB_APP@
 <style>
 @font-face{font-family:TideDisplay;src:url("@TYPE@") format("woff2");font-display:swap}
 @font-face{font-family:TideKR;src:url("@KOREAN@") format("woff2");font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
 :root{color-scheme:dark;--y:#ffd667;--p:#ff72d8;--bg:#0d0a17;--tw:100vw;--vh:100vh;--dw:100vw;--dh:100vh}
+html{overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;overflow:hidden;background:var(--bg);color:#fff6e0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif}
-body,main{min-height:0;overscroll-behavior:none}
+html,body{width:100%;height:100%;overscroll-behavior:none}
+body,main{min-height:0}
 main>*{flex-shrink:0}
 #mobileOptions{height:62px;padding:15px 2% 2px;display:flex;gap:7px;width:91%;max-width:600px}
 #mobileOptions button{font:17px TideKR,sans-serif;flex:1;background:#171323;color:#fff2de;border:1px solid #938b94;transform:skew(-7deg)}
 #mobileOptions button[aria-pressed=true]{color:#ffdd73;border-color:var(--y);background:#423228}
-main{height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse at 50% 35%,#30213a 0,#100d1d 55%,#070610 100%)}
+#screen{position:absolute;top:var(--screen-top,0px);left:var(--screen-left,0px);width:var(--screen-width,100%);height:100vh;height:var(--screen-height,100dvh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:radial-gradient(ellipse at 50% 35%,#30213a 0,#100d1d 55%,#070610 100%)}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;touch-action:none;padding:0}
 button:focus-visible,button:focus-visible .hot{outline:3px solid var(--y);outline-offset:0}
 #arena{position:relative;width:var(--dw);height:var(--dh);flex-shrink:0;overflow:hidden;box-shadow:0 4px 50px #03020a9e}
@@ -56,32 +62,107 @@ canvas,#targets{width:100%;height:100%;position:absolute;inset:0;display:block}
  #bar nav{gap:5px}#bar button{padding:0 6px}
  #brief{display:none}
 }
-@media (orientation:portrait){
- #bar{height:48px;width:100%;font-size:clamp(12px,3.3vw,16px)}
-}
+
 #touchDraft{width:min(96%,540px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 0}
 #touchDraft button{border:1px solid var(--accent);border-left-width:4px;font:19px TideKR,sans-serif;text-align:right;position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 9px;height:clamp(39px,6.6dvh,54px);background:#181323}
 #touchDraft button:active{background:#3e3259}
 #touchDraft small{font:13px TideKR,sans-serif;color:var(--accent)}
 #touchDraft b{font-weight:400}
 #touchDraft b::after{content:" ›";color:var(--accent);font-weight:900}
-@media(orientation:portrait) and (max-height:690px){#touchDraft{gap:3px}#touchDraft button{height:35px}#mobileStart{margin-top:7px;height:40px}}
+
 #mobileStart:active,#mobileOptions button:active,#bar button:active{filter:brightness(1.35);transform:translateY(2px)}
 /* The controls occupy their own space, outside the 16:9 playfield. */
 body{-webkit-touch-callout:none}
-#screen{position:relative;--rail:clamp(145px,19vw,238px);--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px)}
-#pad{display:flex;justify-content:center;width:min(100%,1120px);gap:clamp(6px,1vw,18px);height:clamp(144px,31dvh,255px);padding:8px 8px 12px}
+#pad{
+ position:absolute;bottom:0;left:0;right:0;z-index:2;display:flex;
+ gap:8px;justify-content:center;height:clamp(125px,38%,210px);padding:7px 9px 10px;
+ opacity:var(--controls-opacity,.58);pointer-events:none
+}
+#pad :is(button,.stick){pointer-events:auto}
+body.preview-pad #pad :is(button,.stick){pointer-events:none}
+body:not(.dual) #pad .steer{width:min(42%,250px)}
+body:not(.dual) #pad .offense{width:min(43%,270px)}
+body:not(.dual) #pad .steering{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 32%}
+body:not(.dual) #pad .assist{flex-direction:row;width:100%}
+body:not(.dual) #pad .assist button{width:100%;height:100%}
+#arena{container-type:size}
+#gameTools{
+ position:absolute;z-index:3;right:9px;top:8px;
+ display:flex;gap:6px;white-space:nowrap
+}
+#gameTools button{
+ width:42px;height:38px;border-radius:9px;background:#120e1ddd;
+ border:1px solid #a392b3a6;color:#fff5df;font:700 19px/1 system-ui
+}
+#padSettings,#fullscreenHelp{
+ position:absolute;inset:0;z-index:4;display:grid;place-items:center;
+ padding:10px;background:#08061172;overflow:auto;touch-action:pan-y
+}
+#fullscreenHelp{z-index:6}
+#padSettingsCard,#fullscreenCard{
+ width:min(100%,440px);padding:14px 16px;border-radius:12px;border:1px solid #746382;
+ background:#191224fa;box-shadow:0 8px 28px #09051180
+}
+#fullscreenCard h2{font:21px TideKR,sans-serif;margin:0 0 6px}
+#fullscreenCard p{font:14px/1.55 system-ui;margin:0 0 8px;word-break:keep-all}
+#fullscreenCard button,#fullscreenCard a{display:inline-grid;place-items:center;min-height:40px;padding:5px 10px;border:1px solid #7e6e8c;border-radius:7px;font:15px TideKR,sans-serif;color:#fff5df;text-decoration:none}
+#fullscreenCard a{margin-right:7px}
+#pauseTitle{font:21px TideKR,sans-serif;margin:0 0 9px}
+#pauseActions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px
+}
+#pauseActions button{min-height:38px;border:1px solid #7e6e8c;border-radius:7px;font:15px TideKR,sans-serif}
+#pauseActions [data-ui=quickMenu]{background:var(--y);color:#17111c;border-color:var(--y)}
+#trainingActions{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px
+}
+#trainingActions button{min-height:34px;border:1px solid #746382;border-radius:6px;font:12px TideKR,sans-serif}
+#padSettingsLabel{display:flex;align-items:center;justify-content:space-between;font:18px TideKR,sans-serif}
+#padOpacityValue{color:var(--y);font:bold 16px system-ui}
+#padOpacity{display:block;width:100%;height:38px;margin:0;accent-color:var(--y);touch-action:none;cursor:ew-resize}
+#opacityActions{display:flex;justify-content:flex-end}
+#padOpacityReset{min-height:25px;padding:0 6px;color:#e6cfed;font:13px system-ui;text-decoration:underline}
+body.landscape-game #screen{padding:0;justify-content:flex-start}
+body.landscape-game #arena{
+ --safe-l:calc(env(safe-area-inset-left,0px) + 10px);
+ --safe-r:calc(env(safe-area-inset-right,0px) + 10px);
+ --safe-t:env(safe-area-inset-top,0px);
+ --safe-b:env(safe-area-inset-bottom,0px)
+}
+body.landscape-game #gameTools{top:calc(var(--safe-t) + 4px);right:var(--safe-r)}
+body.landscape-game #gameTools button{height:34px;width:39px}
+body.landscape-game #pad{
+ left:var(--safe-l);right:var(--safe-r);bottom:var(--safe-b);
+ height:clamp(101px,29%,153px);padding:3px 0 6px
+}
+body.landscape-game:not(.dual) #pad .steer{width:min(28%,196px)}
+body.landscape-game:not(.dual) #pad .offense{width:min(34%,244px)}
+body.landscape-game:not(.dual) #pad .steering{grid-template-columns:minmax(0,1fr) 39%;grid-template-rows:minmax(0,1fr)}
+body.landscape-game:not(.dual) #pad .assist{flex-direction:column-reverse}
+body.landscape-game:not(.dual) #pad .assist button{height:calc(50% - var(--gap)/2)}
+body.landscape-game #pad button{font-size:clamp(11px,4cqh,18px);padding:0}
+body.landscape-game #pad button.long{font-size:clamp(10px,3.55cqh,16px)}
+body.landscape-game #padSettings,body.landscape-game #fullscreenHelp{
+ padding:calc(var(--safe-t) + 8px) var(--safe-r) calc(var(--safe-b) + 8px) var(--safe-l)
+}
+body.landscape-game #fullscreenCorner{display:none}
+#fullscreenCorner{
+ position:absolute;z-index:3;right:8px;bottom:7px;width:42px;height:36px;
+ border:1px solid #746382;border-radius:8px;background:#120e1deb;font:700 17px system-ui
+}
+#bar nav{max-width:100%;flex-wrap:wrap}
+body.touching #fullscreenCorner,body.preview-pad #fullscreenCorner{display:none}
+@container (height < 285px){
+ #padSettingsCard,#fullscreenCard{padding:7px 10px}
+ #pauseTitle{font-size:17px;margin-bottom:4px}
+ #padSettingsLabel{font-size:15px}
+ #padOpacity{height:27px}
+ #pauseActions{margin-top:4px;gap:4px}
+ #pauseActions button{min-height:32px;font-size:14px}
+}
 #pad .deck{--accent:#44f6f4;--gap:clamp(4px,.62vw,8px);color:#fff4de;display:flex;align-items:stretch;justify-content:space-between;flex:1;min-width:0;gap:var(--gap);container-type:size}
 .deck .steer,.deck .offense{display:flex;flex-direction:column;gap:var(--gap);width:min(46%,340px);min-width:0}
 .deck .steer{width:min(48%,333px)}
-.pilot,.power{display:flex;height:clamp(15px,11cqh,24px);font:16px/1 TideDisplay,Impact,sans-serif;font-size:clamp(15px,12cqh,23px);font-style:italic;letter-spacing:.05em;align-items:center;gap:7px}
-.pilot b{color:var(--accent);font-weight:400}
-.pilot strong{font-weight:400}
-.pilot i,.power i{flex:1;background:linear-gradient(110deg,var(--accent),transparent 99%);height:2px;position:relative}
-.pilot i:before{content:"";display:block;position:absolute;height:7px;width:14px;top:-3px;left:2px;transform:skew(-27deg);background:repeating-linear-gradient(to right,var(--accent) 0 3px,transparent 3px 5px)}
-.power{font-size:clamp(13px,10cqh,19px);letter-spacing:.04em}
-.power b{color:#ffda76;min-width:1.4em;text-align:right;font-weight:400}
-.power i{transform:skewX(-18deg);height:7px;border:1px solid #938797;background:linear-gradient(to right,var(--accent),var(--light)) left /var(--amount,0%) 100% no-repeat,#292434}
 #pad .steering,#pad .hits{flex:1;min-height:0;display:grid;gap:var(--gap)}
 #pad .steering{grid-template-columns:minmax(0,1fr) 31%;align-items:center}
 #pad .assist{display:flex;flex-direction:column-reverse;gap:var(--gap);height:100%;justify-content:center}
@@ -110,12 +191,18 @@ body{-webkit-touch-callout:none}
 }
 #pad button.long{font-size:clamp(11px,min(3.4cqw,10cqh),18px);letter-spacing:-.045em}
 #pad .assist button{height:calc(50% - var(--gap)/2)}
-#pad button[data-cmd=tag]{background:linear-gradient(#f9e7b9,#c5ad89);color:#14101c;border-color:#ffeed3}
+#pad button[data-cmd=tag]{background:#352e3e;color:#f8eccf;border-color:#9e8eab}
 #pad button[data-cmd=g]{color:#e2dafa;background:linear-gradient(#4d4861,#2b263e);border-color:#807793}
 #pad button:is([data-cmd=y],[data-cmd=t],[data-cmd=u]){color:#e5daff;background:linear-gradient(160deg,#393459,#242038);border-color:#74669c}
 #pad button:is([data-cmd=j],[data-cmd=k]){border-color:var(--accent);background:linear-gradient(165deg,var(--shade),#211429);text-shadow:0 1px 2px #130a24}
-#pad button[data-cmd=auto]{border-color:#fff2cf;background:linear-gradient(#fff6df,#eadfc4);color:#141221}
-#pad button[data-cmd=i]{color:#ffde86;background:linear-gradient(#623c2a,#39201f);border-color:#ba753d}
+#pad button[data-cmd=auto]{border-color:#d0bb83;background:#3b3024;color:#fff0c8}
+#pad button[data-cmd=i]{color:#ffedb3;background:#392c27;border-color:#a98553}
+#pad button[data-cmd=i]::after,#pad button.spent:is([data-cmd=y],[data-cmd=t])::after{
+ content:"";position:absolute;bottom:2px;left:6px;right:6px;height:3px;border-radius:4px;
+ background:linear-gradient(to right,#ffe077 var(--charge,var(--cooldown,0%)),#c4b4d23d 0)
+}
+#pad button.ready[data-cmd=i]::after{background:#603d1d}
+#pad button:is(.loaded,.ready,.link,.chain){text-shadow:none}
 #pad button.spent{opacity:.64}
 #pad button:is(.loaded,.ready,.link,.chain){background:linear-gradient(#fff29c,#ffb842);color:#21121b;border-color:white;box-shadow:0 0 13px #f7a91b60,inset 0 -3px #92571d52}
 #pad button.link{background:#fffbd3;box-shadow:0 0 14px #ffc637;outline:2px solid #ffc637}
@@ -138,38 +225,51 @@ body.touching #simple{display:none}
 #tip{max-width:96%;word-break:keep-all;text-wrap:balance}
 body[data-theme="1"]{--y:#53f5ff}
 body[data-theme="2"]{--y:#fff1d6}
-body.dual #pad{width:min(100%,1500px);height:clamp(130px,36dvh,257px)}
+body.dual #pad{height:clamp(113px,40%,184px)}
+body.dual.landscape-game #pad{height:clamp(104px,31%,154px)}
 body.dual .deck+.deck{border-left:1px solid #514763;padding-left:clamp(5px,1.1vw,14px)}
-@media(orientation:portrait){
- #bar nav{gap:0;max-width:100%}
- #bar button{height:92%;padding:0 5px}
- #bar #padBtn{padding:0 6px}
- #bar #simple{padding:2px 4px!important}
- #pad{height:clamp(168px,30dvh,260px);padding-inline:7px;max-width:780px}
- body.dual #pad{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:100%;gap:12px;height:clamp(278px,46dvh,486px)}
- body.dual .deck+.deck{border:0;padding-left:0}
- body.dual #tip{display:none}
- #tip{padding:10px 0}
- #mobileOptions{height:auto;width:min(96%,540px);margin-top:7px}
- #mobileStart{margin-top:11px}
+body.portrait #screen{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + clamp(8px,2.5dvh,20px))}
+body.portrait #bar{height:46px;width:min(100%,620px);justify-content:center;font-size:13px}
+body.portrait #brief{display:none}
+body.portrait #bar nav{gap:0;max-width:100%;justify-content:center}
+body.portrait #bar button{height:92%;padding:0 7px}
+body.portrait #bar #padBtn{padding:0 8px}
+body.portrait #bar #simple{display:none}
+body.portrait #bar:has(#padSettingsBtn:not([hidden])) #fx{display:none}
+body.portrait #pad{height:clamp(131px,27%,196px)}
+body.portrait #gameTools{top:5px;bottom:auto}
+body.portrait #padSettings{place-items:start center;padding-top:18%}
+body.portrait.touching #screen,body.portrait.preview-pad #screen{padding-top:env(safe-area-inset-top,0px)}
+
+body.portrait.dual #pad{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:100%;gap:5px;height:clamp(168px,39%,274px)}
+body.portrait.dual .deck+.deck{border:0;padding-left:0}
+body.portrait #tip{width:min(100%,620px);padding:7px 12px}
+body.portrait #mobileOptions{height:auto;width:min(96%,540px);margin-top:7px}
+body.portrait #mobileStart{margin:10px 0 3px;width:min(94%,540px);height:48px;transform:none;border-radius:8px}
+body.portrait.short #bar{height:38px}
+body.portrait.short #tip{display:none}
+body.portrait.short #touchDraft{gap:4px;margin-top:5px}
+body.portrait.short #touchDraft button{height:31px}
+body.portrait.short #mobileOptions button{min-height:31px}
+body.portrait.short #mobileStart{height:40px;margin-block:6px 2px;font-size:19px}
+#results{
+ width:min(calc(100% - 20px),540px);margin:10px 0 0;padding:14px;
+ display:grid;gap:5px;text-align:center;border:1px solid #5f506b;border-top:3px solid var(--y);
+ border-radius:12px;background:linear-gradient(145deg,#231b31,#100d1b);
 }
-@media(max-width:390px){
- #bar nav{font-size:11px}
- #bar #fx,#bar #simple{display:none}
-}
-@media(max-width:350px),(max-height:640px) and (orientation:portrait){
- #bar{height:37px}
- #touchDraft{margin-top:4px}
- #mobileOptions{margin-top:3px}
- #mobileOptions button{min-height:31px}
- #tip{font-size:12px;padding:6px 0}
-}
+#resultWinner{margin:0;color:var(--y);font:italic clamp(26px,7vw,45px)/1.05 TideDisplay,Impact,sans-serif;overflow-wrap:anywhere}
+#resultScore{font:clamp(32px,8vw,56px)/1 TideDisplay,Impact,sans-serif;letter-spacing:.09em;color:#fff}
+#resultCombo{color:#e4d9e6;font-size:13px;line-height:1.35}
+#resultActions{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px;margin-top:7px}
+#resultActions button{min-height:46px;padding:6px;border-radius:7px;border:1px solid #695c75;font:17px/1.2 TideKR,sans-serif}
+#resultActions button:first-child{border-color:var(--y);background:var(--y);color:#17111c}
+body.portrait.short #results{margin-top:7px;padding:10px;gap:3px}
+body.portrait.short #resultActions{margin-top:4px}
+body.portrait.short #resultActions button{min-height:42px}
 @media(orientation:landscape) and (max-height:550px){
  #bar{height:36px}
- #pad{padding:4px 6px 9px;height:clamp(129px,39dvh,178px)}
- body.dual #pad{height:clamp(137px,40dvh,178px);gap:6px}
- body.dual #bar{height:30px}
- body.dual #bar nav{height:100%}
+ #pad{padding:4px 7px 6px}
+
 }
 @container (width < 490px) and (height > 152px){
  #pad .steer{width:39%}
@@ -186,37 +286,11 @@ body.dual .deck+.deck{border-left:1px solid #514763;padding-left:clamp(5px,1.1vw
  #pad button.long{font-size:clamp(10px,3.4cqw,13px)}
 }
 @container (width < 346px){
- #pad .pilot,#pad .power{height:12px;font-size:12px}
  #pad button{font-size:clamp(11px,3.7cqw,13px)}
  #pad button.long{font-size:clamp(10px,3.3cqw,13px)}
 }
-body.wings #pad{position:absolute;inset:env(safe-area-inset-top) var(--safeR) calc(env(safe-area-inset-bottom) + 36px) var(--safeL);width:auto;height:auto;padding:0;pointer-events:none;align-items:center;justify-content:center}
-body.wings .deck{flex:none;width:100%;max-width:calc(var(--dw) + 2 * var(--rail));height:min(100%,260px,34vw)}
-body.wings .deck :is(.steer,.offense){width:var(--rail);pointer-events:auto;padding:4px 6px 6px}
-body.wings #pad .steering{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) 26%;align-items:center;justify-items:center}
-body.wings #pad .assist{flex-direction:row;width:100%}
-body.wings #pad .assist button{width:100%;height:100%}
-body.wings #pad button{font-size:clamp(13px,1.85vw,20px)}
-body.wings #pad button.long{font-size:clamp(10px,1.48vw,18px)}
-body.wings #bar{height:36px}
-@media(orientation:landscape) and (max-width:735px){
- body.wings #pad button{font-size:12px;letter-spacing:-.04em}
- body.wings #pad button.long{font-size:10px;letter-spacing:-.065em}
- #bar #fx{display:none}
-}
-@media(orientation:landscape) and (min-width:1050px) and (min-height:690px){
- body.wings .deck{height:min(100%,36vw,352px)}
-}
-@media(orientation:portrait) and (max-height:540px){
- #tip{display:none}
- #touchDraft button{height:31px}
- #mobileOptions button{min-height:28px}
- body.dual #pad{height:54dvh}
-}
-body.wings #bar nav{gap:6px}
-@media(orientation:landscape) and (max-height:330px){
- body.wings .deck{height:96%}
- body.wings #bar{height:32px}
+@container (height < 250px){
+ #gameTools button{height:32px}
 }
 </style>
 </head>
@@ -224,8 +298,42 @@ body.wings #bar nav{gap:6px}
 <section id="arena" aria-label="아이언 타이드 2D">
 <canvas id="fight" width="1280" height="720" aria-label="아이언 타이드 2D 대전"></canvas>
 <div id="targets" role="group" aria-label="게임 메뉴"></div>
+<div id="pad" role="group" hidden aria-label="터치 조작"></div>
+<div id="gameTools" hidden>
+ <button type="button" id="matchMenu" data-ui="quickMenu" aria-label="경기 메뉴">☰</button>
+</div>
+<button type="button" id="fullscreenCorner" data-ui="wide" aria-label="전체 화면" hidden>⛶</button>
+<section id="padSettings" hidden aria-labelledby="pauseTitle">
+ <div id="padSettingsCard">
+  <h2 id="pauseTitle">경기 메뉴</h2>
+  <div id="opacityControls">
+   <label id="padSettingsLabel" for="padOpacity">조작부 불투명도 <output id="padOpacityValue" for="padOpacity">58%</output></label>
+   <input id="padOpacity" type="range" min="15" max="100" step="1" value="58" aria-label="조작부 불투명도">
+   <div id="opacityActions"><button type="button" id="padOpacityReset">기본값</button></div>
+  </div>
+  <div id="trainingActions" hidden aria-label="연습 설정">
+   <button type="button" id="trainingDummy" data-ui="dummy">상대 대기</button>
+   <button type="button" id="trainingDistance" data-ui="distance">거리 근접</button>
+   <button type="button" data-ui="reset">초기화</button>
+  </div>
+  <div id="pauseActions">
+   <button type="button" id="quickFullscreen" data-ui="wide">전체 화면</button>
+   <button type="button" id="quickTouch" data-ui="pad">터치 끔</button>
+   <button type="button" data-ui="advanced">설정·기술표</button>
+   <button type="button" data-ui="quickMenu">계속하기</button>
+  </div>
+ </div>
+</section>
+<section id="fullscreenHelp" hidden aria-labelledby="fullscreenTitle">
+ <div id="fullscreenCard">
+  <h2 id="fullscreenTitle">주소창 없이 플레이</h2>
+  <p id="fullscreenInstructions">Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.</p>
+  <a id="openWebGame" href="https://iron-tide-2d.aidopro.chatgpt.site/" hidden>웹 게임 열기</a>
+  <button type="button" data-ui="closeFullscreen">닫기</button>
+ </div>
+</section>
 <div id="loading" data-busy="no">
- <small>V 3.6.1 &nbsp; / &nbsp; TAG  /  TOURNAMENT</small>
+ <small>V 3.6.5 &nbsp; / &nbsp; TAG  /  TOURNAMENT</small>
  <b>IRON TIDE <span>2D</span></b><i></i>
  <div role="status" id="msg">@INITIAL@</div>
  <div class="actions"><button type="button" id="retryLoad" hidden>다시 시도</button><button type="button" id="cancelLoad" hidden>뒤로</button>@RESCUE@</div>
@@ -238,12 +346,21 @@ body.wings #bar nav{gap:6px}
 <button data-ui="partner1"><small>상대 동료</small><b></b></button>
 </div>
 <div id="mobileOptions" hidden aria-label="대전 종류"><button data-ui="single">일반</button><button data-ui="tag">태그</button><button data-ui="cup">8강 태그전</button><button data-ui="cpu">CPU 대전</button><button data-ui="local">2인 대전</button><button data-ui="training">연습</button><button data-ui="director">감독 모드</button></div>
-<button id="mobileStart"  data-ui="start" hidden>대전 시작</button>
-<div id="pad" role="group" hidden aria-label="터치 조작"></div>
+<button id="mobileStart" data-ui="start" hidden>대전 시작</button>
+<section id="results" hidden aria-label="경기 결과">
+ <strong id="resultWinner"></strong>
+ <div id="resultScore"></div>
+ <div id="resultCombo"></div>
+ <div id="resultActions">
+  <button type="button" id="resultNext" data-ui="again">다시 대전</button>
+  <button type="button" data-ui="title">캐릭터 선택</button>
+ </div>
+</section>
 <footer id="bar">
  <span id="brief"><kbd>ESC</kbd> 설정에서 조작과 기술표 보기</span>
  <nav>
   <button data-ui="pause" id="pause" hidden>일시정지</button>
+  <button data-ui="quickMenu" id="padSettingsBtn" hidden>터치 조작 설정</button>
   <button data-ui="pad" id="padBtn" aria-pressed="false">터치 패드</button>
   <button data-ui="mute" id="sound">소리 켬</button>
   <button data-ui="quiet" id="fx">흔들림 켬</button>

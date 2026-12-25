@@ -34,6 +34,15 @@ for(const ref of refs) {
 for (const ref of [embedded.music,...Object.values(embedded.preview), ...Object.values(embedded.small),...Object.values(embedded.sound)]) {
   assert(ref.startsWith('data:') && ref.includes(';base64,'))
 }
+const manifest=JSON.parse(read('dist/manifest.webmanifest'))
+assert.equal(manifest.display,'standalone')
+assert.equal(new URL(manifest.start_url,subfolder).href,subfolder.href)
+assert.equal(new URL(manifest.scope,subfolder).href,subfolder.href)
+assert(page.includes('rel="manifest" href="./manifest.webmanifest"'))
+for(const icon of manifest.icons){
+ assert(new URL(icon.src,subfolder).href.startsWith(subfolder.href))
+ assert(fs.statSync('dist/'+icon.src).size>0)
+}
 assert(!/<script[^>]*\bsrc=/.test(file))
 assert.equal(Object.keys(embedded.image).length,0)
 if(file!==read('index.html'))throw Error('Run npm run snapshot to refresh the offline game')

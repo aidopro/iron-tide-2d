@@ -2,17 +2,22 @@ const by=id=>document.getElementById(id),canvas=by('fight'),ctx=canvas.getContex
 const ui={format:'tag',mirror:false,reserves:['mira','ryu'],cup:null,easy:true,voices:true,director:false,speed:1,mode:'cpu',first:'sora',second:'zin',theme:0,pressed:'',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,level:1,t:0,guide:'ren',muted:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,pause:false,book:false,demo:false}
 let game=null,painter=null,ptr=0,stamp=0,delta=0,buttonCache='',padPref=matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0
 let padManual=false
+const defaultPadOpacity=58
+let padOpacity=defaultPadOpacity
+ui.padSettings=false
+ui.fullscreenHelp=false
 const roster=Tide.fighters
 try{
  const opt=JSON.parse(localStorage.getItem('tide3.prefs')||'{}')
+ if(Number.isFinite(opt.padOpacity))padOpacity=Math.round(Tide.clamp(opt.padOpacity,15,100))
  if(typeof opt.pad==='boolean'){padPref=opt.pad;padManual=true}
  if([0,1,2].includes(opt.theme))ui.theme=opt.theme
  for(const k of ['reduced','quiet','muted','voices','easy'])if(typeof opt[k]==='boolean')ui[k]=opt[k]
 }catch{}
-function prefs(){try{const {theme,quiet,reduced,muted,voices,easy}=ui;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,pad:padManual?padPref:undefined}))}catch{}}
+function prefs(){try{const {theme,quiet,reduced,muted,voices,easy}=ui;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
 const names={single:'일반전',tag:'태그전',cup:'8강 태그 토너먼트',mirror:'분신 태그 전환',swap:'태그 파트너 바꾸기',tag0:'1P 태그 Q',tag1:'2P 태그 0',next:'다음 경기',director:'감독 모드',speed:'관전 속도',voices:'캐릭터 음성',easy:'간편 조작과 기존 조작 전환',ren:'렌',tae:'태',vs_ren:'상대 렌',vs_tae:'상대 태',vs_kai:'상대 카이',vs_mira:'상대 미라',settings:'설정',skin0:'아케이드',skin1:'네온',skin2:'수묵',effects:'타격 효과 강도',quiet:'화면 흔들림',distance:'연습 거리 변경',start:'대전 시작',demo:'시범 대전',mira:'미라',kai:'카이',cpu:'CPU 대전',local:'2인 대전',training:'연습',level:'난이도',guide:'조작과 기술표',mute:'소리 전환',pause:'일시정지 및 설정',dummy:'연습 상대 바꾸기',reset:'초기화',title:'캐릭터 선택',back:'닫기',again:'다시 대전',resume:'계속하기'}
 for(let id of roster){names[id]=Tide.cast[id].name;names['vs_'+id]='상대 '+Tide.cast[id].name}
-names.partner0='1P 동료 변경';names.partner1='상대 동료 변경'
+names.wide='전체 화면';names.partner0='1P 동료 변경';names.partner1='상대 동료 변경'
 const img={},heldSources=new Map(),keysWaiting=[null,null],sfx={}
 let ac,master,tune,audioOff=false
 let waitForFight=null,attempt=0,stopped=false
@@ -55,7 +60,7 @@ function audioState(reset=false){
   if(master)master.gain.value=ui.muted?0:1
   if(!tune||audioOff)return
   if(reset){try{tune.currentTime=0}catch(e){}}
-  if(!game||ui.muted||ui.pause||ui.book||waitForFight||document.hidden||game.phase==='result')tune.pause()
+  if(!game||ui.muted||ui.pause||ui.fullscreenHelp||ui.book||waitForFight||document.hidden||game.phase==='result')tune.pause()
   else if(tune.paused){const p=tune.play();if(p&&p.catch)p.catch(()=>{})}
  }catch(e){}
 }
@@ -74,18 +79,122 @@ function playEvents(events){
  }
 }
 const controls=TouchDeck.mount(by('pad'),input,()=>{
- if(stopped||waitForFight||ui.pause||ui.book||!game||ui.demo||ui.director)return false
+ if(stopped||waitForFight||ui.pause||ui.fullscreenHelp||ui.book||!game||ui.demo||ui.director)return false
  setupAudio()
  return true
 })
-function updateLayout(){
- const portrait=matchMedia('(orientation:portrait)').matches
- const pad=!!(padPref&&game&&!ui.demo&&!ui.director&&game.phase!=='result'&&!ui.pause&&!ui.book)
+function setPadOpacity(value){
+ padOpacity=Math.round(Tide.clamp(value,15,100))
+ by('padOpacity').value=padOpacity
+ by('padOpacityValue').value=padOpacity+'%'
+ by('pad').style.setProperty('--controls-opacity',padOpacity/100)
+}
+function gameplayView(){
+ return !!game&&game.phase!=='result'&&!ui.pause&&!ui.book
+}
+function inWebApp(){
+ return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
+}
+function supportsFullscreen(){
+ return (document.fullscreenEnabled&&typeof screenEl.requestFullscreen==='function')||
+  (document.webkitFullscreenEnabled&&typeof screenEl.webkitRequestFullscreen==='function')
+}
+function fullscreenElement(){
+ return document.fullscreenElement||document.webkitFullscreenElement
+}
+function showFullscreenHelp(visible){
+ ui.fullscreenHelp=visible
+ if(visible){
+  const offline=location.protocol==='file:'
+  const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+   navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+  by('fullscreenInstructions').textContent=offline
+   ?'웹 게임을 Safari에서 연 뒤 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.'
+   :appleTouch
+    ?'Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.'
+    :'이 브라우저에서 전체 화면을 시작할 수 없습니다. Safari라면 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요.'
+  by('openWebGame').hidden=!offline
+ }
+ clearPlay()
+ updateLayout()
+ audioState()
+ render()
+ if(visible)by('fullscreenHelp').querySelector('button').focus()
+}
+function toggleFullscreen(){
+ if(!fullscreenElement()&&inWebApp())return
+ try{
+  let change
+  if(fullscreenElement())change=(document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  else if(supportsFullscreen())change=(screenEl.requestFullscreen||screenEl.webkitRequestFullscreen).call(screenEl)
+  else {showFullscreenHelp(true);return}
+  Promise.resolve(change).catch(()=>showFullscreenHelp(true))
+ }catch{showFullscreenHelp(true)}
+}
+function viewportBounds(){
+ const view=window.visualViewport
+ return {
+  width:Math.floor(view?.width||document.documentElement.clientWidth),
+  height:Math.floor(view?.height||window.innerHeight),
+  left:view?.pageLeft??window.scrollX,
+  top:view?.pageTop??window.scrollY
+ }
+}
+function showResult(portrait){
+ const panel=by('results')
+ panel.hidden=!portrait||game?.phase!=='result'||!!ui.cup
+ if(panel.hidden)return
+ const winner=game.f[game.winner]
+ const winnerName=Tide.cast[winner.id].eng
+ const team=game.opts.mirror?winnerName+' II':game.tag?winnerName+' + '+Tide.cast[game.bench[game.winner].id].eng:winnerName
+ by('resultWinner').textContent=team+' WINS'
+ by('resultScore').textContent=game.wins.join(' : ')
+ by('resultCombo').textContent='최대 연속 타격 '+game.stats[game.winner].max+'회'
+ by('resultNext').textContent=ui.demo?'다시 보기':'다시 대전'
+}
+function updateLayout(bounds=viewportBounds()){
+ const {width,height,left,top}=bounds
+ const portrait=width<height
+ const landscapeGame=!portrait&&!!game
+ const webApp=inWebApp()
+ const fullscreen=!!fullscreenElement()
+ ui.webApp=webApp&&!fullscreen
+ ui.portrait=portrait
+ document.body.classList.toggle('landscape-game',landscapeGame)
+ by('fullscreenHelp').hidden=!ui.fullscreenHelp
+ document.body.classList.toggle('portrait',portrait)
+ document.body.classList.toggle('short',height<585)
+ for(const [key,value] of Object.entries({width,height,left,top})){
+  screenEl.style.setProperty('--screen-'+key,value+'px')
+ }
+ showResult(portrait)
+ const play=gameplayView()
+ const playablePad=!!(padPref&&game&&!ui.demo&&!ui.director&&game.phase!=='result')
+ const pad=!!(playablePad&&(play||ui.padSettings))
  const local=pad&&game.opts.mode==='local'
+ const expanded=portrait&&pad
+ ui.overlay=pad
+ const showMatchMenu=(pad||landscapeGame&&play)&&!ui.padSettings&&!ui.fullscreenHelp
+ ui.matchMenu=showMatchMenu
+ by('gameTools').hidden=!showMatchMenu
+ by('padSettings').hidden=!ui.padSettings
+ by('opacityControls').hidden=!playablePad
+ by('trainingActions').hidden=!game?.training
+ if(game?.training){
+  by('trainingDummy').textContent=['상대 대기','상대 가드','상대 반격'][game.dummy]
+  by('trainingDistance').textContent='거리 '+['근접','중간','원거리','최대'][game.distance]
+ }
+ by('quickTouch').hidden=ui.demo||ui.director
+ by('quickTouch').textContent=padPref?'터치 끄기':'터치 켜기'
+ const fullscreenLabel=fullscreen?'전체 화면 종료':'전체 화면'
+ by('quickFullscreen').textContent=fullscreenLabel
+ by('quickFullscreen').hidden=webApp&&!fullscreen
+ by('fullscreenCorner').hidden=(webApp&&!fullscreen)||!portrait||!game||!ui.pause||ui.padSettings
+ by('padSettingsBtn').hidden=!playablePad||!ui.pause||ui.book||ui.padSettings||landscapeGame
+ document.body.classList.toggle('preview-pad',ui.padSettings)
  ui.touch=padPref
  document.body.classList.toggle('touching',pad)
  document.body.classList.toggle('dual',!!local)
- document.body.classList.toggle('wings',false)
  const who=game?.f[0].id||ui.first
  document.body.dataset.tag=game?.tag?'yes':'no'
  if(pad)controls.layout(game,ui.easy)
@@ -99,10 +208,11 @@ function updateLayout(){
  document.body.dataset.motion=ui.quiet?'off':'on'
  document.body.classList.toggle('kai',who==='kai')
  by('pad').hidden=!pad
- by('mobileStart').hidden=!portrait||!!game&&game.phase!=='result'||ui.book||ui.pause
+ by('pad').inert=ui.padSettings||ui.fullscreenHelp
+ by('mobileStart').hidden=!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
  canvas.setAttribute('aria-label',names[who]+' 대 '+names[game?.f[1].id||ui.second]+' 2D 대전')
- by('mobileStart').textContent=ui.cup?.done?'새 토너먼트':ui.cup?ui.cup.label+(ui.cup.watch?' 관전':' 시작'):game?.phase==='result'?'다시 대전':ui.format==='cup'?'대진표 보기':ui.mode==='training'?'연습 시작':ui.format==='tag'?'태그 대전 시작':'대전 시작'
- by('tip').hidden=!portrait||ui.book||ui.pause||!!game&&(!pad||game.phase==='result')
+ by('mobileStart').textContent=ui.cup?.done?'새 토너먼트':ui.cup?ui.cup.label+(ui.cup.watch?' 관전':' 시작'):ui.format==='cup'?'대진표 보기':ui.mode==='training'?'연습 시작':ui.format==='tag'?'태그 대전 시작':'대전 시작'
+ by('tip').hidden=!portrait||!!game||ui.book||ui.pause
  const touch=by('touchDraft')
  touch.hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
  if(!touch.hidden){
@@ -126,28 +236,50 @@ function updateLayout(){
  by('padBtn').title=padPref?'터치 패드 숨기기':'경기 중 터치 패드 표시'
  by('padBtn').hidden=!!(game&&(ui.director||ui.demo||game.phase==='result'))
  by('fx').hidden=!!(pad&&screenEl.clientWidth<540)
- by('pause').hidden=(game&&game.phase)==='result'
+ by('bar').hidden=pad||landscapeGame||!by('results').hidden
+ by('pause').hidden=game?.phase==='result'
  by('pause').textContent=ui.book?'설정으로':ui.pause?(game?'계속하기':'닫기'):'설정'
- by('wide').hidden=!document.fullscreenEnabled
- by('wide').textContent=document.fullscreenElement?'창 모드':'전체 화면'
+ by('wide').hidden=webApp&&!fullscreen
+ by('wide').textContent=fullscreenLabel
+ by('fullscreenCorner').setAttribute('aria-label',fullscreenLabel)
+ by('targets').inert=ui.fullscreenHelp
+ by('padSettings').inert=ui.fullscreenHelp
+ by('bar').inert=ui.fullscreenHelp
+ for(const id of ['touchDraft','mobileOptions','mobileStart','results'])by(id).inert=ui.fullscreenHelp
  let css=getComputedStyle(screenEl),vw=screenEl.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
  let vh=screenEl.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
- const wings=pad&&!local&&!portrait&&vw/vh>=1.42&&vw>=520
- document.body.classList.toggle('wings',!!wings)
- if(wings){
-  const rail=Math.min(244,Math.max(136,Math.round(vw*.196)))
-  screenEl.style.setProperty('--rail',rail+'px')
-  vw-=2*rail
+ for(const id of ['bar','tip','results','mobileStart','mobileOptions','touchDraft']){
+  const el=by(id)
+  if(el.hidden)continue
+  const style=getComputedStyle(el)
+  if(style.display==='none')continue
+  vh-=el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0)
  }
- for(let n of ['bar','pad','tip','mobileStart','mobileOptions','touchDraft'])if(!by(n).hidden&&!(n==='pad'&&wings)){
-  const el=by(n),sty=getComputedStyle(el)
-  vh-=el.getBoundingClientRect().height+(parseFloat(sty.marginTop)||0)+(parseFloat(sty.marginBottom)||0)
- }
- const dw=Math.max(80,Math.min(vw,vh*16/9))
- screenEl.style.setProperty('--dw',dw+'px');screenEl.style.setProperty('--dh',dw*9/16+'px')
+ const fill=expanded||landscapeGame
+ const dw=Math.max(0,Math.floor(fill?vw:Math.min(vw,vh*16/9)))
+ const dh=fill?Math.floor(vh):dw*9/16
+ ui.wideScale=landscapeGame&&dw?Math.min(1,(dh*16/9)/dw):1
+ const hudHeightInFrame=expanded?1280*dh/Math.max(1,dw):720
+ const reserveMenuRow=(showMatchMenu||ui.padSettings)&&(landscapeGame||expanded)
+ ui.menuInset=reserveMenuRow?Math.round(37*hudHeightInFrame/Math.max(1,dh)):0
+ const padStyle=getComputedStyle(by('pad'))
+ const safeSide=Math.max(0,(parseFloat(padStyle.left)||0)-10,(parseFloat(padStyle.right)||0)-10)
+ const notchInset=dw?safeSide*1280/dw:0
+ const wideHudInset=(1-ui.wideScale)*225
+ ui.hudInset=landscapeGame?Math.min(180,Math.max(notchInset,wideHudInset)):0
+ ui.frameHeight=expanded&&dw?Math.round(1280*dh/dw):720
+ screenEl.style.setProperty('--dw',dw+'px')
+ screenEl.style.setProperty('--dh',dh+'px')
+ // Bound the backing surface on tall phones without changing game coordinates.
+ const backingScale=Math.min(1,1500/ui.frameHeight)
+ const backingWidth=Math.round(Math.max(1280,Math.min(1920,dw))*backingScale)
+ const backingHeight=Math.round(ui.frameHeight*backingScale)
+ if(canvas.width!==backingWidth)canvas.width=backingWidth
+ if(canvas.height!==backingHeight)canvas.height=backingHeight
+
 }
 function targets(){
- const bs=painter.buttons(),hash=ui.mode+ui.format+(ui.cup?ui.cup.label+ui.cup.done:'')+':'+bs.map(o=>[o.id,o.x,o.y,o.w,o.h].join('/')).join('-')
+ const bs=painter.buttons(),hash=ui.frameHeight+'|'+ui.mode+ui.format+(ui.cup?ui.cup.label+ui.cup.done:'')+':'+bs.map(o=>[o.id,o.x,o.y,o.w,o.h].join('/')).join('-')
  if(hash===buttonCache)return
  buttonCache=hash
  const root=by('targets');root.textContent=''
@@ -155,7 +287,7 @@ function targets(){
   const el=document.createElement('button');el.type='button';el.dataset.ui=b.id
   const tournamentText=ui.cup?(ui.cup.done?'새 토너먼트':ui.cup.label+(ui.cup.watch?' 관전':' 시작')):ui.format==='cup'?'8강 대진표 보기':''
   el.setAttribute('aria-label',tournamentText&&(b.id==='start'||b.id==='again'&&game?.phase==='result')?tournamentText:b.id==='start'&&ui.mode==='training'?'연습 시작':b.id==='resume'&&!game?'선택 완료':ui.touch&&/^tag[01]$/.test(b.id)?(Number(b.id.at(-1))+1)+'P 태그':names[b.id]||b.id)
-  Object.assign(el.style,{left:b.x/12.8+'%',top:b.y/7.2+'%',width:b.w/12.8+'%',height:b.h/7.2+'%'})
+  Object.assign(el.style,{left:b.x/12.8+'%',top:b.y*100/ui.frameHeight+'%',width:b.w/12.8+'%',height:b.h*100/ui.frameHeight+'%'})
   root.append(el)
  }
 }
@@ -253,7 +385,7 @@ function start(demo=false,director=false){
  const done=()=>{
   if(token!==attempt)return
   const next=new Tide.Fight(demo?{mode:'local',first,second}:{mode:director?'director':ui.mode,easy:ui.easy,tag,mirror:tag&&ui.mirror,partners,first,second,level:ui.level,seed:Math.floor(Math.random()*4294967296),...ui.cup?.match()})
-  ui.director=director;ui.speed=1;ui.demo=demo;ui.pause=ui.book=false
+  ui.director=director;ui.speed=1;ui.demo=demo;ui.pause=ui.book=ui.padSettings=false
   game=next;discardOutside(pair)
   ptr=0;delta=0;stamp=performance.now()
   waitForFight=null
@@ -296,6 +428,23 @@ function select(id){
   if(roster[next]===opp)next=(next+1)%roster.length
   id=(second?'vs_':'')+roster[next]
  }
+ if(id==='wide'){toggleFullscreen();return}
+ if(id==='closeFullscreen'){showFullscreenHelp(false);return}
+ if(ui.fullscreenHelp)return
+ if(id==='quickMenu'){
+  if(!game||game.phase==='result')return
+  ui.padSettings=!ui.padSettings
+  ui.pause=ui.padSettings
+  clearPlay();updateLayout();audioState();render()
+  if(ui.padSettings)by('pauseActions').querySelector('[data-ui=quickMenu]').focus()
+  return
+ }
+ if(id==='advanced'){
+  ui.padSettings=false
+  ui.pause=true
+  updateLayout();render()
+  return
+ }
  if(ui.book&&['guide','pause','settings'].includes(id))id='back'
  if(/^skin[012]$/.test(id))ui.theme=+id[id.length-1]
  if(id==='guide'&&!ui.pause)return
@@ -330,7 +479,7 @@ function select(id){
   else start()
  }
  else if(id==='again')start(ui.demo,ui.director)
- else if(id==='title'){clearPlay();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=false}
+ else if(id==='title'){clearPlay();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
  else if(roster.includes(id)){
   if(ui.book)ui.guide=id
   else if(!game&&!ui.pause){if(id===ui.second)ui.second=ui.first;ui.first=id}
@@ -342,11 +491,9 @@ function select(id){
  else if(id==='mute'){ui.muted=!ui.muted;if(!ui.muted)setupAudio()}
  else if(id==='quiet')ui.quiet=!ui.quiet
  else if(id==='effects')ui.reduced=!ui.reduced
- else if(id==='wide'){
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
-  else screenEl.requestFullscreen().catch(()=>{})
- }else if(id==='pad'){
+ else if(id==='pad'){
   controls.clear();padPref=!padPref;padManual=true;prefs()
+  if(ui.padSettings){ui.padSettings=false;ui.pause=false}
  }
  else if(['settings','pause','resume'].includes(id)&&(game&&game.phase)!=='result'){
   ui.pause=id==='resume'?false:!ui.pause
@@ -364,7 +511,7 @@ for(let [i,bindings] of [
  [['KeyQ','tag'],['KeyA','l'],['KeyD','r'],['KeyW','w'],['KeyS','d'],['KeyG','g'],['KeyJ','j'],['KeyK','k'],['KeyN','n'],['KeyM','m'],['KeyL','auto'],['KeyU','u'],['KeyI','i'],['KeyY','y'],['KeyT','t']],
  [['Digit0','tag'],['Numpad0','tag'],['ArrowLeft','l'],['ArrowRight','r'],['ArrowUp','w'],['ArrowDown','d'],['Slash','g'],['NumpadDivide','g'],['KeyO','u'],['KeyP','i'],...[].concat(...['j','k','n','m','auto','y','t'].map((cmd,i)=>[['Digit'+(i+1),cmd],['Numpad'+(i+1),cmd]]))]
 ].entries())for(const [k,c] of bindings)dict[k]=[i,c]
-function canPlay(){return !!game&&game.play&&!ui.demo&&!ui.director&&!ui.pause&&!ui.book}
+function canPlay(){return !!game&&game.play&&!ui.demo&&!ui.director&&!ui.pause&&!ui.book&&!ui.fullscreenHelp}
 function flush(i){
  const p=keysWaiting[i]
  if(!p)return
@@ -380,7 +527,7 @@ function input(src,i,cmd,pressed){
   if(!Array.from(heldSources.values()).some(q=>q.cmd===obj.cmd&&q.i===obj.i))game.key(obj.i,obj.cmd,false)
   return
  }
- if(!game||waitForFight||ui.demo||ui.director||ui.pause||ui.book||i===1&&game.opts.mode!=='local'||heldSources.has(src))return
+ if(!game||waitForFight||ui.demo||ui.director||ui.pause||ui.book||ui.fullscreenHelp||i===1&&game.opts.mode!=='local'||heldSources.has(src))return
  if(game.phase==='intro'&&['l','r','d','g'].includes(cmd)){heldSources.set(src,{i,cmd});return}
  if(!canPlay())return
  heldSources.set(src,{i,cmd})
@@ -422,6 +569,7 @@ function keydown(ev){
  if(waitForFight){if(ev.code==='Escape'){ev.preventDefault();undoStart()}return}
  if(stopped||!painter||ev.ctrlKey||ev.altKey||ev.metaKey||ev.code==='Tab')return
  const k=ev.code
+ if(document.activeElement?.id==='padOpacity'&&k!=='Escape')return
  if((k==='Space'||k==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON')return
  const num=/^(?:Digit|Numpad)([1-9])$/.exec(k)
  const found=ui.easy&&num?[1,['j','k','auto','y','u','i','t','n','m'][+num[1]-1]]:dict[k]
@@ -429,6 +577,8 @@ function keydown(ev){
  ev.preventDefault()
  if(ev.repeat)return
  setupAudio()
+ if(ui.fullscreenHelp){if(k==='Escape')select('closeFullscreen');return}
+ if(ui.padSettings){if(k==='Escape')select('quickMenu');return}
  if(k==='Escape'&&!game&&ui.cup&&!ui.pause&&!ui.book){select('title');return}
  if(k==='Escape'){select(ui.book?'back':(game&&game.phase)==='result'?'title':'pause');return}
  const cycle=(id,left)=>roster[(roster.indexOf(id)+(left?roster.length-1:1))%roster.length]
@@ -440,7 +590,7 @@ function keydown(ev){
   return
  }
  if(k==='KeyV')return select('mute')
- if(k==='KeyF'&&!by('wide').hidden)return select('wide')
+ if(k==='KeyF')return select('wide')
  if(!game){
   if(k==='Space'||k==='Enter'){select('start');return}
   if(ui.cup)return
@@ -459,11 +609,32 @@ function keydown(ev){
  if(found)input(k,...found,true)
 }
 function register(){
- window.addEventListener('blur',stopBlur)
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBlur();stamp=0})
- const resize=()=>{controls.clear();updateLayout()}
- window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize)
- if(window.visualViewport)window.visualViewport.addEventListener('resize',resize)
+ const slider=by('padOpacity')
+ slider.addEventListener('input',()=>{setPadOpacity(slider.valueAsNumber);prefs()})
+ by('padOpacityReset').addEventListener('click',()=>{setPadOpacity(defaultPadOpacity);prefs()})
+ window.addEventListener('blur',()=>{clearPlay();stamp=0})
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)stopBlur()
+  stamp=0
+ })
+ let pendingLayout=0
+ const resize=()=>{
+  if(pendingLayout)return
+  pendingLayout=requestAnimationFrame(()=>{
+   pendingLayout=0
+   const bounds=viewportBounds()
+   const changed=['width','height','left','top'].some(k=>screenEl.style.getPropertyValue('--screen-'+k)!==bounds[k]+'px')
+   if(changed)controls.clear()
+   updateLayout(bounds)
+   render()
+  })
+ }
+ window.addEventListener('resize',resize)
+ document.addEventListener('fullscreenchange',resize)
+ document.addEventListener('webkitfullscreenchange',resize)
+ window.visualViewport?.addEventListener('resize',resize)
+ window.visualViewport?.addEventListener('scroll',resize)
+ window.addEventListener('scroll',resize,{passive:true})
  window.addEventListener('pagehide',stopBlur)
  // Some embedded browsers report a mouse until their first real touch.
  window.addEventListener('pointerdown',ev=>{
@@ -475,20 +646,20 @@ function register(){
  window.addEventListener('keyup',ev=>{input(ev.code,0,null,false)})
  by('targets').addEventListener('pointermove',ev=>{
   const b=canvas.getBoundingClientRect()
-  painter.point((ev.clientX-b.left)*1280/b.width,(ev.clientY-b.top)*720/b.height)
+  painter.point((ev.clientX-b.left)*1280/b.width,(ev.clientY-b.top)*ui.frameHeight/b.height)
  })
  by('targets').addEventListener('pointerleave',()=>painter.point(-1,-1))
  by('targets').addEventListener('pointerdown',ev=>{
   const button=ev.target.closest('[data-ui]');if(!button)return
   const b=canvas.getBoundingClientRect()
   ui.pressed=button.dataset.ui
-  painter.tap((ev.clientX-b.left)*1280/b.width,(ev.clientY-b.top)*720/b.height)
+  painter.tap((ev.clientX-b.left)*1280/b.width,(ev.clientY-b.top)*ui.frameHeight/b.height)
   render()
  })
  for(const key of ['pointerup','pointercancel','blur'])window.addEventListener(key,()=>{ui.pressed=''})
  screenEl.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-ui]')
-  if(!b||stopped||waitForFight)return
+  if(!b||stopped||waitForFight||ui.fullscreenHelp&&!b.closest('#fullscreenHelp'))return
   b.blur();select(b.dataset.ui)
  })
 
@@ -499,7 +670,7 @@ function advance(ms){
  let count=0
  while(delta>=1000/60){
   delta-=1000/60;count++;ui.t++
-  if(!game||ui.pause||ui.book||game.phase==='result')continue
+  if(!game||ui.pause||ui.fullscreenHelp||ui.book||game.phase==='result')continue
   if(ui.demo){
    while(ptr<TAPE.length&&TAPE[ptr][0]===game.tick){
     const [,i,k,v]=TAPE[ptr++];game.key(i,k,!!v)
@@ -526,6 +697,7 @@ function boot(){
  if(!ctx)throw Error('canvas')
  painter=Art.Painter(ctx,img,ATLAS)
  register()
+ setPadOpacity(padOpacity)
  by('cancelLoad').onclick=undoStart
  updateLayout()
  render()

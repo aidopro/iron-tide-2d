@@ -24,6 +24,14 @@ const entry=(src)=>"(()=>{'use strict'\nconst SRC="+JSON.stringify(src)+",ATLAS=
 const safe='dist/play/index.html'
 const link='<a class="featured" href="./play/" id="rescue">간편 실행</a>'
 const alt='https://iron-tide-2d.aidopro.chatgpt.site/'
+const icons=[180,192,512].map(size=>({src:deployFile('data/icon-'+size+'.png',fs.readFileSync('assets/icons/icon-'+size+'.png')),sizes:size+'x'+size,type:'image/png'}))
+const manifest={
+ name:'IRON TIDE 2D',short_name:'IRON TIDE',lang:'ko',
+ id:'./',start_url:'./',scope:'./',display:'standalone',orientation:'any',
+ background_color:'#0d0a17',theme_color:'#0d0a17',icons
+}
+const manifestUrl=deployFile('manifest.webmanifest',JSON.stringify(manifest,null,2))
+const webApp='<link rel="manifest" href="'+manifestUrl+'">\n<link rel="apple-touch-icon" href="'+icons[0].src+'">'
 for(let off of [false,true]){
  const src={image:{},sound:{},small:{},preview:{},dimensions:dims}
  const fonts=['type','hangul'].map(k=>off?inline('assets/fonts/'+k+'.woff2','font/woff2'):deployFile('data/'+k+'.woff2',fs.readFileSync('assets/fonts/'+k+'.woff2')))
@@ -44,10 +52,10 @@ for(let off of [false,true]){
  new Function(bundle);new Function(watch)
  const loader=off?'<script>\n'+watch.replace('다시 시도하거나 간편 실행을 이용하세요.', '파일을 내려받아 Chrome 또는 Edge로 열어 주세요.')+'</script>\n<script id="mainGame">\n'+bundle+'</script>':
   '<script async src="'+deployJS('start',watch)+'"></script>\n<script id="mainGame" src="'+deployJS('tide',bundle)+'" defer></script>'
- const html=header.replace('@TYPE@',()=>fonts[0]).replace('@KOREAN@',()=>fonts[1]).replace('@START@',()=>loader).replace('@INITIAL@',off?'실행되지 않으면 파일을 저장하고 Chrome 또는 Edge에서 열어 주세요.':'시작되지 않으면 아래 간편 실행을 눌러 주세요.').replace('@RESCUE@',off?'<a href="'+alt+'" id="rescue">웹 버전 열기</a>':link)
+ const html=header.replace('@WEB_APP@',off?'':webApp).replace('@TYPE@',()=>fonts[0]).replace('@KOREAN@',()=>fonts[1]).replace('@START@',()=>loader).replace('@INITIAL@',off?'실행되지 않으면 파일을 저장하고 Chrome 또는 Edge에서 열어 주세요.':'시작되지 않으면 아래 간편 실행을 눌러 주세요.').replace('@RESCUE@',off?'<a href="'+alt+'" id="rescue">웹 버전 열기</a>':link)
  .replace('<nav>',off?'<nav>':'<nav><a href="./play/" id="simple" style="color:#ffdc80;text-decoration:none;padding:2px 6px">간편 실행</a>')
  .replace('</head>',()=>'<!--\n'+licenses+'\n-->\n</head>')
- .replace('2D V3.6.1  •',off?'2D V3.6.1 간편 실행  •':'2D V3.6.1  •')
+ .replace('2D V3.6.5  •',off?'2D V3.6.5 간편 실행  •':'2D V3.6.5  •')
  if(off)deployFile('play/index.html',html)
  else deployFile('index.html',html)
  console.log(off?safe:'Web',Buffer.byteLength(html),Buffer.byteLength(bundle))

@@ -78,8 +78,7 @@ const TouchDeck=(()=>{
    zone.setAttribute('aria-label',team+' 터치 조작')
    zone.innerHTML=`
     <div class="steer">
-     <div class="pilot"><b>${team}</b><strong></strong><i></i></div>
-     <div class="steering">
+      <div class="steering">
       <div class="base"><div class="stick" data-cmd="stick" role="group" aria-label="${team} 이동, 위로 점프, 아래로 앉기">
        <i data-axis="l"></i><i data-axis="r"></i><i data-axis="w"></i><i data-axis="d"></i>
        <span class="thumb"></span>
@@ -88,14 +87,13 @@ const TouchDeck=(()=>{
      </div>
     </div>
     <div class="offense">
-     <div class="power"><span>POWER</span><i></i><b></b></div>
      <div class="hits">${['y','t','u','n','m','i','j','k','auto'].map(k=>'<button data-cmd="'+k+'"></button>').join('')}</div>
     </div>`
    root.appendChild(zone)
    const el=sel=>zone.querySelector(sel)
    const buttons=Object.fromEntries(Array.from(zone.querySelectorAll('button'),b=>[b.dataset.cmd,b]))
    const axes=Object.fromEntries(moves.map(k=>[k,el('[data-axis="'+k+'"]')]))
-   return {zone,team,buttons,axes,stick:el('.stick'),knob:el('.thumb'),name:el('strong'),meter:el('.power b'),power:el('.power i')}
+   return {zone,team,buttons,axes,stick:el('.stick'),knob:el('.thumb')}
   })
   function show(i,k,down){
    const d=decks[i],el=d.axes[k]||d.buttons[k]
@@ -161,12 +159,11 @@ const TouchDeck=(()=>{
     const f=g.f[i],c=Tide.cast[f.id]
     d.zone.style.setProperty('--accent',c.col);d.zone.style.setProperty('--light',c.lite)
     d.zone.style.setProperty('--shade',c.deep)
-    d.name.textContent=c.eng
     d.buttons.tag.hidden=!g.tag
     for(const [key,label] of Object.entries(labels(easy,f.id))){
      const b=d.buttons[key]
      if(b.textContent!==label)b.textContent=label
-     b.setAttribute('aria-label',d.team+' '+label)
+     if(key!=='i')b.setAttribute('aria-label',d.team+' '+label)
      b.classList.toggle('long',label.length>3)
     }
    }
@@ -176,21 +173,26 @@ const TouchDeck=(()=>{
     if(d.zone.hidden)continue
     const f=g.f[i],b=d.buttons,pct=Math.min(100,Math.floor(f.meter))
     if(d.pct!==pct){
-     d.meter.textContent=pct;d.power.style.setProperty('--amount',pct+'%')
-     b.i.classList.toggle('ready',pct===100);d.pct=pct
+     b.i.style.setProperty('--charge',pct+'%')
+     b.i.classList.toggle('ready',pct===100)
+     b.i.setAttribute('aria-label',d.team+' 필살기 · '+(pct===100?'사용 가능':'충전 '+pct+'%'))
+     d.pct=pct
     }
     if(g.tag){
-     const link=g.canLink(i),label=!g.bench[i].life?'KO':g.tagCD[i]?Math.ceil(g.tagCD[i]/60)+'초':link?'합동기':'태그'
+     const link=g.canLink(i),label=!g.bench[i].life?'태그 KO':g.tagCD[i]?'태그 '+Math.ceil(g.tagCD[i]/60):link?'합동기':'태그'
      if(b.tag.textContent!==label){
       b.tag.textContent=label
-      b.tag.setAttribute('aria-label',d.team+' '+(link?'합동기':label==='태그'?'태그':'태그 '+label))
+      b.tag.setAttribute('aria-label',d.team+' '+label)
      }
      b.tag.classList.toggle('link',link)
      b.tag.classList.toggle('spent',!g.canTag(i)&&!link)
     }
     b.u.classList.toggle('loaded',f.charge>=21)
     b.auto.classList.toggle('chain',!easy&&!!f.action?.auto&&f.action.depth<=2&&!f.action.move.string)
-    for(const k of ['y','t'])b[k].classList.toggle('spent',f.cool[k]>0)
+    for(const k of ['y','t']){
+     b[k].classList.toggle('spent',f.cool[k]>0)
+     b[k].style.setProperty('--cooldown',100*(1-f.cool[k]/Tide.cooldown[f.id][k==='y'?0:1])+'%')
+    }
    }
   }
   return {clear,layout,sync}

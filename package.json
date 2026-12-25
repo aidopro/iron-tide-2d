@@ -1,6 +1,6 @@
 {
   "name": "iron-tide-2d",
-  "version": "3.6.1",
+  "version": "3.6.5",
   "private": true,
   "description": "8인 로스터와 2인 태그 토너먼트를 지원하는 2D 격투 게임",
   "engines": {"node": ">=20"},
