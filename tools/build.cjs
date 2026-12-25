@@ -2,6 +2,10 @@ const fs=require('fs'),{createHash}=require('node:crypto')
 const read=f=>fs.readFileSync(f,'utf8'),out='dist',dir='assets/small/',audio='assets/sound/'
 const all=['mira','kai','ren','tae','sora','noa','zin','ryu'],decor=['stage','renStage','kaiStage','taeStage',...all.slice(4).map(id=>id+'Stage'),...all.map(k=>k+'Face')]
 const staticDir=out+'/data/'
+// Remove only bundles created by an earlier local build.
+if (fs.existsSync(out)) for (const file of fs.readdirSync(out)) {
+ if (/^(tide|start)-[0-9a-f]{10}\.js$/.test(file)) fs.unlinkSync(out+'/'+file)
+}
 fs.mkdirSync(out+'/play',{recursive:true})
 fs.mkdirSync(staticDir,{recursive:true})
 const inline=(file,type)=>'data:'+type+';base64,'+fs.readFileSync(file).toString('base64')
@@ -15,7 +19,7 @@ const header=read('src/index.html')
 const licenses=['font','blackhan'].map(n=>read('assets/fonts/'+n+'-LICENSE.txt')).join('\n\n').replace(/-->/g,'–>')
 const watch=read('src/watch.js')
 const dims=JSON.parse(read('assets/dimensions.json'))
-const core=['fight','draw','client'].map(k=>read('src/'+k+'.js')).join('\n;\n')
+const core=['fight','draw','touch','client'].map(k=>read('src/'+k+'.js')).join('\n;\n')
 const entry=(src)=>"(()=>{'use strict'\nconst SRC="+JSON.stringify(src)+",ATLAS="+read('assets/frames.json')+",TAPE="+read('assets/tape.json')+';\n'+core+'\n})()'
 const safe='dist/play/index.html'
 const link='<a class="featured" href="./play/" id="rescue">간편 실행</a>'
@@ -43,7 +47,7 @@ for(let off of [false,true]){
  const html=header.replace('@TYPE@',()=>fonts[0]).replace('@KOREAN@',()=>fonts[1]).replace('@START@',()=>loader).replace('@INITIAL@',off?'실행되지 않으면 파일을 저장하고 Chrome 또는 Edge에서 열어 주세요.':'시작되지 않으면 아래 간편 실행을 눌러 주세요.').replace('@RESCUE@',off?'<a href="'+alt+'" id="rescue">웹 버전 열기</a>':link)
  .replace('<nav>',off?'<nav>':'<nav><a href="./play/" id="simple" style="color:#ffdc80;text-decoration:none;padding:2px 6px">간편 실행</a>')
  .replace('</head>',()=>'<!--\n'+licenses+'\n-->\n</head>')
- .replace('2D V3.6  •',off?'2D V3.6 간편 실행  •':'2D V3.6  •')
+ .replace('2D V3.6.1  •',off?'2D V3.6.1 간편 실행  •':'2D V3.6.1  •')
  if(off)deployFile('play/index.html',html)
  else deployFile('index.html',html)
  console.log(off?safe:'Web',Buffer.byteLength(html),Buffer.byteLength(bundle))

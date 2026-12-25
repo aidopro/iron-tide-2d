@@ -102,7 +102,7 @@ const anchors={mira:{6:[154,255],10:[185,235],14:[166,32],18:[199,266],22:[195,1
  kai:{6:[172,250],10:[204,234],14:[173,32],18:[205,246],22:[195,121],38:[114,196],39:[100,332],42:[96,173],46:[209,197],47:[100,323],53:[193,220],55:[141,270],56:[198,196]}}
 function Painter(ctx,images,atlas){
  const C=ctx,A=images,T=atlas
- let home='mira',simple=true
+ let home='mira',simple=true,touch=false
  const courts={mira:'여수항',kai:'홍련 제철소',ren:'설월봉',tae:'맹호문',sora:'운해사',noa:'살바도르',zin:'언더그라운드 짐',ryu:'홍월 신사'}
  let buttons=[],mx=-1,my=-1,quiet=false,weaker=false
  function solid(x,y,w,h,fill){C.fillStyle=fill;C.fillRect(x,y,w,h)}
@@ -1450,7 +1450,7 @@ function Painter(ctx,images,atlas){
   C.restore();C.restore()
   word(full?'MAX':'POWER',X+d*40,649,29,full?yellow:white,D,f.i?'right':'left',4)
   word(Math.floor(f.meter)+'',X+d*390,650,30,white,D,f.i?'left':'right',4)
-  if(full)word((g.opts.mode==='director'||g.opts.mode==='cpu'&&f.i)?c.super:(f.i?simple?'6  ':'P  ':'I  ')+c.super,X+d*212,648,23,c.lite,K,'center',4)
+  if(full)word((touch||g.opts.mode==='director'||g.opts.mode==='cpu'&&f.i)?c.super:(f.i?simple?'6  ':'P  ':'I  ')+c.super,X+d*212,648,23,c.lite,K,'center',4)
   const smart=f.id==='mira',p2=f.i
   const which=g.opts.mode==='local'&&f.i
   for(let j=0;j<2;j++){
@@ -1459,14 +1459,15 @@ function Painter(ctx,images,atlas){
    const label=Tide.moves[f.id][j?'tactic':'range'].name
    slash(x,y,128,29,'#100d1ecf',7)
    solid(x+2,y+29,124*(1-time/max),3,time?'#e5ccd0':c.col)
-   const control=g.opts.mode==='director'||f.i&&g.opts.mode!=='local'?'':(which?(j?'7':simple?'4':'6'):(j?'T':'Y'))
+   const control=touch||g.opts.mode==='director'||f.i&&g.opts.mode!=='local'?'':(which?(j?'7':simple?'4':'6'):(j?'T':'Y'))
    if(control)word(control,x+18,y+23,23,time?'#bbb0c2':yellow,D,'center',1)
    word(label,x+(control?75:66),y+22,18,time?'#bcaebf':ivory,K,'center',1,93)
   }
   if(g.tag)relayBar(g,f.i)
-  if(f.called&&!g.tag&&g.phase==='fight'){
+  if(f.called&&(!g.tag||touch&&['조금 더 가까이','기력 부족','재사용 대기','자세를 잡은 뒤 연타'].includes(f.call))&&g.phase==='fight'){
    const w=clamp(f.called/10,0,1);C.save();C.globalAlpha=w
    const left=f.i?1003:47
+   if(g.tag)C.translate(0,54)
    slash(left,186,225,41,ink,9);slash(left,186,6,41,c.col,9)
    word(f.call,left+118,216,25,ivory,K,'center',0,197);C.restore()
   }
@@ -1518,7 +1519,11 @@ function Painter(ctx,images,atlas){
   word(g.training?'TRAINING':g.tag?'TAG    /    R'+g.round:'ROUND   '+g.round,640,133,25,ivory,D,'center',5)
   if(g.training){
    const cmds=(g.f[0].lastCmd.filter(c=>g.tick-c.t<175)).map(c=>c.cmd.startsWith('ten')?(simple?'L':'L × 2'):simple&&({k:'M',m:'K',dj:'S+J',dm:'S+N'})[c.cmd]||c.cmd.replace('d','↓+').toUpperCase()).join('   ')
-   if(cmds)word(cmds,640,635,25,white,S,'center',4,458)
+   if(cmds){
+    const names=touch?TouchDeck.labels(simple,g.f[0].id):null
+    const label=touch?cmds.replace(/QUICKJ/g,'J').replace(/[JKNMLYUIT]/g,k=>names[k==='L'?'auto':k.toLowerCase()]||k):cmds
+    word(label,640,635,25,white,S,'center',4,458)
+   }
    box('dummy',404,151,234,40,['상대는 대기','상대는 가드','상대는 반격'][g.dummy],ivory,false,20)
    box('distance',646,151,223,40,'거리   '+['근접','중거리','원거리','끝과 끝'][g.distance],yellow,false,20)
   }
@@ -2554,13 +2559,13 @@ function signature(id,t,scale=1){
    box('swap',369,366,240,42,ui.mirror?'동료 태그':'양쪽 파트너 교환',ivory,false,21)
    if(cup)word('8팀  /  2인 1조 태그전',764,395,21,yellow,K,'center')
    else box('mirror',617,366,286,42,ui.mirror?'분신 태그  ON':'분신 태그  OFF',yellow,!!ui.mirror,21)
-  }else word(simple?'J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기':'근접 L 두 번은 10연타    ·    기력 100에서 I 필살기',640,396,21,cast[ui.first].lite,K,'center',0,520)
+  }else word(touch?'왼쪽 패드로 이동하고 오른쪽 버튼으로 공격하세요':simple?'J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기':'근접 L 두 번은 10연타    ·    기력 100에서 I 필살기',640,396,21,cast[ui.first].lite,K,'center',0,520)
   if(!cup){
    ;[['cpu','CPU 대전'],['local','2인 대전'],['training','연습']].forEach(([v,label],j)=>box(v,367+j*185,420,177,44,label,mode===v?yellow:ivory,mode===v,22))
   }else word('8강  ›  준결승  ›  결승     ·     매 경기 2라운드 선승',640,456,22,ivory,K,'center')
   if(mode==='cpu')box('level',367,473,548,40,'난이도    '+['쉬움','보통','어려움'][ui.level]+(tag?'      /      초상화를 눌러 동료 변경':''),ivory,false,21)
-  else word(tag?(mode==='local'?'1P   Q      /      2P   숫자 0      ·      태그 공격':'Q  태그    ·    C  거리 변경    ·    B  상대 행동'):mode==='local'?'키보드 하나로 두 명이 대전합니다':'기력 무제한    ·    C로 연습 거리 변경',640,502,21,ivory,K,'center')
-  if(tag)word((simple?'L':'L 두 번')+'  10연타 명중 중  Q      /      공중 연계  +  합동 필살기',640,542,21,yellow,K,'center',1,560)
+  else word(touch?(mode==='local'?'두 사람이 한 화면에서 터치로 대전합니다':'연습  ·  거리와 상대 행동은 화면에서 바꿀 수 있습니다'):tag?(mode==='local'?'1P   Q      /      2P   숫자 0      ·      태그 공격':'Q  태그    ·    C  거리 변경    ·    B  상대 행동'):mode==='local'?'키보드 하나로 두 명이 대전합니다':'기력 무제한    ·    C로 연습 거리 변경',640,502,21,ivory,K,'center')
+  if(tag)word(touch?(simple?'근접 10연타 중 태그를 눌러 합동기를 쓰세요':'근접 연속기 두 번  ·  태그가 빛날 때 누르면 합동기'):(simple?'L':'L 두 번')+'  10연타 명중 중  Q      /      공중 연계  +  합동 필살기',640,542,21,yellow,K,'center',1,560)
   box('start',365,tag?553:534,550,tag?58:71,cup?'8강 대진표 보기':mode==='training'?'연습 시작':tag?'태그 대전 시작':'대전 시작',yellow,true,33)
  }
  function bracket(ui){
@@ -2645,7 +2650,7 @@ function signature(id,t,scale=1){
   word(done?'CHAMPIONS':player&&!cup.watch?'1P  TEAM':'ON DECK',mx,281,37,accent,D,'center',4)
   word(c.eng+'  ×  '+b.eng,mx,489,45,ivory,D,'center',0,w-10)
   word('합동기   /   '+Tide.recipe(...heroes).name,mx,527,22,c.lite,K,'center',0,w)
-  word(done?'태그 토너먼트 우승':cup.watch?'감독 모드로 관전합니다':'10연타 도중 Q로 합동기',mx,576,22,accent,K,'center',0,w)
+  word(done?'태그 토너먼트 우승':cup.watch?'감독 모드로 관전합니다':touch?'10연타 도중 태그로 합동기':'10연타 도중 Q로 합동기',mx,576,22,accent,K,'center',0,w)
   solid(0,633,W,87,'#080716f4')
   box('title',42,649,239,53,'캐릭터 선택',ivory,false,22)
   word(done?'7경기 종료    ·    8팀 참가':cup.director?'전 경기 관전    ·    2라운드 선승':'8팀    ·    2라운드 선승    ·    다른 경기는 자동 진행',554,684,20,ivory,K,'center',0,493)
@@ -2654,7 +2659,7 @@ function signature(id,t,scale=1){
  function relayBar(g,i){
   const b=g.bench[i],x=i?993:22,c=cast[b.id],life=b.life,cd=g.tagCD[i]
   const player=g.opts.mode!=='director'&&(!i||g.opts.mode==='local')
-  const label=!life?'KO':g.canLink(i)?i?'0 LINK':'Q LINK':cd?Math.ceil(cd/60)+'s':player?i?'0  TAG':'Q  TAG':'TAG'
+  const label=!life?'KO':g.canLink(i)?touch?'LINK':i?'0 LINK':'Q LINK':cd?Math.ceil(cd/60)+'s':player&&!touch?i?'0  TAG':'Q  TAG':'TAG'
   const over=player&&life&&g.play&&click('tag'+i,x,181,265,53)
   const color=g.canLink(i)?yellow:life?(cd?'#b3a7b6':over?white:c.lite):'#868091'
   slash(x,181,257,52,'#0c0b1ae6',8,color,1.4)
@@ -2705,7 +2710,7 @@ function signature(id,t,scale=1){
     C.save();C.translate(640,621)
     slash(-241,-32,464,71,'#070615ef',17,b.col,2)
     slash(-238,-31,6,69,c.col,17)
-    word(linked?b.eng+'  ×  '+c.eng:!f.i?'Q  LINK':'0  LINK',-127,7,30,yellow,D,'center',0,177)
+    word(linked?b.eng+'  ×  '+c.eng:touch?'LINK':!f.i?'Q  LINK':'0  LINK',-127,7,30,yellow,D,'center',0,177)
     word(linked?f.action.move.name:'공중 연계  +  합동기',84,7,24,ivory,K,'center',0,245)
     for(let j=0;j<13;j++)slash(-207+31.3*j,19,28,8,n>j?(j<10?c.col:yellow):j<10?'#544461':'#987238',3)
     C.restore()
@@ -2755,11 +2760,11 @@ function signature(id,t,scale=1){
   word('1P   홈 무대     /     '+courts[home],640,142,23,cast[home].lite,K,'center',4)
   draft(ui,ids,opp,prime)
   solid(0,649,W,71,'#0b0918f7')
-  word('V.3.6',31,696,30,prime)
+  word('V.3.6.1',26,696,27,prime)
   word('BEST OF 3',122,696,32,ivory)
   box('director',285,661,220,45,'감독 모드',prime,false,21)
   box('easy',524,661,269,45,simple?'간편 조작  /  변경':'기존 조작  /  변경',ivory,false,21)
-  box('settings',813,661,235,45,'설정    ESC',ivory,false,21)
+  box('settings',813,661,235,45,touch?'설정':'설정    ESC',ivory,false,21)
   box('mute',1068,661,178,45,ui.muted?'소리 켜기':'소리 끄기',ivory,false,20)
  }
  function sheet(ui){
@@ -2770,10 +2775,17 @@ function signature(id,t,scale=1){
   roster.forEach((key,n)=>box(key,277+92*n,52,86,58,cast[key].name,cast[key].lite,id===key,25))
   box('back',1030,54,141,54,'닫기',ivory,false,22)
   line([96,130,1185,130],c.col,2)
+  if(touch){
+   word('왼손',93,167,23,yellow,K)
+   word('방향 패드로 이동  ·  위로 점프  ·  아래로 앉기  ·  대각선 위로 전진 점프  ·  좌우 같은 방향 두 번으로 대시',173,166,21,ivory,S,'left',0,992)
+   word('오른손',93,201,23,yellow,K)
+   word(simple?'주먹, 주먹, 발차기로 3연타  ·  앉아서 주먹을 누르면 몸통 공격  ·  필살기는 기력 100에서 사용':'손과 발 기술은 캐릭터마다 이름이 달라집니다. 근접에서 연속기를 두 번 누르면 10연타가 나갑니다.',173,199,21,ivory,S,'left',0,992)
+  }else{
   word('1P',91,168,27,yellow)
   word(simple?'A D 이동   W 점프   S 앉기   스페이스 가드     J 주먹   K 발차기   L 10연타    Y 원거리   U 특수   I 필살기   T 고유기':'A D  이동   W  점프   S  앉기   G  가드     J K  손     N M  발     L  연속기     Y  원거리     T  고유기     U  특수     I  필살',150,166,20,ivory,S,'left',0,1013)
   word('2P',91,201,27,yellow)
   word(simple?'방향키 이동 · 점프 · 앉기    / 가드     1 주먹   2 발차기   3 10연타    4 원거리    5 특수    6 필살기    7 고유기':'방향키  이동 · 점프 · 앉기    /  가드     1 2  손     3 4  발     5  연속기     6  원거리     7  고유기     O  특수     P  필살',150,199,20,ivory,S,'left',0,1013)
+  }
   guides[id].forEach(([cmd,name,note],j)=>{
    if(simple){
     // Strong punch and low kick remain directly accessible.
@@ -2785,12 +2797,23 @@ function signature(id,t,scale=1){
     if(c.fresh&&j===5)cmd='W 다음 K'
     if(j===6){cmd='L  한 번';name=Tide.moves[id].ten1.name;note='근접 첫 타가 들어가면 10연타로 연결'}
    }
+   if(touch){
+    const names=TouchDeck.labels(simple,id)
+    const keys={J:names.j,K:names.k,N:names.n,M:names.m,L:simple?'10연타':'연속기',Y:names.y,U:names.u,I:'필살기',T:names.t,W:'점프',G:'가드',S:'앉기'}
+    cmd=cmd.replace(/  \/  (J\+K|J\+N|N\+M)/g,'').replace(/[JKNMLYUITWGS]/g,key=>keys[key])
+    note=note.replace(/M 강펀치/,'강펀치').replace('T로 잡기',names.t+'로 잡기')
+   }
    const y=246+45*j
    if(j%2===0)solid(81,y-31,1104,44,'#ffffff0c')
    word(cmd,103,y,22,c.lite,S,'left',0,228)
    word(name,350,y,22,ivory,K,'left',0,244)
    word(note,617,y,20,j===7?yellow:ivory,S,'left',0,551)
   })
+  if(touch){
+   word(simple?'가드를 누르고 방향 패드를 아래로 밀면 하단 가드  ·  앉은 상태에서 하단을 누르면 옆차기':'가드를 누르고 방향 패드를 아래로 밀면 하단 가드',96,622,21,ivory,S,'left',0,1060)
+   word('10연타 1~9타에 태그를 누르면 합동기  ·  태그 재사용 8초',96,663,22,c.lite,K,'left',0,975)
+   return
+  }
   word(simple?'공통 3단 연속기   J  J  K    /    2P는 1  1  2      ·      N 하단   S+J 몸통   S+N 옆차기    ·    2P는 9 강펀치   8 하단':'이동 두 번은 대시    ·    +는 동시 입력    ·    근접에서 L 두 번은 10연타    ·    2P는 5 두 번',96,622,20,'#d6d5dd',S,'left',0,1074)
   word('태그  Q / 0  ·  10연타 1~9타에 태그하면 합동기  ·  쿨타임 8초    연습  C 거리  B 상대  R 초기화',96,663,20,c.lite,K,'left',0,887)
   word('ESC     설정으로',1162,663,20,ivory,K,'right')
@@ -2844,7 +2867,7 @@ function signature(id,t,scale=1){
   box('title',465,498,350,59,'캐릭터 선택')
  }
  function paint(ui,g){
-  home=g?g.opts.first:ui.first;simple=ui.easy!==false
+  home=g?g.opts.first:ui.first;simple=ui.easy!==false;touch=!!ui.touch
   buttons=[];quiet=!!ui.quiet;weaker=!!ui.reduced;theme=ui.theme||0;pressed=ui.pressed||'';time=ui.t
   C.save();C.scale(C.canvas.width/W,C.canvas.height/H)
   if(!g){if(ui.cup){stage(time,0,.15);bracket(ui)}else lobby(ui)}
@@ -2865,7 +2888,7 @@ function signature(id,t,scale=1){
    if(g.cut)buttons=[];
    if(g.phase==='result'){buttons=[];if(ui.cup)bracket(ui);else modal(ui,g)}
    else if(!g.cut){
-    box('pause',561,659,158,39,'ESC   설정',ivory,false,18)
+    box('pause',561,659,158,39,touch?'설정':'ESC   설정',ivory,false,18)
     if(g.training){
      box('reset',733,659,106,39,'초기화',ivory,false,18)
 
