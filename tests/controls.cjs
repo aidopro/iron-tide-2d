@@ -38,11 +38,14 @@ for(const id of Object.keys(Tide.cast)){
    if(type==='projectile'){assert.equal(log[0].name,'range');assert(local.events.some(([s])=>s==='cast_'+id));assert(local.events.some(([s])=>s==='v_'+id+3))}
    if(type==='guard'||type==='block'){assert.equal(local.stats[type==='guard'?i:1-i].blocks,1,msg);assert(!local.events.some(x=>x[0].startsWith('combo')),msg)}
    if(type==='too far'){assert.equal(log.length,0);assert.equal(f.call,'조금 더 가까이')}
-   if(type==='ten'||type==='super'){
+   if(type==='ten'){
     assert.equal(local.stats[i].max,10,msg)
     assert.deepEqual(local.events.map(x=>x[0]).filter(x=>x.startsWith('combo')),Array.from({length:10},(_,j)=>'combo'+(j+1)),msg)
     assert(local.events.some(([s])=>s==='v_'+id+5))
-    if(type==='super')assert(local.events.some(([s])=>s==='v_'+id+4))
+   }
+   if(type==='super'){
+    assert.equal(local.stats[i].max,Tide.moves[id].super.hits.length,msg)
+    for(const snd of ['combo10','v_'+id+4,'v_'+id+5])assert(local.events.some(([s])=>s===snd),snd+' '+msg)
    }
    for(let [name] of local.events)assert(fs.existsSync('assets/sound/'+name+'.wav'),name)
    cases++

@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>IRON TIDE 2D V3.6.5  •  태그 • 8강 토너먼트</title>
+<title>IRON TIDE 2D V4.4  •  세계 랭킹전 • 태그 • 8강 토너먼트</title>
 <meta name="theme-color" content="#0d0a17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IRON TIDE">
@@ -161,6 +161,7 @@ body.touching #fullscreenCorner,body.preview-pad #fullscreenCorner{display:none}
  #pauseActions button{min-height:32px;font-size:14px}
 }
 #pad .deck{--accent:#44f6f4;--gap:clamp(4px,.62vw,8px);color:#fff4de;display:flex;align-items:stretch;justify-content:space-between;flex:1;min-width:0;gap:var(--gap);container-type:size}
+#pad .deck[hidden]{display:none}
 .deck .steer,.deck .offense{display:flex;flex-direction:column;gap:var(--gap);width:min(46%,340px);min-width:0}
 .deck .steer{width:min(48%,333px)}
 #pad .steering,#pad .hits{flex:1;min-height:0;display:grid;gap:var(--gap)}
@@ -292,6 +293,28 @@ body.portrait.short #resultActions button{min-height:42px}
 @container (height < 250px){
  #gameTools button{height:32px}
 }
+
+#friendLobby{
+ position:absolute;z-index:10;inset:0;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#080614d9
+}
+#friendLobby[hidden],#friendLobby [hidden],#friendReconnect[hidden]{display:none}
+#friendCard{width:min(100%,500px);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#151126;border:1px solid #a08d72;border-top:4px solid var(--y);border-radius:9px;padding:clamp(13px,3vmin,25px);box-shadow:0 12px 42px #050411}
+#friendTitle{font:clamp(25px,5vw,36px)/1.15 TideKR,sans-serif;color:var(--y);margin:0 0 10px}
+#friendStatus,#friendOpponent{font-size:15px;line-height:1.45;margin:7px 0;color:#f8efdf}
+#friendOpponent:empty{display:none}
+#friendTeam label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+#friendTeam label[hidden]{display:none}
+#friendActions,#friendLinkBox div{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#friendLobby :is(button,select,input,a){border:1px solid #857992;border-radius:5px;padding:8px 11px;min-height:39px;font-size:15px;background:#26203a;color:#fff5df}
+#friendLobby :is(select,input){touch-action:manipulation}
+#friendLobby input{flex:1 1 155px;min-width:0;-webkit-user-select:text;user-select:text}
+#friendLobby select{min-width:50%}
+#friendLobby :is(#friendReady,#friendCreate,#friendWeb){background:var(--y);color:#151126;font-weight:750}
+#friendLobby button:disabled{opacity:.48;cursor:default}
+#friendReconnect{position:absolute;z-index:6;top:max(5px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:70%;padding:5px 10px;border-radius:6px;background:#171127;color:#ffe89c;font-size:13px;pointer-events:none}
+@MOVES@
+@WORLDCSS@
+@LANGCSS@
 </style>
 </head>
 <body><main id="screen">
@@ -305,7 +328,7 @@ body.portrait.short #resultActions button{min-height:42px}
 <button type="button" id="fullscreenCorner" data-ui="wide" aria-label="전체 화면" hidden>⛶</button>
 <section id="padSettings" hidden aria-labelledby="pauseTitle">
  <div id="padSettingsCard">
-  <h2 id="pauseTitle">경기 메뉴</h2>
+  <div class="languageLine"><h2 id="pauseTitle">경기 메뉴</h2><button type="button" data-ui="language" data-language>ENGLISH</button></div>
   <div id="opacityControls">
    <label id="padSettingsLabel" for="padOpacity">조작부 불투명도 <output id="padOpacityValue" for="padOpacity">58%</output></label>
    <input id="padOpacity" type="range" min="15" max="100" step="1" value="58" aria-label="조작부 불투명도">
@@ -319,8 +342,9 @@ body.portrait.short #resultActions button{min-height:42px}
   <div id="pauseActions">
    <button type="button" id="quickFullscreen" data-ui="wide">전체 화면</button>
    <button type="button" id="quickTouch" data-ui="pad">터치 끔</button>
-   <button type="button" data-ui="advanced">설정·기술표</button>
-   <button type="button" data-ui="quickMenu">계속하기</button>
+   <button type="button" data-ui="quickGuide">기술표</button>
+   <button type="button" data-ui="advanced">설정</button>
+   <button type="button" style="grid-column:1/-1" data-ui="quickMenu">계속하기</button>
   </div>
  </div>
 </section>
@@ -333,7 +357,7 @@ body.portrait.short #resultActions button{min-height:42px}
  </div>
 </section>
 <div id="loading" data-busy="no">
- <small>V 3.6.5 &nbsp; / &nbsp; TAG  /  TOURNAMENT</small>
+ <small>V 4.4 &nbsp; / &nbsp; WORLD LEAGUE</small>
  <b>IRON TIDE <span>2D</span></b><i></i>
  <div role="status" id="msg">@INITIAL@</div>
  <div class="actions"><button type="button" id="retryLoad" hidden>다시 시도</button><button type="button" id="cancelLoad" hidden>뒤로</button>@RESCUE@</div>
@@ -345,7 +369,7 @@ body.portrait.short #resultActions button{min-height:42px}
 <button data-ui="partner0"><small>1P 동료</small><b></b></button>
 <button data-ui="partner1"><small>상대 동료</small><b></b></button>
 </div>
-<div id="mobileOptions" hidden aria-label="대전 종류"><button data-ui="single">일반</button><button data-ui="tag">태그</button><button data-ui="cup">8강 태그전</button><button data-ui="cpu">CPU 대전</button><button data-ui="local">2인 대전</button><button data-ui="training">연습</button><button data-ui="director">감독 모드</button></div>
+<div id="mobileOptions" hidden aria-label="대전 종류"><button data-ui="single">일반</button><button data-ui="tag">태그</button><button data-ui="cup">8강 태그전</button><button data-ui="cpu">CPU 대전</button><button data-ui="local">2인 대전</button><button data-ui="training">연습</button><button data-ui="director">감독 모드</button><button data-ui="friends">친구 대전</button><button data-ui="world">세계 랭킹전  ·  자동 매칭</button><button type="button" data-ui="language" data-language>ENGLISH</button></div>
 <button id="mobileStart" data-ui="start" hidden>대전 시작</button>
 <section id="results" hidden aria-label="경기 결과">
  <strong id="resultWinner"></strong>
@@ -353,12 +377,13 @@ body.portrait.short #resultActions button{min-height:42px}
  <div id="resultCombo"></div>
  <div id="resultActions">
   <button type="button" id="resultNext" data-ui="again">다시 대전</button>
-  <button type="button" data-ui="title">캐릭터 선택</button>
+  <button type="button" id="resultExit" data-ui="title">캐릭터 선택</button>
  </div>
 </section>
 <footer id="bar">
  <span id="brief"><kbd>ESC</kbd> 설정에서 조작과 기술표 보기</span>
  <nav>
+  <button data-ui="readMoves" id="readMoves" hidden style="color:var(--y)">기술표</button>
   <button data-ui="pause" id="pause" hidden>일시정지</button>
   <button data-ui="quickMenu" id="padSettingsBtn" hidden>터치 조작 설정</button>
   <button data-ui="pad" id="padBtn" aria-pressed="false">터치 패드</button>
@@ -367,8 +392,53 @@ body.portrait.short #resultActions button{min-height:42px}
   <button data-ui="wide" id="wide" hidden>전체 화면</button>
  </nav>
 </footer>
+
+@WORLDHTML@
+<div id="friendReconnect" hidden role="status">친구와 다시 연결하는 중…</div>
+<section id="friendLobby" hidden role="dialog" aria-modal="true" aria-labelledby="friendTitle">
+ <div id="friendCard">
+  <div class="languageLine"><h2 id="friendTitle" tabindex="-1">친구 대전</h2><button type="button" data-ui="language" data-language>ENGLISH</button></div>
+  <p id="friendStatus" role="status"></p>
+  <div id="friendLinkBox" hidden>
+   <label for="friendLink">친구 초대 링크</label>
+   <div><input id="friendLink" type="url" readonly autocomplete="off"><button id="friendCopy" type="button">링크 복사</button></div>
+  </div>
+  <div id="friendTeam" hidden>
+   <p id="friendOpponent"></p>
+   <label for="friendLead"><span>내 캐릭터</span><select id="friendLead"></select></label>
+   <label id="friendMateRow" for="friendMate"><span>태그 동료</span><select id="friendMate"></select></label>
+   <button id="friendReady" type="button" disabled>준비 완료</button>
+  </div>
+  <div id="friendActions">
+   <button id="friendCreate" type="button">방 만들기</button>
+   <a id="friendWeb" href="https://iron-tide-2d.aidopro.chatgpt.site/" hidden>웹 게임 열기</a>
+   <button id="friendExit" type="button">닫기</button>
+  </div>
+ </div>
+</section>
 <div id="tip" hidden></div>
+<dialog id="moveBook" aria-labelledby="mbHeading">
+ <div class="mbWrap">
+  <div class="mbHead">
+   <div class="mbBrand"><i>IRON TIDE</i><h2 id="mbHeading">기술표</h2><span class="mbMode"></span></div>
+   <div class="mbActions"><button type="button" data-ui="language" data-language>ENGLISH</button><div class="mbDevices" role="group" aria-label="표시할 조작법"></div><button type="button" class="mbClose" data-ui="back">닫기 ×</button></div>
+  </div>
+  <div class="mbOnline" hidden>온라인 경기는 기술표를 보는 동안에도 계속됩니다.</div>
+  <div class="mbFaces" role="group" aria-label="캐릭터별 기술표"></div>
+  <div class="mbBody">
+   <div class="mbFighter"><img class="mbPortrait" alt="" draggable="false"><div class="mbBio"></div></div>
+   <div class="mbMain">
+    <div class="mbTool"><div class="mbTabs" role="group" aria-label="기술 분류"></div><span class="mbLegend"></span></div>
+    <div class="mbScroll" tabindex="0" role="region" aria-label="기술 목록">
+     <div class="mbIntro"><p class="mbNotes"></p></div>
+     <ul class="mbList" aria-live="polite"></ul><div class="mbPairList" hidden></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</dialog>
 </main>
+@LANGUAGE@
 @START@
 </body>
 </html>

@@ -1,5 +1,5 @@
 const by=id=>document.getElementById(id),canvas=by('fight'),ctx=canvas.getContext('2d',{alpha:false}),screenEl=by('screen')
-const ui={format:'tag',mirror:false,reserves:['mira','ryu'],cup:null,easy:true,voices:true,director:false,speed:1,mode:'cpu',first:'sora',second:'zin',theme:0,pressed:'',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,level:1,t:0,guide:'ren',muted:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,pause:false,book:false,demo:false}
+const ui={format:'tag',mirror:false,reserves:['sora','ryu'],cup:null,easy:true,voices:true,director:false,speed:1,mode:'cpu',first:'mira',second:'kai',theme:0,pressed:'',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,level:1,t:0,guide:'mira',muted:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,pause:false,book:false,demo:false}
 let game=null,painter=null,ptr=0,stamp=0,delta=0,buttonCache='',padPref=matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0
 let padManual=false
 const defaultPadOpacity=58
@@ -7,6 +7,12 @@ let padOpacity=defaultPadOpacity
 ui.padSettings=false
 ui.fullscreenHelp=false
 const roster=Tide.fighters
+const movePanel=createMovePanel(by('moveBook'),select)
+let bookOrigin='settings'
+function bookLink(id){
+ if(bookOrigin!=='link')return
+ try{const u=new URL(location.href);u.searchParams.delete('show');if(id)u.searchParams.set('moves',id);else u.searchParams.delete('moves');history.replaceState(null,'',u)}catch{}
+}
 try{
  const opt=JSON.parse(localStorage.getItem('tide3.prefs')||'{}')
  if(Number.isFinite(opt.padOpacity))padOpacity=Math.round(Tide.clamp(opt.padOpacity,15,100))
@@ -14,10 +20,16 @@ try{
  if([0,1,2].includes(opt.theme))ui.theme=opt.theme
  for(const k of ['reduced','quiet','muted','voices','easy'])if(typeof opt[k]==='boolean')ui[k]=opt[k]
 }catch{}
-function prefs(){try{const {theme,quiet,reduced,muted,voices,easy}=ui;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
-const names={single:'일반전',tag:'태그전',cup:'8강 태그 토너먼트',mirror:'분신 태그 전환',swap:'태그 파트너 바꾸기',tag0:'1P 태그 Q',tag1:'2P 태그 0',next:'다음 경기',director:'감독 모드',speed:'관전 속도',voices:'캐릭터 음성',easy:'간편 조작과 기존 조작 전환',ren:'렌',tae:'태',vs_ren:'상대 렌',vs_tae:'상대 태',vs_kai:'상대 카이',vs_mira:'상대 미라',settings:'설정',skin0:'아케이드',skin1:'네온',skin2:'수묵',effects:'타격 효과 강도',quiet:'화면 흔들림',distance:'연습 거리 변경',start:'대전 시작',demo:'시범 대전',mira:'미라',kai:'카이',cpu:'CPU 대전',local:'2인 대전',training:'연습',level:'난이도',guide:'조작과 기술표',mute:'소리 전환',pause:'일시정지 및 설정',dummy:'연습 상대 바꾸기',reset:'초기화',title:'캐릭터 선택',back:'닫기',again:'다시 대전',resume:'계속하기'}
-for(let id of roster){names[id]=Tide.cast[id].name;names['vs_'+id]='상대 '+Tide.cast[id].name}
-names.wide='전체 화면';names.partner0='1P 동료 변경';names.partner1='상대 동료 변경'
+function prefs(){try{const {theme,quiet,reduced,muted,voices}=ui,easy=friends.previousEasy??ui.easy;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
+const names={}
+function refreshNames(){
+ const source={single:'일반전',tag:'태그전',cup:'8강 태그 토너먼트',mirror:'분신 태그 전환',swap:'태그 파트너 바꾸기',tag0:'1P 태그 Q',tag1:'2P 태그 0',next:'다음 경기',director:'감독 모드',speed:'관전 속도',voices:'캐릭터 음성',easy:'간편 조작과 기존 조작 전환',ren:'렌',tae:'태',vs_ren:'상대 렌',vs_tae:'상대 태',vs_kai:'상대 카이',vs_mira:'상대 미라',settings:'설정',skin0:'아케이드',skin1:'네온',skin2:'수묵',effects:'타격 효과 강도',quiet:'화면 흔들림',distance:'연습 거리 변경',start:'대전 시작',demo:'시범 대전',mira:'미라',kai:'카이',cpu:'CPU 대전',local:'2인 대전',training:'연습',level:'난이도',guide:'조작과 기술표',mute:'소리 전환',pause:'일시정지 및 설정',dummy:'연습 상대 바꾸기',reset:'초기화',title:'캐릭터 선택',back:'닫기',again:'다시 대전',resume:'계속하기'}
+for(let id of roster){source[id]=Tide.cast[id].name;source['vs_'+id]=tr('상대 ')+tr(Tide.cast[id].name)}
+source.world='세계 랭킹전';source.friends='친구 대전';source.wide='전체 화면';source.partner0='1P 동료 변경';source.partner1='상대 동료 변경'
+ for(const [id,text] of Object.entries(source))names[id]=tr(text)
+ names.language=TideLang.label
+}
+refreshNames()
 const img={},heldSources=new Map(),keysWaiting=[null,null],sfx={}
 let ac,master,tune,audioOff=false
 let waitForFight=null,attempt=0,stopped=false
@@ -109,10 +121,10 @@ function showFullscreenHelp(visible){
   const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||
    navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
   by('fullscreenInstructions').textContent=offline
-   ?'웹 게임을 Safari에서 연 뒤 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.'
+   ?tr("웹 게임을 Safari에서 연 뒤 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.")
    :appleTouch
-    ?'Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.'
-    :'이 브라우저에서 전체 화면을 시작할 수 없습니다. Safari라면 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요.'
+    ?tr("Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.")
+    :tr("이 브라우저에서 전체 화면을 시작할 수 없습니다. Safari라면 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요.")
   by('openWebGame').hidden=!offline
  }
  clearPlay()
@@ -142,15 +154,16 @@ function viewportBounds(){
 }
 function showResult(portrait){
  const panel=by('results')
- panel.hidden=!portrait||game?.phase!=='result'||!!ui.cup
+ panel.hidden=!portrait||game?.phase!=='result'||!!ui.cup||!!ui.ranked
  if(panel.hidden)return
  const winner=game.f[game.winner]
  const winnerName=Tide.cast[winner.id].eng
  const team=game.opts.mirror?winnerName+' II':game.tag?winnerName+' + '+Tide.cast[game.bench[game.winner].id].eng:winnerName
  by('resultWinner').textContent=team+' WINS'
  by('resultScore').textContent=game.wins.join(' : ')
- by('resultCombo').textContent='최대 연속 타격 '+game.stats[game.winner].max+'회'
- by('resultNext').textContent=ui.demo?'다시 보기':'다시 대전'
+ by('resultCombo').textContent=tr("최대 연속 타격 ")+hitCount(game.stats[game.winner].max,'회')
+ by('resultNext').textContent=ui.demo?tr("다시 보기"):tr("다시 대전")
+ by('resultExit').textContent=ui.online?tr("방 나가기"):tr("캐릭터 선택")
 }
 function updateLayout(bounds=viewportBounds()){
  const {width,height,left,top}=bounds
@@ -174,19 +187,19 @@ function updateLayout(bounds=viewportBounds()){
  const local=pad&&game.opts.mode==='local'
  const expanded=portrait&&pad
  ui.overlay=pad
- const showMatchMenu=(pad||landscapeGame&&play)&&!ui.padSettings&&!ui.fullscreenHelp
+ const showMatchMenu=(pad||landscapeGame&&play)&&!ui.padSettings&&!ui.fullscreenHelp&&!friends.shown
  ui.matchMenu=showMatchMenu
  by('gameTools').hidden=!showMatchMenu
  by('padSettings').hidden=!ui.padSettings
  by('opacityControls').hidden=!playablePad
  by('trainingActions').hidden=!game?.training
  if(game?.training){
-  by('trainingDummy').textContent=['상대 대기','상대 가드','상대 반격'][game.dummy]
-  by('trainingDistance').textContent='거리 '+['근접','중간','원거리','최대'][game.distance]
+  by('trainingDummy').textContent=[tr("상대 대기"),tr("상대 가드"),tr("상대 반격")][game.dummy]
+  by('trainingDistance').textContent=tr("거리 ")+[tr("근접"),tr("중간"),tr("원거리"),tr("최대")][game.distance]
  }
  by('quickTouch').hidden=ui.demo||ui.director
- by('quickTouch').textContent=padPref?'터치 끄기':'터치 켜기'
- const fullscreenLabel=fullscreen?'전체 화면 종료':'전체 화면'
+ by('quickTouch').textContent=padPref?tr("터치 끄기"):tr("터치 켜기")
+ const fullscreenLabel=fullscreen?tr("전체 화면 종료"):tr("전체 화면")
  by('quickFullscreen').textContent=fullscreenLabel
  by('quickFullscreen').hidden=webApp&&!fullscreen
  by('fullscreenCorner').hidden=(webApp&&!fullscreen)||!portrait||!game||!ui.pause||ui.padSettings
@@ -195,23 +208,23 @@ function updateLayout(bounds=viewportBounds()){
  ui.touch=padPref
  document.body.classList.toggle('touching',pad)
  document.body.classList.toggle('dual',!!local)
- const who=game?.f[0].id||ui.first
+ const who=game?.f[ui.online?friends.side:0].id||ui.first
  document.body.dataset.tag=game?.tag?'yes':'no'
  if(pad)controls.layout(game,ui.easy)
  document.body.dataset.fighter=who
- document.body.dataset.rival=game?.f[1].id||ui.second
+ document.body.dataset.rival=game?.f[ui.online?1-friends.side:1].id||ui.second
  document.body.dataset.easy=ui.easy?'yes':'no'
- by('brief').textContent=ui.director?'감독 모드   ·   클릭으로 관전 속도 변경   ·   ESC 설정':ui.easy?'J 주먹   K 발차기   L 10연타   Y 원거리   I 필살기   SPACE 가드   ·   ESC 기술표':'기존 조작   ·   ESC 설정에서 조작과 기술표 보기'
- if(game?.tag&&ui.easy&&!ui.director)by('brief').textContent='Q 태그   L 연타 중 Q 합동기   J 주먹   K 발차기   SPACE 가드   ·   ESC 기술표'
- if(padPref&&!ui.director&&!ui.demo)by('brief').textContent=ui.mode==='local'?'2인 대전  ·  두 사람이 한 화면에서 터치로 플레이합니다':'터치 패드 켬  ·  경기 시작 후 방향 패드와 공격 버튼이 나타납니다'
+ by('brief').textContent=ui.director?tr("감독 모드   ·   클릭으로 관전 속도 변경   ·   ESC 설정"):ui.easy?tr("J 주먹   K 발차기   L 10연타   Y 원거리   I 필살기   SPACE 가드   ·   ESC 기술표"):tr("기존 조작   ·   ESC 설정에서 조작과 기술표 보기")
+ if(game?.tag&&ui.easy&&!ui.director)by('brief').textContent=tr("Q 태그   L 연타 중 Q 합동기   J 주먹   K 발차기   SPACE 가드   ·   ESC 기술표")
+ if(padPref&&!ui.director&&!ui.demo)by('brief').textContent=ui.mode==='local'?tr("2인 대전  ·  두 사람이 한 화면에서 터치로 플레이합니다"):tr("터치 패드 켬  ·  경기 시작 후 방향 패드와 공격 버튼이 나타납니다")
  document.body.dataset.theme=ui.theme
  document.body.dataset.motion=ui.quiet?'off':'on'
  document.body.classList.toggle('kai',who==='kai')
  by('pad').hidden=!pad
  by('pad').inert=ui.padSettings||ui.fullscreenHelp
  by('mobileStart').hidden=!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
- canvas.setAttribute('aria-label',names[who]+' 대 '+names[game?.f[1].id||ui.second]+' 2D 대전')
- by('mobileStart').textContent=ui.cup?.done?'새 토너먼트':ui.cup?ui.cup.label+(ui.cup.watch?' 관전':' 시작'):ui.format==='cup'?'대진표 보기':ui.mode==='training'?'연습 시작':ui.format==='tag'?'태그 대전 시작':'대전 시작'
+ canvas.setAttribute('aria-label',names[game?.f[0].id||ui.first]+tr(" 대 ")+names[game?.f[1].id||ui.second]+tr(" 2D 대전"))
+ by('mobileStart').textContent=ui.cup?.done?tr("새 토너먼트"):ui.cup?tr(ui.cup.label)+(ui.cup.watch?tr(" 관전"):tr(" 시작")):ui.format==='cup'?tr("대진표 보기"):ui.mode==='training'?tr("연습 시작"):ui.format==='tag'?tr("태그 대전 시작"):tr("대전 시작")
  by('tip').hidden=!portrait||!!game||ui.book||ui.pause
  const touch=by('touchDraft')
  touch.hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
@@ -220,32 +233,33 @@ function updateLayout(bounds=viewportBounds()){
   touch.querySelectorAll('button').forEach((b,n)=>{
    const c=Tide.cast[group[n]]
    b.hidden=n>1&&ui.format==='single'
-   b.querySelector('b').textContent=c.name+(ui.mirror&&n>1?' Ⅱ':'')
+   b.querySelector('b').textContent=tr(c.name)+(ui.mirror&&n>1?' Ⅱ':'')
    b.style.setProperty('--accent',c.col)
   })
  }
  by('mobileOptions').hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
- for(const b of by('mobileOptions').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.ui===ui.mode||b.dataset.ui===ui.format))
+ for(const b of by('mobileOptions').querySelectorAll('button:not([data-language])'))b.setAttribute('aria-pressed',String(b.dataset.ui===ui.mode||b.dataset.ui===ui.format))
  by('mobileStart').dataset.ui=game?.phase==='result'?'again':'start'
- by('tip').textContent=ui.cup&&!game?'8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다.':game?(local?'1P와 2P의 조작부를 동시에 사용할 수 있습니다.':game.tag?'가까이서 '+(ui.easy?'10연타를':'연속기를 두 번')+' 누른 후 태그가 빛날 때 합동기를 누르세요.':'방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.'):ui.mode==='local'&&padPref?'두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다.':padPref?'이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다.':'이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.'
- by('sound').textContent=ui.muted?'소리 끔':'소리 켬'
- by('fx').textContent=ui.quiet?'흔들림 끔':'흔들림 켬'
- by('padBtn').textContent=padPref?'터치 켬':'터치 끔'
+ by('tip').textContent=ui.cup&&!game?tr("8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다."):game?(local?tr("1P와 2P의 조작부를 동시에 사용할 수 있습니다."):game.tag?tr("가까이서 ")+(ui.easy?tr("10연타를"):tr("연속기를 두 번"))+tr(" 누른 후 태그가 빛날 때 합동기를 누르세요."):tr("방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.")):ui.mode==='local'&&padPref?tr("두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다."):padPref?tr("이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다."):tr("이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.")
+ by('sound').textContent=ui.muted?tr("소리 끔"):tr("소리 켬")
+ by('fx').textContent=ui.quiet?tr("흔들림 끔"):tr("흔들림 켬")
+ by('padBtn').textContent=padPref?tr("터치 켬"):tr("터치 끔")
  by('padBtn').setAttribute('aria-pressed',String(padPref))
- by('padBtn').setAttribute('aria-label','터치 패드')
- by('padBtn').title=padPref?'터치 패드 숨기기':'경기 중 터치 패드 표시'
+ by('padBtn').setAttribute('aria-label',tr("터치 패드"))
+ by('padBtn').title=padPref?tr("터치 패드 숨기기"):tr("경기 중 터치 패드 표시")
  by('padBtn').hidden=!!(game&&(ui.director||ui.demo||game.phase==='result'))
  by('fx').hidden=!!(pad&&screenEl.clientWidth<540)
  by('bar').hidden=pad||landscapeGame||!by('results').hidden
+ by('readMoves').hidden=!!game||ui.pause||ui.book||!!ui.cup
  by('pause').hidden=game?.phase==='result'
- by('pause').textContent=ui.book?'설정으로':ui.pause?(game?'계속하기':'닫기'):'설정'
+ by('pause').textContent=ui.book?tr("설정으로"):ui.pause?(game?tr("계속하기"):tr("닫기")):tr("설정")
  by('wide').hidden=webApp&&!fullscreen
  by('wide').textContent=fullscreenLabel
  by('fullscreenCorner').setAttribute('aria-label',fullscreenLabel)
- by('targets').inert=ui.fullscreenHelp
+ by('targets').inert=ui.fullscreenHelp||friends.shown
  by('padSettings').inert=ui.fullscreenHelp
- by('bar').inert=ui.fullscreenHelp
- for(const id of ['touchDraft','mobileOptions','mobileStart','results'])by(id).inert=ui.fullscreenHelp
+ by('bar').inert=ui.fullscreenHelp||friends.shown
+ for(const id of ['touchDraft','mobileOptions','mobileStart','results'])by(id).inert=ui.fullscreenHelp||friends.shown
  let css=getComputedStyle(screenEl),vw=screenEl.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
  let vh=screenEl.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
  for(const id of ['bar','tip','results','mobileStart','mobileOptions','touchDraft']){
@@ -271,7 +285,7 @@ function updateLayout(bounds=viewportBounds()){
  screenEl.style.setProperty('--dw',dw+'px')
  screenEl.style.setProperty('--dh',dh+'px')
  // Bound the backing surface on tall phones without changing game coordinates.
- const backingScale=Math.min(1,1500/ui.frameHeight)
+ const backingScale=Math.min(1,1500/ui.frameHeight,ui.ranked?Math.max(.52,1.35*dw/1280):1)
  const backingWidth=Math.round(Math.max(1280,Math.min(1920,dw))*backingScale)
  const backingHeight=Math.round(ui.frameHeight*backingScale)
  if(canvas.width!==backingWidth)canvas.width=backingWidth
@@ -279,27 +293,38 @@ function updateLayout(bounds=viewportBounds()){
 
 }
 function targets(){
- const bs=painter.buttons(),hash=ui.frameHeight+'|'+ui.mode+ui.format+(ui.cup?ui.cup.label+ui.cup.done:'')+':'+bs.map(o=>[o.id,o.x,o.y,o.w,o.h].join('/')).join('-')
+ const bs=painter.buttons(),hash=TideLang.label+ui.frameHeight+'|'+ui.mode+ui.format+(ui.cup?tr(ui.cup.label)+ui.cup.done:'')+':'+bs.map(o=>[o.id,o.x,o.y,o.w,o.h].join('/')).join('-')
  if(hash===buttonCache)return
  buttonCache=hash
  const root=by('targets');root.textContent=''
  for(const b of bs){
   const el=document.createElement('button');el.type='button';el.dataset.ui=b.id
-  const tournamentText=ui.cup?(ui.cup.done?'새 토너먼트':ui.cup.label+(ui.cup.watch?' 관전':' 시작')):ui.format==='cup'?'8강 대진표 보기':''
-  el.setAttribute('aria-label',tournamentText&&(b.id==='start'||b.id==='again'&&game?.phase==='result')?tournamentText:b.id==='start'&&ui.mode==='training'?'연습 시작':b.id==='resume'&&!game?'선택 완료':ui.touch&&/^tag[01]$/.test(b.id)?(Number(b.id.at(-1))+1)+'P 태그':names[b.id]||b.id)
+  if(b.id==='language')el.lang=TideLang.en?'ko':'en'
+  const tournamentText=ui.cup?(ui.cup.done?tr("새 토너먼트"):tr(ui.cup.label)+(ui.cup.watch?tr(" 관전"):tr(" 시작"))):ui.format==='cup'?tr("8강 대진표 보기"):''
+  el.setAttribute('aria-label',tournamentText&&(b.id==='start'||b.id==='again'&&game?.phase==='result')?tournamentText:b.id==='start'&&ui.mode==='training'?tr("연습 시작"):b.id==='resume'&&!game?tr("선택 완료"):ui.touch&&/^tag[01]$/.test(b.id)?(Number(b.id.at(-1))+1)+tr("P 태그"):b.id==='title'&&ui.online?tr("방 나가기"):names[b.id]||b.id)
   Object.assign(el.style,{left:b.x/12.8+'%',top:b.y*100/ui.frameHeight+'%',width:b.w/12.8+'%',height:b.h*100/ui.frameHeight+'%'})
   root.append(el)
  }
 }
 function render(){
  if(!painter||stopped)return
- if(game?.tag&&(game.f[0].id!==document.body.dataset.fighter||game.f[1].id!==document.body.dataset.rival))updateLayout()
+ if(game?.tag&&(game.f[ui.online?friends.side:0].id!==document.body.dataset.fighter||game.f[ui.online?1-friends.side:1].id!==document.body.dataset.rival))updateLayout()
+ if(ui.book){movePanel.show(ui);return}
+ movePanel.hide()
  painter.paint(ui,game);targets()
  if(game&&!by('pad').hidden)controls.sync(game,ui.easy)
 }
 function clearPlay(){
+ if(ui.online){
+  for(const key of new Set(onlineSources.values()))friends.duel?.key(key,false)
+  onlineSources.clear();controls.clear();return
+ }
+ clearInputs()
+ controls.clear()
+}
+function clearInputs(){
  if(game&&!ui.demo&&!ui.director)for(let i=0;i<2;i++)for(const k of ['l','r','w','g','d','u'])game.key(i,k,false)
- heldSources.clear();keysWaiting.fill(null);controls.clear()
+ heldSources.clear();keysWaiting.fill(null)
 }
 // The menu can draw from a cold cache without waiting for any asset or font.
 // Browsers may leave a subresource pending forever, so every image attempt has a deadline.
@@ -320,7 +345,13 @@ function readImage(url,ms){
   im.src=url
  })
 }
+let finishPage
+function readEffects(){
+ if(!finishPage)finishPage=readImage(SRC.finish42,11000).then(im=>{img.finish42=im;return im},()=>{finishPage=null})
+ return finishPage
+}
 function loadDecor(){
+ readEffects()
  for(const k of Object.keys(SRC.preview)){
   const preview=SRC.preview[k]
   const prime=SRC.image[k]
@@ -330,13 +361,28 @@ function loadDecor(){
  }
 }
 async function readSheet(id){
+ readEffects()
  const pair=SRC.dimensions[id],normal=SRC.image[id],small=SRC.small[id]
  const urls=normal&&normal!==small?[normal,small]:[small]
+ // Decode each extension atlas in parallel with its base, including on slow connections.
+ const detail=readImage(SRC.ink43[id],11000).catch(()=>null)
+ const ink=readImage(id==='mira'?SRC.miraV4:SRC.ink41[id],11000).catch(()=>null)
  for(const url of urls){
   try{
    const im=await readImage(url,url===normal&&url!==small?4800:6500)
    const dx=im.naturalWidth/pair[0],dy=im.naturalHeight/pair[1]
    if(Math.abs(dx-dy)>.001||dx<.48||dx>1.001)continue
+   if(id==='mira'){
+    im.v4=await ink||await readImage(SRC.miraV4,7000)
+    if(im.v4.naturalWidth!==3584||im.v4.naturalHeight!==2208)throw Error('mira V4')
+   }else{
+    im.v41=await ink||await readImage(SRC.ink41[id],7000)
+    const width=normal?1792:1120
+    if(im.v41.naturalWidth!==width||im.v41.naturalHeight!==width*9/7)throw Error('V4.1 ink')
+   }
+   im.v43=await detail||await readImage(SRC.ink43[id],7300)
+   const size=normal?448:224
+   if(im.v43.naturalWidth!==4*size||im.v43.naturalHeight!==(id==='tae'?7:3)*size*6/7)throw Error('V4.3 ink')
    im.tideScaleX=dx;im.tideScaleY=dy
    return im
   }catch(e){}
@@ -357,7 +403,7 @@ function showStatus(message,retry,cancel){
  by('retryLoad').hidden=!retry
  by('cancelLoad').hidden=!cancel
  by('retryLoad').onclick=retry||null
- if(!by('retryLoad').hidden)by('retryLoad').textContent='다시 시도'
+ if(!by('retryLoad').hidden)by('retryLoad').textContent=tr("다시 시도")
 }
 function undoStart(){
  attempt++;waitForFight=null;loading.hidden=true
@@ -394,7 +440,7 @@ function start(demo=false,director=false){
  }
  if(pair.every(id=>img[id])){done();return}
  let n=0
- const progress=()=>showStatus(names[first]+' 대 '+names[second]+'  ·  동작 불러오는 중  '+n+' / '+pair.length,null,true)
+ const progress=()=>showStatus(names[first]+tr(" 대 ")+names[second]+tr("  ·  동작 불러오는 중  ")+n+' / '+pair.length,null,true)
  progress()
  const preview=pair.map(id=>useSheet(id).then(im=>{
   if(token!==attempt)return
@@ -403,8 +449,8 @@ function start(demo=false,director=false){
  Promise.all(preview).then(done,e=>{
   if(token!==attempt)return
   attempt++
-  const id=names[e.message]||'선수'
-  showStatus(id+' 동작을 불러오지 못했습니다. (M01)',()=>{
+  const id=names[e.message]||tr("선수")
+  showStatus(id+tr(" 동작을 불러오지 못했습니다. (M01)"),()=>{
    waitForFight=null;start(demo,director)
   },true)
  }).catch(e=>reportProblem('M02',e))
@@ -414,13 +460,25 @@ function reportProblem(code,e){
  stopped=true;window.tideProblem=true
  if(tune)try{tune.pause()}catch(ignore){}
  if(typeof console!=='undefined')console.error('IRON TIDE '+code,e)
- showStatus('화면을 열지 못했습니다. 다시 시도해 주세요. ('+code+')',()=>location.reload(),false)
+ showStatus(tr("화면을 열지 못했습니다. 다시 시도해 주세요. (")+code+')',()=>location.reload(),false)
 }
 function stopBlur(){
+ if(ui.online){clearPlay();audioState();return}
  if(game&&!waitForFight&&!ui.pause&&!ui.book&&game.phase!=='result'){ui.pause=true;clearPlay();audioState();updateLayout();render()}
+}
+function switchLanguage(){
+ TideLang.toggle()
+ refreshNames()
+ movePanel.localize()
+ for(const option of by('friendTeam').querySelectorAll('option'))option.textContent=names[option.value]
+ if(friends.shown)friends.refresh()
+ buttonCache=''
+ updateLayout()
+ render()
 }
 function select(id){
  if(!painter||!id||stopped||waitForFight)return
+ if(id==='language'){switchLanguage();return}
  setupAudio()
  if(!game&&!ui.pause&&!ui.book&&!ui.cup&&['cycle0','cycle1'].includes(id)){
   let second=id==='cycle1',who=second?ui.second:ui.first,opp=second?ui.first:ui.second
@@ -430,7 +488,30 @@ function select(id){
  }
  if(id==='wide'){toggleFullscreen();return}
  if(id==='closeFullscreen'){showFullscreenHelp(false);return}
- if(ui.fullscreenHelp)return
+ if(ui.fullscreenHelp||friends.shown)return
+ if(id.startsWith('practice/')&&ui.book&&!game&&!ui.online&&!ui.cup){
+  const [,lead,mate]=id.split('/')
+  if(!roster.includes(lead)||mate&&!roster.includes(mate))return
+  ui.first=lead
+  if(ui.second===lead||ui.second===mate)ui.second=roster.find(v=>v!==lead&&v!==mate)
+  ui.mode='training';ui.format=mate?'tag':'single';ui.mirror=mate===lead
+  if(mate)ui.reserves=Tide.partners(lead,ui.second,[mate])
+  bookLink(null);ui.book=ui.pause=ui.padSettings=false
+  movePanel.hide();updateLayout();render()
+  start();return
+ }
+ if(League44.visible())return
+ if(id==='world'&&!game){League44.open();return}
+ if(id==='friends'&&!game){friends.show();return}
+ if(ui.ranked&&(id==='title'||id==='again')){if(id==='title')League44.cancel();return}
+ if(ui.online){
+  if(id==='title'){friends.exit();return}
+  if(id==='again'){
+   if(game?.phase==='result')friends.show()
+   return
+  }
+  if(id==='easy')return
+ }
  if(id==='quickMenu'){
   if(!game||game.phase==='result')return
   ui.padSettings=!ui.padSettings
@@ -448,7 +529,11 @@ function select(id){
  if(ui.book&&['guide','pause','settings'].includes(id))id='back'
  if(/^skin[012]$/.test(id))ui.theme=+id[id.length-1]
  if(id==='guide'&&!ui.pause)return
- if(id==='guide'){ui.book=true;ui.guide=game?.f[0].id||ui.first;clearPlay()}
+ if(['guide','quickGuide','readMoves'].includes(id)){
+  bookOrigin=id==='quickGuide'?'quick':id==='readMoves'?'lobby':'settings'
+  ui.padSettings=false;ui.pause=true;ui.book=true
+  ui.guide=game?.f[ui.online?friends.side:0].id||ui.first;clearPlay()
+ }
  else if(['single','tag','cup'].includes(id)&&!game&&!ui.cup){
   ui.format=id
   if(id==='cup'){ui.mode='cpu';ui.mirror=false}
@@ -465,9 +550,15 @@ function select(id){
  else if(id==='mirror'&&!game&&!ui.cup&&ui.format==='tag')ui.mirror=!ui.mirror
  else if((id==='tag0'||id==='tag1')&&canPlay()){
   const side=+id[3]
-  if(!side||game.opts.mode==='local')game.key(side,'tag')
+  if(ui.online){if(side===friends.side)friends.duel?.key('tag',true)}
+  else if(!side||game.opts.mode==='local')game.key(side,'tag')
  }
- else if(id==='back'){ui.book=false;ui.pause=true}
+ else if(id==='back'){
+  ui.book=false;bookLink(null)
+  ui.padSettings=bookOrigin==='quick'&&!!game&&game.phase!=='result'
+  ui.pause=ui.padSettings||bookOrigin==='settings'&&game?.phase!=='result'
+  bookOrigin='settings'
+ }
  else if(id==='start')start(false,ui.cup?.director||false)
  else if(id==='demo'){ui.cup=null;start(true)}
  else if(id==='director')start(false,true)
@@ -481,7 +572,7 @@ function select(id){
  else if(id==='again')start(ui.demo,ui.director)
  else if(id==='title'){clearPlay();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
  else if(roster.includes(id)){
-  if(ui.book)ui.guide=id
+  if(ui.book){ui.guide=id;bookLink(id)}
   else if(!game&&!ui.pause){if(id===ui.second)ui.second=ui.first;ui.first=id}
  }else if(id.startsWith('vs_')&&roster.includes(id.slice(3))&&!game&&!ui.pause){
   const next=id.slice(3);if(next===ui.first)ui.first=ui.second;ui.second=next
@@ -511,7 +602,7 @@ for(let [i,bindings] of [
  [['KeyQ','tag'],['KeyA','l'],['KeyD','r'],['KeyW','w'],['KeyS','d'],['KeyG','g'],['KeyJ','j'],['KeyK','k'],['KeyN','n'],['KeyM','m'],['KeyL','auto'],['KeyU','u'],['KeyI','i'],['KeyY','y'],['KeyT','t']],
  [['Digit0','tag'],['Numpad0','tag'],['ArrowLeft','l'],['ArrowRight','r'],['ArrowUp','w'],['ArrowDown','d'],['Slash','g'],['NumpadDivide','g'],['KeyO','u'],['KeyP','i'],...[].concat(...['j','k','n','m','auto','y','t'].map((cmd,i)=>[['Digit'+(i+1),cmd],['Numpad'+(i+1),cmd]]))]
 ].entries())for(const [k,c] of bindings)dict[k]=[i,c]
-function canPlay(){return !!game&&game.play&&!ui.demo&&!ui.director&&!ui.pause&&!ui.book&&!ui.fullscreenHelp}
+function canPlay(){return !!game&&game.play&&(game.opts.mode==='online'||!ui.demo&&!ui.director&&!ui.pause&&!ui.book&&!ui.fullscreenHelp)}
 function flush(i){
  const p=keysWaiting[i]
  if(!p)return
@@ -519,6 +610,10 @@ function flush(i){
  keysWaiting[i]=null
 }
 function input(src,i,cmd,pressed){
+ if(game?.opts.mode==='online'){netInput(src,i,cmd,pressed);return}
+ playInput(src,i,cmd,pressed)
+}
+function playInput(src,i,cmd,pressed){
  if(!pressed){
   const obj=heldSources.get(src);heldSources.delete(src)
   if(!obj||!game||ui.demo||ui.director)return
@@ -527,7 +622,7 @@ function input(src,i,cmd,pressed){
   if(!Array.from(heldSources.values()).some(q=>q.cmd===obj.cmd&&q.i===obj.i))game.key(obj.i,obj.cmd,false)
   return
  }
- if(!game||waitForFight||ui.demo||ui.director||ui.pause||ui.book||ui.fullscreenHelp||i===1&&game.opts.mode!=='local'||heldSources.has(src))return
+ if(!game||waitForFight||heldSources.has(src)||game.opts.mode!=='online'&&(ui.demo||ui.director||ui.pause||ui.book||ui.fullscreenHelp||i===1&&game.opts.mode!=='local'))return
  if(game.phase==='intro'&&['l','r','d','g'].includes(cmd)){heldSources.set(src,{i,cmd});return}
  if(!canPlay())return
  heldSources.set(src,{i,cmd})
@@ -569,6 +664,13 @@ function keydown(ev){
  if(waitForFight){if(ev.code==='Escape'){ev.preventDefault();undoStart()}return}
  if(stopped||!painter||ev.ctrlKey||ev.altKey||ev.metaKey||ev.code==='Tab')return
  const k=ev.code
+ if(typeof League44!=='undefined'&&League44.visible())return
+ if(typeof friends!=='undefined'&&friends.shown){if(k==='Escape')friends.exit();return}
+ if(ui.book&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(k)){
+  const pane=by('moveBook').querySelector('.mbScroll')
+  if(pane){ev.preventDefault();const n=k.startsWith('Page')?pane.clientHeight*.88:54;pane.scrollTop=k==='Home'?0:k==='End'?pane.scrollHeight:pane.scrollTop+(k.endsWith('Up')?-n:n)}
+  return
+ }
  if(document.activeElement?.id==='padOpacity'&&k!=='Escape')return
  if((k==='Space'||k==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON')return
  const num=/^(?:Digit|Numpad)([1-9])$/.exec(k)
@@ -600,6 +702,12 @@ function keydown(ev){
   if(['ArrowUp','ArrowDown','KeyW','KeyS'].includes(k))select(['cpu','local','training'][(['cpu','local','training'].indexOf(ui.mode)+(['ArrowUp','KeyW'].includes(k)?2:1))%3])
   return
  }
+ if(game.opts.mode==='online'&&game.phase!=='result'){
+  if(k==='Space')return input(k,friends.side,'g',true)
+  if(found&&found[0]===0)return input(k,friends.side,found[1],true)
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))return input(k,friends.side,dict[k][1],true)
+  return
+ }
  if(ui.easy&&!ui.demo&&!ui.director&&k==='Space'&&game.phase!=='result')return input(k,0,'g',true)
  if(k==='Space'||k==='Enter'){select(game.phase==='result'?'again':'pause');return}
  if(ui.pause||ui.demo||ui.director)return
@@ -614,7 +722,8 @@ function register(){
  by('padOpacityReset').addEventListener('click',()=>{setPadOpacity(defaultPadOpacity);prefs()})
  window.addEventListener('blur',()=>{clearPlay();stamp=0})
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)stopBlur()
+  if(document.hidden){stopBlur();if(ui.ranked&&game)friends.room?.wake()}
+  else if(ui.online)audioState()
   stamp=0
  })
  let pendingLayout=0
@@ -664,13 +773,19 @@ function register(){
  })
 
 }
-function advance(ms){
+function advance(ms,paintNow=true){
  if(!stamp)stamp=ms
- delta+=Math.min(100,Math.max(0,ms-stamp))*(ui.director&&!ui.pause?ui.speed:1);stamp=ms
+ delta+=Math.min(ui.ranked?250:100,Math.max(0,ms-stamp))*(ui.director&&!ui.pause?ui.speed:1);stamp=ms
  let count=0
  while(delta>=1000/60){
   delta-=1000/60;count++;ui.t++
-  if(!game||ui.pause||ui.fullscreenHelp||ui.book||game.phase==='result')continue
+  if(!game||game.phase==='result')continue
+  if(ui.online){
+   let before
+   friends.duel?.advance(()=>{before=game.phase},()=>advanceMatch(before))
+   continue
+  }
+  if(ui.pause||ui.fullscreenHelp||ui.book)continue
   if(ui.demo){
    while(ptr<TAPE.length&&TAPE[ptr][0]===game.tick){
     const [,i,k,v]=TAPE[ptr++];game.key(i,k,!!v)
@@ -678,17 +793,27 @@ function advance(ms){
   }else for(let i=0;i<2;i++)if(keysWaiting[i]&&keysWaiting[i].at<=game.tick)flush(i)
   const before=game.phase
   game.step()
-  if(before==='intro'&&game.play&&!ui.demo)for(const p of heldSources.values())game.key(p.i,p.cmd,true)
-  if(before==='fight'&&game.phase!=='fight')clearPlay()
-  if(game.phase==='result'){if(ui.cup&&!ui.demo)ui.cup.accept(game);updateLayout();audioState()}
-  playEvents(game.events)
+  advanceMatch(before)
  }
- if(count)render()
+ if(count&&paintNow)render()
+}
+function advanceMatch(before){
+ if(before==='intro'&&game.play&&!ui.demo)for(const p of heldSources.values())game.key(p.i,p.cmd,true)
+ if(before==='fight'&&game.phase!=='fight'){
+  if(ui.online)clearInputs()
+  else clearPlay()
+ }
+ if(game.phase==='result'){if(ui.ranked)friends.room?.wake();if(ui.online&&ui.book)ui.book=ui.pause=false;if(ui.cup&&!ui.demo)ui.cup.accept(game);updateLayout();audioState()}
+ playEvents(game.events)
 }
 function frame(ms){
  if(stopped)return
  try{
-  if(!waitForFight&&!document.hidden)advance(ms)
+  if(ui.ranked&&game){
+   // Competition runs on its own 60 Hz clock. A throttled paint loop on
+   // a phone / embedded window must not hold up the other fighter.
+   if(!document.hidden)render()
+  }else if(!waitForFight&&!document.hidden&&!League44.visible())advance(ms)
   else stamp=0
   requestAnimationFrame(frame)
  }catch(e){reportProblem('F01',e)}
@@ -699,10 +824,23 @@ function boot(){
  register()
  setPadOpacity(padOpacity)
  by('cancelLoad').onclick=undoStart
+ const showLobby=TideLaunch.apply(location,ui,roster)
+ const requested=new URLSearchParams(location.search).get('moves')
+ if(roster.includes(requested)&&!friends.invitation){bookOrigin='link';ui.guide=requested;ui.pause=ui.book=true
+  const move=new URLSearchParams(location.search).get('show')
+  if(move==='super'||roster.includes(move))ui.featured=move}
  updateLayout()
  render()
  window.tideReady=true;window.tideProblem=false
  loading.hidden=true
+ friends.bind()
+ League44.bind()
+ if(showLobby&&!ui.book&&!friends.invitation&&!League44.visible()){
+  const u=new URL(location.href)
+  for(const name of ['friends','lead','rival','mates'])u.searchParams.delete(name)
+  try{history.replaceState(history.state,'',u)}catch{}
+  friends.show()
+ }
  requestAnimationFrame(frame)
  loadDecor()
 }

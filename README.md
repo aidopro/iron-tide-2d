@@ -1,12 +1,32 @@
-# IRON TIDE 2D · V3.6.5
+# IRON TIDE 2D · V4.4
 
-8명의 파이터가 각자의 홈 무대에서 맞붙는 브라우저 격투 게임입니다. 1인 CPU 대전, 한 기기에서 두 명이 하는 대전, 연습, 2인 태그, 8강 토너먼트와 감독 모드를 지원합니다.
+**[한국어로 플레이](https://iron-tide-2d.aidopro.chatgpt.site/?lang=ko) · [Play in English](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en) · [World Ranked](https://iron-tide-2d.aidopro.chatgpt.site/?league=1&lang=en) · [친구 대전](https://iron-tide-2d.aidopro.chatgpt.site/?friends=tag&lang=ko)**
+
+미라, 카이, 렌, 태, 소라, 노아, 진, 류가 각자의 홈 무대에서 맞붙는 2D 격투 게임입니다. 키보드와 터치를 지원합니다. 혼자 연습하거나 한 기기에서 둘이 겨룰 수 있습니다. 태그 토너먼트에는 8팀이 참가합니다.
 
 ![캐릭터와 태그 파트너 선택 화면](docs/roster.jpg)
 
-## 바로 실행하기
+## Play in English
 
-GitHub에서 **Code → Download ZIP**을 선택해 압축을 풀고, 최상위 폴더의 **index.html**을 Chrome이나 Edge로 여세요. 그림과 음향이 파일 안에 들어 있어 이 HTML 한 개만 복사해도 실행할 수 있습니다. 첫 클릭 후 게임 소리가 활성화됩니다.
+Pick a fighter and a partner, then press **Start Match**. Move with **A / D**, jump with **W**, guard with **Space**, punch with **J** and kick with **K**. Land a **10-Hit** with **L** and tag with **Q** during hits 1–9 for a team finisher. Press **I** with full power for your fighter’s super.
+
+Open **Moves** to watch a technique frame by frame or jump straight into practice. Try [Tae’s throw](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en&moves=tae&show=super) or [Zin and Tae’s team finisher](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en&moves=zin&show=tae).
+
+Choose **World Ranked** to find an opponent automatically, or [open a friend lobby](https://iron-tide-2d.aidopro.chatgpt.site/?friends=tag&lang=en) and share the invite link. Online matches open on the official game site so everyone shares the same queue and records. The language button on the main screen or match menu changes only your view.
+
+## 세계 랭킹전과 친구 초대
+
+- [세계 랭킹전](https://iron-tide-2d.aidopro.chatgpt.site/?league=1&lang=ko)에서 선수를 선택하고 **자동 매칭 시작**을 누르세요. 상대가 없으면 기다리거나 취소할 수 있습니다. 먼저 두 라운드를 이기면 승리합니다.
+- 랭킹전은 미라, 카이, 렌, 태로 시작합니다. 경기를 끝까지 치르면 1경기에 소라, 3경기에 노아, 5경기에 진, 8경기에 류가 열립니다. 연습과 친구 대전에서는 처음부터 8명을 모두 사용할 수 있습니다.
+- 양쪽의 경기 결과가 일치하면 점수와 승패를 기록합니다. 초기 점수는 1,000점입니다. 게스트의 전적은 해당 브라우저에 저장한 키로 조회하므로 사이트 데이터를 삭제하면 복구할 수 없습니다.
+- [일반전](https://iron-tide-2d.aidopro.chatgpt.site/?friends=single&lang=ko)이나 [태그전](https://iron-tide-2d.aidopro.chatgpt.site/?friends=tag&lang=ko)에서 **방 만들기 → 링크 복사**로 친구를 초대하세요. 두 사람이 모두 준비 완료를 누르면 시작합니다.
+- 화면의 **ENGLISH** 또는 **한국어**를 누르면 진행 중에도 언어를 바꿀 수 있습니다. 처음에는 브라우저 언어가 한국어이면 한국어로, 그 외에는 영어로 열립니다.
+
+## 오프라인 실행 · Offline play
+
+[Download ZIP](https://github.com/aidopro/iron-tide-2d/archive/refs/heads/main.zip)으로 압축을 풀고 최상위 폴더의 **index.html**을 Chrome이나 Edge에서 여세요. 그림과 음향이 내장돼 이 파일만 복사해도 실행됩니다. 온라인 모드는 인터넷 연결이 필요합니다.
+
+Extract the ZIP and open **index.html** in Chrome or Edge. This single file includes local play, practice, move demos, two-player duels and the tag tournament. Friend rooms and ranked matches require an internet connection.
 
 ## 터치로 대전하기
 
@@ -50,17 +70,20 @@ GitHub에서 **Code → Download ZIP**을 선택해 압축을 풀고, 최상위 
 
 ## 개발과 검증
 
-Node.js 20 이상을 사용합니다. 별도 패키지를 설치할 필요가 없습니다.
+Node.js 22.13 이상을 권장합니다. 외부 패키지 설치 없이 빌드할 수 있습니다.
 
 | 명령 | 결과 |
 | --- | --- |
-| `npm run build` | 웹 배포용 dist 폴더와 단일 파일 dist/play/index.html 생성 |
-| `npm run snapshot` | 편집한 소스에서 최상위 index.html도 다시 생성 |
-| `npm test` | 리소스, 오프라인 파일 일치, 기상 판정, 콤보, 태그, 대진표, 키보드, 멀티터치와 AI 경기 검증 |
+| `npm run build` | 웹 배포용 `dist/`와 단일 실행 파일 `dist/play/index.html` 생성 |
+| `npm run snapshot` | 동일한 빌드와 저장소 최상위 `index.html` 갱신 |
+| `npm test` | 웹 리소스와 실행 파일, 언어, 키보드, 터치, 콤보, 태그, 대진표, 타격 판정과 두 클라이언트의 동기화 확인 |
+| `npm run test:league` | 메모리 SQLite를 이용해 대기열, 전적, 해금, 취소, 중복 및 불일치 결과 확인 |
 
-원본 코드는 [src](src)에 있습니다. 전투 판정과 60Hz 시뮬레이션은 fight.js, 캐릭터와 화면 그리기는 draw.js, 터치 패드는 touch.js, 입력과 오디오는 client.js에서 처리합니다. [assets](assets)에는 스프라이트 시트, 888개 프레임의 좌표, 무대, 초상화, 효과음, 영어 목소리와 글꼴이 들어 있습니다. 글꼴의 이용 조건은 [Barlow](assets/fonts/font-LICENSE.txt)와 [Black Han Sans](assets/fonts/blackhan-LICENSE.txt)를 참고하세요.
+[게임 코드](src)와 [이미지·음향·글꼴](assets), [온라인 서버](server)와 [데이터베이스 초기화 SQL](drizzle)을 분리했습니다. 기본 자세와 추가 기술을 합쳐 1,216개 프레임을 검증합니다. 글꼴의 이용 조건은 [Barlow](assets/fonts/font-LICENSE.txt)와 [Black Han Sans](assets/fonts/blackhan-LICENSE.txt)를 참고하세요.
 
-웹에 올릴 때는 dist 폴더 **안의 전체 내용**을 같은 경로에 배치합니다. 주소가 하위 폴더라면 폴더 이름 끝에 슬래시를 붙입니다. 웹 배포와 저장소 공개 설정은 별개입니다.
+GitHub Pages에서 실행한 로컬 대전은 정적 파일만 사용합니다. 세계 랭킹전과 친구 대전은 언어와 선택 선수를 유지한 채 공식 게임 서버로 이동합니다. 랭킹과 매칭은 공식 주소에서만 운영합니다.
+
+자체 서버로 구동할 때는 `server/index.mjs`에 정적 리소스 `ASSETS`와 D1 호환 `DB`를 연결하고 `drizzle/`의 SQL을 번호 순으로 적용합니다. 외부 요청에서 보낸 계정 식별 헤더는 신뢰하지 않습니다. 저장소의 서버 진입점은 기본적으로 게스트 모드입니다.
 
 ## 다음 작업
 

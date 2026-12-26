@@ -15,7 +15,7 @@ for(let f of ids)for(let p of ids)for(let n=1;n<=9;n++){
   }
   g.step()
  }
- assert(triggered&&g.stats[1].max===13&&g.f[0].y===0&&g.f[1].y===0)
+ assert(triggered&&g.stats[1].max===n+T.recipe(f,p).extra&&g.f[0].y===0&&g.f[1].y===0)
  withlink++
 }
 for(let first of ids){
@@ -33,7 +33,7 @@ for(let first of ids){
    g.step()
    if(i===12&&key!=='prebuffer')g.key(0,'tag')
   }
-  if(key==='prebuffer')assert.equal(g.stats[0].max,13)
+  if(key==='prebuffer')assert.equal(g.stats[0].max,1+T.recipe(first,g.f[0].id).extra)
   else assert(!g.logs.some(l=>l.what==='link'),first+' '+key)
   if(key==='guard'){assert(g.stats[1].blocks>0);blocked++}
   without++

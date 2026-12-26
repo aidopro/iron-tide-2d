@@ -1,12 +1,13 @@
 {
   "name": "iron-tide-2d",
-  "version": "3.6.5",
+  "version": "4.4.0",
   "private": true,
   "description": "8인 로스터와 2인 태그 토너먼트를 지원하는 2D 격투 게임",
   "engines": {"node": ">=20"},
   "scripts": {
     "build": "node tools/build.cjs",
     "snapshot": "node tools/build.cjs --snapshot",
-    "test": "node tools/build.cjs && node tests/assets.cjs && node tests/wakeup.cjs && node tests/combo.cjs && node tests/tag.cjs && node tests/cup.cjs && node tests/controls.cjs && node tests/touch.cjs"
+    "test:league": "node tests/league.mjs",
+    "test": "node tools/build.cjs && node tests/assets.cjs && node tests/language.cjs && node tests/launch.cjs && node tests/wakeup.cjs && node tests/combo.cjs && node tests/tag.cjs && node tests/cup.cjs && node tests/controls.cjs && node tests/touch.cjs && node tests/mira-v4.cjs && node tests/book.cjs && node tests/style.cjs && node tests/finale.cjs && node tests/contact.cjs && node tests/online-finale.cjs"
   }
 }

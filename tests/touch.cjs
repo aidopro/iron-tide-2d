@@ -52,6 +52,20 @@ let hits=0,links=0
 for(const id of Tide.fighters)for(let side=0;side<2;side++){
  const other=id==='mira'?'kai':'mira'
  const fresh=(easy=true)=>start(side?other:id,side?id:other,easy)
+ const [rising,retreat,drive]={
+  mira:[4,1,1],kai:[3,1,1],ren:[2,1,1],tae:[1,1,1],
+  sora:[3,1,1],noa:[4,2,2],zin:[5,1,1],ryu:[3,1,1]
+ }[id]
+ for(const easy of [true,false])for(const [dir,key,expected,count] of [[0,'k','high',Tide.moves[id].high.hits.length],[0,'m','cross',Tide.moves[id].cross.hits.length],
+  [1,'k','flurry',rising],[-1,'k','reverse',retreat],[1,'m','bolt',drive]]){
+  const {g,d,step,tap}=fresh(easy)
+  if(dir)d.begin(1,side,'stick',dir*(side?-1:1)*.96,0)
+  tap(easy?key:key==='k'?'m':'k',side)
+  step(2);d.release(1);step(80)
+  assert.equal(g.logs.find(q=>q.what==='move').name,expected)
+  assert.equal(g.logs.filter(q=>q.what==='hit').length,count,[id,side,easy,dir,key,expected].join(' '))
+  hits++
+ }
  for(const [key,expected] of Object.entries({j:'jab',k:'high',n:'low',m:'cross',y:'range',t:'tactic',auto:'jab',i:'super'})){
   const {g,d,step,tap,TouchDeck}=fresh()
   assert(TouchDeck.labels(false,id)[key])
@@ -59,8 +73,9 @@ for(const id of Tide.fighters)for(let side=0;side<2;side++){
   d.begin(1,side,'stick',side?-.85:.85,0)
   tap(key,side);step(2);d.release(1);step(300)
   const first=g.logs.find(l=>l.what==='move'&&l.i===side)
-  assert.equal(first?.name,expected,[id,side,key,first?.name].join(' '))
-  if(key==='i'||key==='auto')assert.equal(g.stats[side].max,10)
+  const named=({k:'flurry',m:'bolt'})[key]||expected
+  assert.equal(first?.name,named,[id,side,key,first?.name].join(' '))
+  if(key==='i'||key==='auto')assert.equal(g.stats[side].max,key==='i'?Tide.moves[id].super.hits.length:10)
   hits++
  }
  {
@@ -83,7 +98,7 @@ for(const id of Tide.fighters)for(let side=0;side<2;side++){
   const partner=g.bench[side].id
   tap('tag',side);d.release(3);step(300)
   assert.equal(g.f[side].id,partner)
-  assert.equal(g.stats[side].max,13)
+  assert.equal(g.stats[side].max,1+Tide.recipe(id,partner).extra)
   links++
  }
  {

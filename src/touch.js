@@ -1,6 +1,7 @@
 // Touch input shares the same per-player key stream as the keyboard.
 // One pointer can hold two axes. Each axis has its own stable source id.
 const TouchDeck=(()=>{
+ const tr=globalThis.TideLang?.tr??(s=>s)
  const moves=['l','r','d','w']
  function axes(x,y,previous=[]){
   const radius=Math.hypot(x,y)
@@ -66,24 +67,26 @@ const TouchDeck=(()=>{
   tae:['호포권','산악추','철퇴각','파성퇴','잡기','파암탄','철산고']
  }
  function labels(easy,id){
-  if(easy)return basics
-  const [j,k,n,m,t,y,u]=legacy[id]
-  return {j,k,n,m,t,y,u,i:'필살기',auto:'연속 ×2'}
+  const en=globalThis.TideLang?.en
+  if(easy)return en?Object.fromEntries(Object.entries(basics).map(([k,v])=>[k,tr(v)])):basics
+  const short={'월광륜':'Disc','진각':'Stomp','비룡각':'Dragon','화산진':'Burst','용맥파':'Wave','학익수':'Wing','승천장':'Rise','청류각':'River','백학각':'Crane','빙경진':'Mirror','유수장':'Palm','돌려차기':'Spin','청람각':'Gale','메이아 루아':'Moon','낙월각':'Drop','쌍월륜':'Twins','호포권':'Roar','산악추':'Hammer','철퇴각':'Mace','파성퇴':'Siege','파암탄':'Rock'}
+  const [j,k,n,m,t,y,u]=en?legacy[id].map(k=>short[k]||tr(k)):legacy[id]
+  return {j,k,n,m,t,y,u,i:tr("필살기"),auto:tr("연속 ×2")}
  }
  function mount(root,input,onStart){
   const decks=[0,1].map(side=>{
    const zone=document.createElement('section')
    const team=(side+1)+'P'
    zone.className='deck';zone.dataset.player=side
-   zone.setAttribute('aria-label',team+' 터치 조작')
+   zone.setAttribute('aria-label',team+tr(" 터치 조작"))
    zone.innerHTML=`
     <div class="steer">
       <div class="steering">
-      <div class="base"><div class="stick" data-cmd="stick" role="group" aria-label="${team} 이동, 위로 점프, 아래로 앉기">
+      <div class="base"><div class="stick" data-cmd="stick" role="group" aria-label="${team}">
        <i data-axis="l"></i><i data-axis="r"></i><i data-axis="w"></i><i data-axis="d"></i>
        <span class="thumb"></span>
       </div></div>
-      <div class="assist"><button data-cmd="g" aria-label="${team} 가드">가드</button><button data-cmd="tag" aria-label="${team} 태그">태그</button></div>
+      <div class="assist"><button data-cmd="g" aria-label="${team}"></button><button data-cmd="tag" aria-label="${team}"></button></div>
      </div>
     </div>
     <div class="offense">
@@ -154,12 +157,17 @@ const TouchDeck=(()=>{
   }
   function layout(g,easy){
    for(const [i,d] of decks.entries()){
-    d.zone.hidden=!g||i===1&&g.opts.mode!=='local'
+    d.zone.hidden=!g||(g.opts.mode==='online'?i!==g.opts.onlineSeat:i===1&&g.opts.mode!=='local')
     if(d.zone.hidden)continue
     const f=g.f[i],c=Tide.cast[f.id]
     d.zone.style.setProperty('--accent',c.col);d.zone.style.setProperty('--light',c.lite)
     d.zone.style.setProperty('--shade',c.deep)
     d.buttons.tag.hidden=!g.tag
+    d.zone.setAttribute('aria-label',d.team+tr(' 터치 조작'))
+    d.stick.setAttribute('aria-label',d.team+tr(' 이동, 위로 점프, 아래로 앉기'))
+    d.buttons.g.textContent=tr('가드')
+    d.buttons.g.setAttribute('aria-label',d.team+' '+tr('가드'))
+    d.pct=-1
     for(const [key,label] of Object.entries(labels(easy,f.id))){
      const b=d.buttons[key]
      if(b.textContent!==label)b.textContent=label
@@ -175,11 +183,11 @@ const TouchDeck=(()=>{
     if(d.pct!==pct){
      b.i.style.setProperty('--charge',pct+'%')
      b.i.classList.toggle('ready',pct===100)
-     b.i.setAttribute('aria-label',d.team+' 필살기 · '+(pct===100?'사용 가능':'충전 '+pct+'%'))
+     b.i.setAttribute('aria-label',d.team+tr(" 필살기 · ")+(pct===100?tr("사용 가능"):tr("충전 ")+pct+'%'))
      d.pct=pct
     }
     if(g.tag){
-     const link=g.canLink(i),label=!g.bench[i].life?'태그 KO':g.tagCD[i]?'태그 '+Math.ceil(g.tagCD[i]/60):link?'합동기':'태그'
+     const link=g.canLink(i),label=!g.bench[i].life?tr("태그 KO"):g.tagCD[i]?tr("태그 ")+Math.ceil(g.tagCD[i]/60):link?tr("합동기"):tr("태그")
      if(b.tag.textContent!==label){
       b.tag.textContent=label
       b.tag.setAttribute('aria-label',d.team+' '+label)

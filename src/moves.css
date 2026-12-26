@@ -1,0 +1,165 @@
+/* Match guide, separate from the HUD and combat inputs */
+#moveBook{
+ --hero:#fa61cd;--pale:#ffd6ff;--ink:#110f1b;--paper:#fff9ec;--rule:#ffffff23;
+ position:fixed;inset:0;isolation:isolate;margin:0 auto;width:100%;height:100%;height:100dvh;
+ max-width:none;max-height:none;border:0;color:var(--paper);overflow:hidden;
+ background:radial-gradient(ellipse at 8% 0%,#30243b 0%,#14111f 44%,#0d0b15 86%);padding:0
+}
+#moveBook::backdrop{background:#0d0b15}
+#moveBook,#moveBook *{touch-action:pan-y pinch-zoom}
+#moveBook button{font-family:TideKR,sans-serif;color:var(--paper);transition:background .1s,color .1s}
+#moveBook button:focus-visible{outline:2px solid var(--y);outline-offset:-2px;z-index:1}
+#moveBook button:hover{background-color:#ffffff19}
+#moveBook :is(h2,h3,h4,p,ul){margin:0;padding:0}
+.mbWrap{max-width:1210px;margin:auto;display:flex;flex-direction:column;height:100%;
+ padding:max(12px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.mbHead,.mbBrand,.mbDevices,.mbActions,.mbTabs,.mbTool,.mbKeys,.mbStep,.mbIntro{display:flex;align-items:center}
+.mbHead,.mbTool,.mbIntro{justify-content:space-between}
+.mbHead{padding:4px 0 12px;flex:none;gap:8px}
+.mbBrand{gap:14px;white-space:nowrap}
+.mbBrand i{font:30px/1 TideDisplay,sans-serif;color:var(--hero);letter-spacing:.3px}
+.mbBrand h2{font:28px/1.25 TideKR,sans-serif}
+.mbMode,.mbLegend{color:#c3bdcf;font-size:13px;font-weight:600}
+.mbActions{gap:18px}
+.mbDevices{background:#0a0812;border:1px solid #544e62;border-radius:6px;padding:3px;gap:2px}
+.mbDevices button{padding:0 15px;height:30px;font-size:15px;border-radius:3px}
+#moveBook .mbDevices button[aria-pressed=true]{background:#eee9df;color:var(--ink)}
+#moveBook .mbClose{font-size:16px;padding:0 18px;min-height:38px;background:var(--y);color:var(--ink);border-radius:4px;white-space:nowrap}
+.mbOnline{background:#623827;color:#ffebc4;font-size:13px;text-align:center;padding:3px}
+.mbFaces{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;flex:none}
+.mbFaces button{display:flex;align-items:center;background:#252231;border:1px solid var(--rule);min-width:0;border-radius:4px;overflow:hidden;font-size:18px}
+.mbThumb{display:block;width:48px;height:48px;object-fit:cover;object-position:50% 16%;flex:none}
+.mbFaces span{flex:1;white-space:nowrap}
+#moveBook .mbFaces button[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:#110d19}
+.mbBody{display:grid;grid-template-columns:min(24%,261px) minmax(0,1fr);gap:26px;margin-top:20px;min-height:0;flex:1}
+.mbFighter{display:flex;min-height:0;flex-direction:column;position:relative;overflow:hidden;align-self:stretch;background:#201b2b;border-radius:6px;border:1px solid var(--rule);max-height:710px}
+.mbPortrait{width:100%;min-height:0;flex:1;object-fit:cover;object-position:center 16%}
+.mbBio{background:linear-gradient(150deg,#292435,#191725);padding:18px;position:relative;border-top:4px solid var(--hero)}
+.mbBio strong{position:absolute;bottom:100%;left:0;font:54px/1 TideDisplay,sans-serif;letter-spacing:.8px;color:white;background:linear-gradient(0deg,#0e0816ed,transparent);width:100%;padding:40px 14px 4px;text-shadow:0 2px 8px #0009}
+.mbBio>div{display:flex;align-items:center;gap:10px}
+.mbBio h3{font:26px TideKR,sans-serif}
+.mbBio em{color:var(--pale);font-size:14px;font-style:normal;font-weight:700}
+#moveBook .mbBio p{font-size:15px;line-height:1.65;color:#ded9e6;margin-top:9px;word-break:keep-all;overflow-wrap:anywhere}
+.mbMain{min-height:0;display:flex;flex-direction:column}
+.mbTool{border-bottom:1px solid #686174;gap:8px}
+.mbTabs{gap:14px}
+#moveBook .mbTabs button{position:relative;min-height:44px;font-size:18px;color:#bdb7cb;padding:0 5px;white-space:nowrap}
+#moveBook .mbTabs button[aria-pressed=true]{color:var(--hero)}
+.mbTabs button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;background:var(--hero);height:3px}
+.mbLegend{white-space:pre-wrap}
+.mbScroll{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#675872 #17141e;scrollbar-width:thin;flex:1;padding-bottom:20px}
+.mbIntro{padding:13px 0;gap:10px}
+#moveBook .mbNotes{font-size:14px;color:#d5d1df;line-height:1.5;word-break:keep-all}
+.mbList{list-style:none}
+.mbList li{display:grid;grid-template-columns:minmax(146px,24%) minmax(124px,23%) 1fr;align-items:center;gap:14px;padding:12px 14px;min-height:66px;border-bottom:1px solid var(--rule);background:#ffffff04}
+.mbList li:nth-child(odd){background:#ffffff0a}
+.mbTitle small,.mbPairList small{display:block;color:var(--pale);font-size:12px;font-weight:700;line-height:1.5}
+.mbTitle h4,.mbPairList h4{font:19px/1.45 TideKR,sans-serif}
+.mbKeys{gap:5px;flex-wrap:wrap;color:var(--y)}
+.mbKeys b{font-family:Arial,sans-serif;font-size:16px;line-height:1}
+.mbKeys .mbNext{font-size:23px;color:#bbb4cc}
+.mbStep{gap:4px}
+.mbKeys kbd{font:700 15px/1.35 'Apple SD Gothic Neo','Malgun Gothic',sans-serif;min-width:27px;text-align:center;background:#383020;color:#ffdf7b;border:1px solid #826b36;border-bottom-width:3px;border-radius:5px;padding:4px 6px;white-space:nowrap}
+.mbDesc{font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;color:#eeeaf3}
+.mbDesc span{display:block;color:var(--pale);font-size:13px;font-weight:600;margin-bottom:3px}
+.mbPairList{margin-top:20px}
+.mbPairList>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.mbPairList>div>div{background:#252030;display:flex;align-items:center;gap:10px;border-left:2px solid var(--hero)}
+.mbPairList strong{font-size:15px}
+@media(max-width:1030px){
+ .mbTool{flex-wrap:wrap;gap:0}.mbLegend{font-size:12px;padding:6px 0}
+ .mbBody{gap:14px;grid-template-columns:22% minmax(0,1fr)}.mbBio{padding:12px}.mbBio h3{font-size:21px}.mbBio em{font-size:12px}
+ .mbList li{grid-template-columns:minmax(118px,24%) auto;gap:6px 8px;padding:10px 12px}
+ .mbKeys{justify-content:flex-end}.mbDesc{grid-column:1/-1;font-size:14px}
+ .mbFaces button{font-size:16px}.mbThumb{width:39px;height:43px}.mbTabs{gap:6px}
+}
+@media(max-width:800px),(max-height:555px){
+ .mbWrap{padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ .mbHead{padding:0 0 7px}.mbActions,.mbBrand{gap:8px}.mbBrand h2{font-size:22px}.mbBrand i{font-size:23px}
+ .mbDevices button{height:29px;font-size:14px;padding:0 11px}
+ #moveBook .mbClose{font-size:14px;padding:0 13px;min-height:36px}
+ .mbFaces{gap:4px}.mbFaces button{font-size:14px}.mbThumb{width:34px;height:36px}
+ .mbBody{display:flex;flex-direction:column;gap:0;margin-top:9px}
+ .mbFighter{display:flex;flex:none;flex-direction:row;align-items:stretch;max-height:none;background:#241d30}
+ .mbPortrait{width:66px;flex:0 0 66px;height:70px;object-position:center 14%}
+ .mbBio{padding:6px 10px;border-top:0;border-left:3px solid var(--hero);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;flex:1}
+ .mbBio strong{position:static;font-size:21px;color:var(--hero);background:none;width:auto;padding:0}
+ .mbBio h3{font-size:17px}.mbBio em{font-size:13px}
+ #moveBook .mbBio p{line-height:1.42;font-size:13px;margin:0;width:100%}
+ .mbMain{flex:1}.mbTabs{gap:8px}#moveBook .mbTabs button{font-size:16px;min-height:40px}
+ .mbIntro{padding:8px 1px}#moveBook .mbNotes{font-size:13px}
+ .mbTitle h4,.mbPairList h4{font-size:17px}
+ .mbKeys kbd{font-size:14px;min-width:24px;padding:3px 5px}
+ .mbList li{padding:9px 10px}
+}
+@media(max-width:625px){
+ .mbBrand i{display:none}.mbBrand h2{font-size:20px}.mbMode{font-size:12px}
+ .mbFaces{gap:3px}.mbFaces button{display:block;font-size:13px;line-height:1.7}
+ .mbThumb{width:100%;height:38px}.mbFighter .mbPortrait{height:auto;min-height:74px;max-height:95px;width:23%;flex-basis:23%}
+ #moveBook .mbBio p{font-size:12.5px}.mbBio{padding:6px 8px}
+ .mbTabs{gap:0;justify-content:space-between;width:100%}
+ .mbTool{width:100%}.mbLegend{font-size:12px;padding:0 0 4px}
+ .mbList li{grid-template-columns:minmax(92px,auto) 1fr;gap:5px}
+ .mbKeys{gap:3px}.mbStep{gap:2px}.mbKeys kbd{font-size:13px;min-width:22px;padding:3px 4px}
+ .mbDesc{font-size:13.5px;line-height:1.5}.mbTitle small{font-size:11px}.mbTitle h4{font-size:16px;word-break:keep-all}
+ .mbPairList .mbThumb{width:34px;height:50px}.mbPairList>div>div{gap:5px}.mbPairList strong{font-size:13px}
+}
+@media(max-width:365px){.mbMode{display:none}.mbTabs{font-size:14px}.mbList li{padding:8px 5px}.mbDevices button{padding:0 8px}}
+@media(max-height:555px){
+ .mbFighter{display:none}.mbBody{margin-top:3px}
+ .mbHead{padding-bottom:4px}.mbLegend{font-size:11px}
+ .mbThumb{width:30px;height:31px}.mbTabs{gap:4px}#moveBook .mbTabs button{font-size:15px;min-height:33px}
+ .mbIntro{padding:6px 1px}.mbList li{padding:8px 9px;min-height:54px;gap:4px 7px}
+}
+@media(max-height:555px) and (min-width:670px){
+ .mbList li{grid-template-columns:21% 26% 1fr}.mbDesc{grid-column:auto;font-size:13px}.mbKeys{justify-content:flex-start}
+ .mbKeys kbd{font-size:13px;min-width:22px;padding:3px 5px}
+}
+@media(max-height:380px) and (max-width:625px){.mbFaces .mbThumb,.mbLegend{display:none}.mbFaces button{min-height:30px}}
+#moveBook .mbThumb{pointer-events:none}
+#moveBook .mbPortrait{pointer-events:none}
+#moveBook .mbKeys b{color:#ffe196}
+#moveBook .mbKeys .mbNext{color:#c6bdd7}
+#moveBook .mbKeys{row-gap:4px}
+#moveBook .mbList li:has(.mbDesc span){grid-template-columns:minmax(140px,1fr) minmax(0,2fr)}
+#moveBook .mbList li:has(.mbDesc span) .mbDesc{grid-column:1/-1}
+#moveBook .mbList li:has(.mbDesc span) .mbKeys{justify-content:flex-end}
+@media(min-width:1031px){#moveBook .mbList li:has(.mbDesc span){grid-template-columns:minmax(120px,21%) minmax(240px,36%) 1fr;min-height:93px}
+ #moveBook .mbList li:has(.mbDesc span) .mbDesc{grid-column:auto}
+ #moveBook .mbList li:has(.mbDesc span) .mbKeys{justify-content:flex-start}}
+@media(max-width:625px){
+ #moveBook .mbList li:has(.mbDesc span){grid-template-columns:minmax(85px,auto) 1fr}
+ body.portrait #bar:has(#readMoves:not([hidden])) #fx{display:none}
+}
+@media(max-width:359px){body.portrait #bar button{padding:0 4px}}
+@media(max-height:330px) and (orientation:landscape){
+ #pauseActions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pauseActions [data-ui="quickMenu"]{grid-column:span 2!important}
+ #padSettings{align-items:safe center}
+}
+
+#moveBook .mbReplay{
+ display:inline-flex;align-items:center;justify-content:center;min-height:31px;margin-top:5px;padding:4px 11px;
+ border:1px solid var(--hero);font:14px TideKR,sans-serif;color:var(--pale);border-radius:4px;background:#0c0c19
+}
+#moveBook .mbReplay[aria-expanded=true],#moveBook .mbReplay:hover{color:#100f19;background:var(--hero)}
+#moveBook .mbFilm{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;background:#100e1a;overflow:hidden;
+ color:var(--pale);font:14px/1.6 TideKR,sans-serif;min-height:50px;justify-content:center}
+#moveBook .mbFilm canvas{position:static;display:block;width:min(100%,630px,80dvh);height:auto;max-width:none;max-height:none;aspect-ratio:16/9;object-fit:contain;border-radius:0}
+#moveBook .mbFilm>div{padding:4px 6px}
+@media(orientation:landscape) and (max-height:530px){#moveBook .mbFilm canvas{max-height:44dvh}}
+@media(max-width:650px){#moveBook .mbReplay{min-height:32px;padding:4px 10px}}
+
+#moveBook .mbPairList>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px}
+#moveBook .mbTeam{padding:11px 12px;flex-wrap:wrap;align-content:start;gap:7px 10px;min-width:0}
+#moveBook .mbTeam .mbThumb{width:45px;height:47px;object-fit:cover}
+#moveBook .mbPairTitle{flex:1;min-width:100px}
+#moveBook .mbPairNote{flex:1 0 100%;font-size:14px;line-height:1.55;color:#ddd8e5;word-break:keep-all}
+#moveBook .mbTeam:has(.mbFilm){grid-column:1/-1}
+#moveBook .mbTeam .mbFilm{flex:1 0 100%;min-width:0}
+#moveBook .mbPlayer{display:flex;width:100%;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:#0e0d18}
+#moveBook .mbPlayerKey{border-radius:5px;background:#252133;color:#f8f5f0;font-size:14px;min-height:38px;padding:6px 12px;border:1px solid #484058}
+#moveBook .mbPlayerKey:is(:hover,:focus-visible){border-color:var(--hero)}
+#moveBook .goPractice{background:var(--hero);color:#0b0a13;border-color:transparent}
+#moveBook .mbClock{font:700 14px monospace;color:var(--pale);padding-inline:4px}
+@media(max-width:600px){#moveBook .mbPlayerKey{padding:5px 9px}#moveBook .goPractice{order:5;flex:1 0 97%}}
