@@ -1,12 +1,14 @@
 # IRON TIDE 2D · V4.4
 
-**[한국어로 플레이](https://iron-tide-2d.aidopro.chatgpt.site/?lang=ko) · [Play in English](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en) · [World Ranked](https://iron-tide-2d.aidopro.chatgpt.site/?league=1&lang=en) · [친구 대전](https://iron-tide-2d.aidopro.chatgpt.site/?friends=tag&lang=ko)**
+**[한국어로 플레이](https://aidopro.github.io/iron-tide-2d/?lang=ko) · [Play in English](https://aidopro.github.io/iron-tide-2d/?lang=en) · [World Ranked](https://iron-tide-2d.aidopro.chatgpt.site/?league=1&lang=en) · [친구 대전](https://iron-tide-2d.aidopro.chatgpt.site/?friends=tag&lang=ko)**
 
 미라, 카이, 렌, 태, 소라, 노아, 진, 류가 각자의 홈 무대에서 맞붙는 2D 격투 게임입니다. 키보드와 터치를 지원합니다. 혼자 연습하거나 한 기기에서 둘이 겨룰 수 있습니다. 태그 토너먼트에는 8팀이 참가합니다.
 
 ![캐릭터와 태그 파트너 선택 화면](docs/roster.jpg)
 
 ## Play in English
+
+[Play on GitHub Pages](https://aidopro.github.io/iron-tide-2d/) · [Online server](https://iron-tide-2d.aidopro.chatgpt.site/) · [Fighter moves](https://aidopro.github.io/iron-tide-2d/?lang=en&moves=mira)
 
 Pick a fighter and a partner, then press **Start Match**. Move with **A / D**, jump with **W**, guard with **Space**, punch with **J** and kick with **K**. Land a **10-Hit** with **L** and tag with **Q** during hits 1–9 for a team finisher. Press **I** with full power for your fighter’s super.
 
