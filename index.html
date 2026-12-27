@@ -18,9 +18,6 @@ body{margin:0;overflow:hidden;background:var(--bg);color:#fff6e0;font-family:'Ap
 html,body{width:100%;height:100%;overscroll-behavior:none}
 body,main{min-height:0}
 main>*{flex-shrink:0}
-#mobileOptions{height:62px;padding:15px 2% 2px;display:flex;gap:7px;width:91%;max-width:600px}
-#mobileOptions button{font:17px TideKR,sans-serif;flex:1;background:#171323;color:#fff2de;border:1px solid #938b94;transform:skew(-7deg)}
-#mobileOptions button[aria-pressed=true]{color:#ffdd73;border-color:var(--y);background:#423228}
 #screen{position:absolute;top:var(--screen-top,0px);left:var(--screen-left,0px);width:var(--screen-width,100%);height:100vh;height:var(--screen-height,100dvh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:radial-gradient(ellipse at 50% 35%,#30213a 0,#100d1d 55%,#070610 100%)}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;touch-action:none;padding:0}
 button:focus-visible,button:focus-visible .hot{outline:3px solid var(--y);outline-offset:0}
@@ -63,14 +60,8 @@ canvas,#targets{width:100%;height:100%;position:absolute;inset:0;display:block}
  #brief{display:none}
 }
 
-#touchDraft{width:min(96%,540px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 0}
-#touchDraft button{border:1px solid var(--accent);border-left-width:4px;font:19px TideKR,sans-serif;text-align:right;position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 9px;height:clamp(39px,6.6dvh,54px);background:#181323}
-#touchDraft button:active{background:#3e3259}
-#touchDraft small{font:13px TideKR,sans-serif;color:var(--accent)}
-#touchDraft b{font-weight:400}
-#touchDraft b::after{content:" ›";color:var(--accent);font-weight:900}
 
-#mobileStart:active,#mobileOptions button:active,#bar button:active{filter:brightness(1.35);transform:translateY(2px)}
+#mobileStart:active,#bar button:active{filter:brightness(1.35);transform:translateY(2px)}
 /* The controls occupy their own space, outside the 16:9 playfield. */
 body{-webkit-touch-callout:none}
 #pad{
@@ -220,9 +211,6 @@ body.touching #bar{width:100%;justify-content:center}
 body.touching #bar nav{justify-content:center}
 body.touching #simple{display:none}
 #bar button{min-width:40px}
-#mobileOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 1% 0;height:auto}
-#mobileOptions button{min-height:38px;min-width:0;font-size:clamp(13px,3.15vw,17px)}
-#mobileOptions button[data-ui=cup]{grid-column:span 2}
 #tip{max-width:96%;word-break:keep-all;text-wrap:balance}
 body[data-theme="1"]{--y:#53f5ff}
 body[data-theme="2"]{--y:#fff1d6}
@@ -245,13 +233,9 @@ body.portrait.touching #screen,body.portrait.preview-pad #screen{padding-top:env
 body.portrait.dual #pad{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:100%;gap:5px;height:clamp(168px,39%,274px)}
 body.portrait.dual .deck+.deck{border:0;padding-left:0}
 body.portrait #tip{width:min(100%,620px);padding:7px 12px}
-body.portrait #mobileOptions{height:auto;width:min(96%,540px);margin-top:7px}
 body.portrait #mobileStart{margin:10px 0 3px;width:min(94%,540px);height:48px;transform:none;border-radius:8px}
 body.portrait.short #bar{height:38px}
 body.portrait.short #tip{display:none}
-body.portrait.short #touchDraft{gap:4px;margin-top:5px}
-body.portrait.short #touchDraft button{height:31px}
-body.portrait.short #mobileOptions button{min-height:31px}
 body.portrait.short #mobileStart{height:40px;margin-block:6px 2px;font-size:19px}
 #results{
  width:min(calc(100% - 20px),540px);margin:10px 0 0;padding:14px;
@@ -300,6 +284,9 @@ body.portrait.short #resultActions button{min-height:42px}
 #friendLobby[hidden],#friendLobby [hidden],#friendReconnect[hidden]{display:none}
 #friendCard{width:min(100%,500px);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#151126;border:1px solid #a08d72;border-top:4px solid var(--y);border-radius:9px;padding:clamp(13px,3vmin,25px);box-shadow:0 12px 42px #050411}
 #friendTitle{font:clamp(25px,5vw,36px)/1.15 TideKR,sans-serif;color:var(--y);margin:0 0 10px}
+#friendFormat{display:flex;gap:5px;margin:10px 0}
+#friendFormat button{flex:1}
+#friendLobby #friendFormat button[aria-pressed=true]{background:#ffd667;border-color:#ffefbb;color:#0c0a19}
 #friendStatus,#friendOpponent{font-size:15px;line-height:1.45;margin:7px 0;color:#f8efdf}
 #friendOpponent:empty{display:none}
 #friendTeam label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
@@ -478,7 +465,6 @@ body.portrait.short #resultActions button{min-height:42px}
 #moveBook .mbClock{font:700 14px monospace;color:var(--pale);padding-inline:4px}
 @media(max-width:600px){#moveBook .mbPlayerKey{padding:5px 9px}#moveBook .goPractice{order:5;flex:1 0 97%}}
 
-#mobileOptions button[data-ui=world]{grid-column:span 3;background:linear-gradient(110deg,#ffe991,#ffc043);border:none;color:#180e24;letter-spacing:.02em}
 #world,#world *{touch-action:pan-y}
 #world{--acid:#62fff0;--gold:#ffcf57;--fg:#fff7eb;--muted:#c0bacc;--panel:#171327;--hl:#fa61cd;--dim:#771760;--bg:transparent;margin:0;inset:0;position:fixed;width:100%;height:100%;max-width:100%;max-height:100%;border:none;padding:max(env(safe-area-inset-top),12px) max(env(safe-area-inset-right),18px) max(env(safe-area-inset-bottom),12px) max(env(safe-area-inset-left),18px);background:radial-gradient(ellipse at 15% 54%,#352344aa,transparent 66%),linear-gradient(#0a0815df,#0c0916f5),var(--bg) center/cover;color:var(--fg);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.42;word-break:keep-all;color-scheme:dark}
 #world[open]{display:flex;flex-direction:column}
@@ -591,8 +577,6 @@ body.portrait.short #resultActions button{min-height:42px}
 .languageLine #friendTitle,.languageLine #pauseTitle{margin:0}
 #screen [data-language]{font:16px/1.1 TideKR,sans-serif;padding:7px 12px;border:1px solid #65e8e0a8;border-radius:5px;background:#10232d;color:#92fff1;min-height:35px;white-space:nowrap}
 #screen [data-language]:hover,#screen [data-language]:focus-visible{background:#144450;color:white}
-#screen #mobileOptions [data-language]{font-size:clamp(12px,3.1vw,16px);padding:5px 2px;border-radius:0}
-#mobileOptions button[data-ui=world]{grid-column:span 2}
 #screen #wLanguage{font-size:15px}
 #screen .mbHead [data-language]{font-size:14px;padding:6px 9px}
 html:lang(en) #brief{min-width:0;margin-right:10px;white-space:normal;line-height:1.25;text-wrap:balance}
@@ -602,9 +586,6 @@ html:lang(en) #wStyle,html:lang(en) #wMove{max-width:93%;text-wrap:balance}
 html:lang(en) .wLock i{font-size:13px}
 html:lang(en) #pad button{overflow-wrap:normal;white-space:normal;letter-spacing:-.02em;line-height:1}
 html:lang(en) #pad .hits .long{font-size:clamp(10px,min(3.1cqw,10cqh),15px)}
-html:lang(en) #mobileOptions button{padding:4px 2px;line-height:1.07}
-html:lang(en) #touchDraft button small{font-size:clamp(10px,2.85vw,13px)}
-html:lang(en) #touchDraft button b{font-size:clamp(14px,4.15vw,19px)}
 html:lang(en) #tip{line-height:1.35}
 html:lang(en) .mbTabs{gap:6px}
 html:lang(en) .mbKeys{min-width:0}
@@ -652,7 +633,6 @@ html:lang(en) .mbTitle,html:lang(en) .mbDesc{min-width:0;overflow-wrap:anywhere}
  #world .wlPane{padding:10px 8px}
  html:lang(en) #wInfo .wlID{font-size:12px}
  html:lang(en) #wInfo .wStat{min-width:26px}
- #screen #mobileOptions [data-language]{font-size:11px}
 }
 @media (max-height:460px){
  .languageLine{margin-bottom:4px}
@@ -672,6 +652,303 @@ html:lang(en) .mbTitle,html:lang(en) .mbDesc{min-width:0;overflow-wrap:anywhere}
  #moveBook .mbClose{padding:0 3px}
  html:lang(en) #wInfo small{font-size:10px}
 }
+
+/* The front end fills the viewport independently of the 16:9 fight space. */
+body.at-menu #screen{padding:0;justify-content:center}
+body.at-menu #arena{width:100%;height:100%;box-shadow:none}
+body.at-menu :is(#fight,#targets){display:none}
+body.at-menu #fullscreenHelp{padding:12px}
+#front{
+ --ice:#68e7ff;--flame:#ff604e;--gold:#ffd561;--cream:#fff5df;--black:#0a0914;
+ --display:TideDisplay,Impact,sans-serif;--face:TideKR,"Apple SD Gothic Neo",sans-serif;
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:2;color:var(--cream);
+ background:radial-gradient(ellipse at center,#9a4354,#221936 70%);text-align:center;
+ font:400 1rem/1.12 var(--face);word-break:keep-all;
+}
+#front *{box-sizing:border-box}
+#front h1,#front b,#front strong{font-weight:400;margin:0}
+#front img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#front svg{height:1.25em;width:1.25em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#front button{touch-action:manipulation;color:inherit;transition:color .12s,filter .12s,transform .16s,background-color .12s;white-space:nowrap}
+#front button:focus-visible{outline:3px solid white;outline-offset:-4px;z-index:4}
+#front button:active{filter:brightness(1.18)}
+#front .skyline,#front .sunset,#front .sparks{position:absolute;inset:0;pointer-events:none}
+#front .skyline{object-position:50% 50%;filter:saturate(1.2);opacity:.92}
+.sunset{background:linear-gradient(#0b0822cd,#1e18336b 29%,#480d3029 49%,#140d2abe 79%,#0a0918 100%)}
+.sparks{background:radial-gradient(circle,#ffeaac 0 1px,#ff794486 2px,transparent 4px) 13% 61%/193px 151px,radial-gradient(circle,#ffbb7eb3 0 1px,transparent 2px) 45% 42%/117px 93px;opacity:.72;mask-image:linear-gradient(0deg,#0000,#000 45%,#0000 90%);animation:sparks 18s linear infinite}
+@keyframes sparks{to{background-position:calc(13% + 193px) calc(61% - 302px),calc(45% - 117px) calc(42% - 279px)}}
+.frontFrame{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);container-type:size;isolation:isolate}
+#front .blue{--team:var(--ice);--wash:#175d95}
+#front .red{--team:var(--flame);--wash:#b82330}
+.duelArt{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.wing{position:absolute;inset:0 auto 0 0;width:34%;filter:drop-shadow(0 0 10px #030210ab);background:var(--team);clip-path:polygon(0 0,100% 0,90% 100%,0 100%);transition:width .3s}
+.wing.red{left:auto;right:0;transform:scaleX(-1)}
+.inkFrame{position:absolute;inset:0 max(3px,.32cqw) 0 0;overflow:hidden;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);background:linear-gradient(140deg,var(--wash),#150e22)}
+.inkFrame:after,.inkFrame:before{content:"";position:absolute;inset:0;z-index:1}
+.inkFrame:after{background:linear-gradient(0deg,#090812 0%,#141125a1 13%,transparent 45%,transparent 80%,#09061644)}
+.inkFrame:before{background:radial-gradient(#140c23 1px,transparent 1.5px) 0 0/5px 5px;opacity:.23;mask-image:linear-gradient(23deg,#000,transparent 60%)}
+#front .inkFrame img{object-position:right 28%;transform-origin:55% 36%}
+#front .inkFrame img.enter{animation:join .23s cubic-bezier(.17,.84,.21,1)}
+@keyframes join{0%{transform:translateX(-6%) scale(1.11);filter:brightness(1.45)}100%{transform:none}}
+.frontTools{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;z-index:3;padding:clamp(9px,2.8cqh,40px) 2.5cqw;pointer-events:none}
+.frontTools button{pointer-events:auto}
+#front .thinTool,#front #frontLang{font:400 clamp(14px,min(1.47cqw,2.6cqh),24px)/1 var(--face);min-height:clamp(38px,5.5cqh,64px);padding:.42em 1em;border:1px solid #fff8e4b8;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:.46em;background:#0d0b1cec;box-shadow:0 2px 0 #0c07154f;color:var(--cream)}
+#front #frontLang{font:400 clamp(16px,min(1.7cqw,2.8cqh),26px)/1 var(--display);letter-spacing:.04em}
+html:lang(en) #front #frontLang{font:400 clamp(14px,min(1.47cqw,2.6cqh),24px)/1 var(--face)}
+#front:not([data-view=home]) #frontLang{display:none}
+#modeSelect{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(13px,4cqh,64px);isolation:isolate}
+#modeSelect:before{content:"";position:absolute;inset:0 29%;background:linear-gradient(90deg,transparent,#0805174d 22% 78%,transparent);pointer-events:none;z-index:-1}
+.frontLogo{font:400 min(7.4cqw,14cqh)/.87 var(--display);letter-spacing:-.025em;display:flex;align-items:center;gap:.12em;transform:rotate(-3deg);color:#fff6dd;filter:drop-shadow(0 .065em 0 #11091d) drop-shadow(0 3px 8px #100926b5);margin:0 0 1.8cqh;white-space:nowrap}
+#front .frontLogo b{color:#140e20;font-size:.9em;background:linear-gradient(#ff7255,#ff3529);clip-path:polygon(13% 0,100% 0,87% 100%,0 100%);padding:.04em .21em .07em .17em}
+.modeList{display:grid;gap:clamp(5px,1.22cqh,18px);width:min(29.5cqw,49cqh,620px)}
+.modeList button,#front .launch{
+ --tone:#ebdaba;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ height:clamp(41px,7.35cqh,95px);font:400 clamp(17px,min(2cqw,3.65cqh),44px)/1 var(--face);text-shadow:0 2px 0 #0c081a;
+}
+.modeList button:before,.modeList button:after,#front .launch:before,#front .launch:after{
+ content:"";position:absolute;inset:0;z-index:-1;background:var(--tone);clip-path:polygon(.36em 0,100% 0,calc(100% - .36em) 100%,0 100%);
+}
+.modeList button:after,#front .launch:after{inset:1.4px 2px;background:linear-gradient(104deg,#26203a 0,#14132b 26% 78%,#211b37);box-shadow:inset 0 -4px 0 #04051388}
+.modeList button svg{position:absolute;left:8.5%;color:var(--tone);width:1.1em;height:1.1em}
+.modeList button:nth-last-child(-n+2){--tone:var(--ice)}
+.modeList button span{padding-top:.12em}
+#front .modeList button.current,#front .launch{--tone:#fff0a0;color:#1b1020;text-shadow:none;filter:drop-shadow(0 3px 0 #a63829)}
+#front .modeList button.current{transform:scaleX(1.055)}
+#front .modeList button.current svg{color:inherit}
+#front .modeList button.current:after,#front .launch:after{background:linear-gradient(110deg,transparent 88%,#ae3f244d 88.3% 89%,transparent 89.2% 90%,#ae3f244d 90.1% 91%,transparent 91.1% 92%,#ae3f244d 92.2% 93%,transparent 93.3%),linear-gradient(#fff4aa,#ffd458 48%,#ffad38);box-shadow:inset 0 -3px #ff9321}
+#front .guideLink{background:#100e1fca;min-width:12em;border-color:#fff5d765}
+#front .guideLink svg{color:var(--gold)}
+/* Fighter select. A single strip serves both players and both reserve spots. */
+#front[data-view=pick] .wing{width:39%;bottom:27%;mask-image:linear-gradient(#000 76%,transparent 100%)}
+#front[data-view=pick] .inkFrame:after{background:linear-gradient(0deg,#090711 7%,#110d1eed 15%,#170d2224 51%,transparent 72%,#05062562)}
+#front[data-view=pick] .duelArt:after{content:"";position:absolute;inset:56% 0 0;background:linear-gradient(transparent,#0b0918dc 39%,#0b0918)}
+#front[data-view=pick] .sunset{background:linear-gradient(#0a0924d9 0%,#1d0d3755 25%,#7917281a 42%,#0a0719 72%)}
+#pickFighters{position:absolute;inset:0;isolation:isolate;--slotH:clamp(40px,min(5.1cqw,7.1cqh),82px);--sideX:4.5cqw}
+#front #pickTitle{position:absolute;top:4.4cqh;left:50%;transform:translateX(-50%) skewX(-8deg);font:400 min(3.45cqw,6.25cqh)/1 var(--face);white-space:nowrap;text-shadow:0 3px 0 #20152c,0 4px 20px #10081e}
+#front:lang(en) #pickTitle{font-family:var(--display);font-size:min(4.42cqw,7.2cqh);text-transform:uppercase;transform:translateX(-50%)}
+.formatBar,#cupFormat{position:absolute;top:14%;left:50%;transform:translateX(-50%) skew(-7deg);display:flex;align-items:stretch;justify-content:center;min-height:clamp(38px,5.5cqh,70px);background:#100d22e3;box-shadow:0 2px 10px #12091a77;border:1px solid #ffffff60;font-size:clamp(14px,min(1.4cqw,2.45cqh),26px)}
+#front .formatBar button{width:max(6em,8cqw);padding:.38em .5em .2em;color:#e8e2f2}
+#front .formatBar button[aria-pressed=true],#cupFormat{background:var(--cream);color:var(--black)}
+#cupFormat{align-items:center;padding:.3em 1em .1em;white-space:nowrap}
+.versus{position:absolute;top:36%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;line-height:.94}
+.versus i{position:absolute;width:153%;height:40%;left:-25%;top:29%;transform:rotate(-9deg);background:#ec4036;clip-path:polygon(0 25%,23% 12%,21% 1%,100% 2%,89% 39%,99% 46%,78% 70%,84% 81%,19% 98%,26% 87%,4% 90%,10% 58%,0% 57%,21% 43%)}
+#front .versus b{display:block;position:relative;font:400 min(10.5cqw,17cqh)/.97 var(--display);padding-right:.08em;color:var(--cream);letter-spacing:-.055em;-webkit-text-stroke:.026em #130b1d;paint-order:stroke fill;text-shadow:.03em .044em 0 #120b1d}
+.side{position:absolute;bottom:37.5%;left:var(--sideX);display:flex;flex-direction:column;align-items:flex-start;gap:1.3cqh;max-width:32%}
+.side.red{left:auto;right:var(--sideX);align-items:flex-end}
+#front .captain{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.12em .52em;text-align:left;position:relative;font-size:clamp(15px,min(1.6cqw,2.8cqh),32px);line-height:1.04;padding:0 .08em;text-shadow:0 2px 5px #0a0513;transform-origin:left center}
+#front .red .captain{grid-template-columns:1fr auto;text-align:right;transform-origin:right center}
+/* Extend each lead's touch target across the corresponding large portrait. */
+#front .captain:before{content:"";position:absolute;bottom:99%;left:-4.5cqw;width:32cqw;height:45cqh}
+#front .red .captain:before{left:auto;right:-4.5cqw}
+#front .captain:after{content:"";position:absolute;inset:-.15em -.5em;background:linear-gradient(90deg,#0f0c1ce0 0%,#0f0c1cac 70%,transparent);z-index:-1;transform:skew(-8deg)}
+#front .red .captain:after{transform:scaleX(-1) skew(-8deg)}
+.captain .sideTag{background:var(--team);color:#100c19;font:400 1.37em/1 var(--display);transform:skew(-7deg);padding:.13em .37em .19em;text-shadow:none;justify-self:start}
+.red .sideTag{grid-column:2;grid-row:1;justify-self:end}
+#front .captain strong{font:400 min(5.05cqw,8.6cqh)/.92 var(--display);text-shadow:0 .048em #100b19,0 .02em 10px #0f071bca;color:#fff9ea}
+.captain .discipline{grid-column:1/-1;color:#fff3e1;padding:.16em 0 .18em}
+#front .captain[aria-pressed=true] strong{color:var(--team)}
+#front .captain[aria-pressed=true] .sideTag{box-shadow:0 0 0 2px #130e1b,0 0 0 4px white}
+#front .mate{height:var(--slotH);padding-right:1.1em;background:#0d0b1def;display:flex;align-items:center;gap:.58em;font-size:clamp(14px,min(1.25cqw,2.23cqh),25px);border:1px solid var(--team);transform:skewX(-6deg)}
+#front .red .mate{flex-direction:row-reverse;padding-left:1.1em;padding-right:0}
+#front .mate[aria-pressed=true]{background:var(--team);color:var(--black);box-shadow:0 0 0 2px white}
+#front .mate b{color:var(--team);font:400 1.45em/1 var(--display)}
+#front .mate[aria-pressed=true] b{color:inherit}
+#front .mate img{width:calc(var(--slotH) * 1.36);object-position:55% 32%}
+#front .red img{transform:scaleX(-1)}
+#front .wing.red img{transform:none}
+#front #pickPrompt{position:absolute;bottom:38%;left:50%;transform:translateX(-50%);width:35%;font:400 clamp(14px,min(1.55cqw,2.78cqh),32px)/1.27 var(--face);text-shadow:0 2px 8px #040312}
+#pickPrompt b{display:block;font-size:1.25em;color:var(--team);margin-bottom:.15em}
+#fighters{position:absolute;bottom:13.5%;left:50%;transform:translateX(-50%);width:min(92%,166cqh);height:20.8%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:min(.58cqw,1.1cqh);padding-inline:.45%}
+#front .fighter{position:relative;min-width:0;min-height:0;isolation:isolate;background:#443750;transform:skewX(-5deg);border:2px solid #958899;box-shadow:0 3px 8px #0008;transition:transform .14s,filter .14s}
+#front .fighter img{position:absolute;inset:0;object-position:65% 31%;z-index:-1}
+#front .fighter .callSign{position:absolute;inset:auto 0 0;font:400 clamp(14px,min(1.6cqw,2.9cqh),32px)/1 var(--face);padding:27% 0 .3em;background:linear-gradient(transparent,#0c0814ed 74%);text-shadow:0 2px 4px #100b1b;transform:translateZ(0)}
+#front:lang(en) .fighter .callSign{font-family:var(--display);text-transform:uppercase;font-size:clamp(17px,min(2cqw,3.7cqh),40px)}
+#front .fighter .seatFlag{position:absolute;top:-2px;left:-2px;background:var(--team);color:#0f0b1d;font:400 clamp(14px,min(1.5cqw,2.7cqh),30px)/1 var(--display);padding:.1em .47em .18em;box-shadow:2px 2px 0 #100c1b}
+#front .fighter.red .seatFlag{left:auto;right:-2px}
+#front .fighter.red img{transform:none}
+#front .fighter:is(.blue,.red){border-color:var(--team);box-shadow:0 0 0 1px var(--team)}
+#front .fighter[aria-pressed=true]{transform:skewX(-5deg) translateY(-3%);box-shadow:0 0 0 2px white,0 0 17px var(--team);z-index:1}
+.pickFoot{position:absolute;bottom:0;inset-inline:4.5%;height:12%;display:grid;grid-template-columns:1fr min(35cqw,53cqh) 1fr;align-items:center}
+#front .pickFoot .launch{width:100%;font-size:clamp(19px,min(2.35cqw,4.25cqh),42px)}
+.pickFoot .thinTool{justify-self:end}
+#fightKind{justify-self:start;color:#ece3f7;font-size:clamp(14px,min(1.5cqw,2.6cqh),27px)}
+#fightKind:before{content:"";display:inline-block;width:.28em;height:.88em;transform:skew(-11deg);margin-right:.5em;background:var(--gold);vertical-align:middle}
+@media(hover:hover){
+ #front .thinTool:hover,#front #frontLang:hover,#front .guideLink:hover{color:var(--gold);border-color:var(--gold)}
+ #front .fighter:hover{transform:translateY(-5%) skewX(-5deg);border-color:white;filter:brightness(1.13);z-index:1}
+ #front .captain:hover,#front .mate:hover,#front .launch:hover{filter:brightness(1.16);transform:scale(1.035)}
+}
+/* Preferences are a whole page. Return to the same slot after closing. */
+#front[data-view=settings] .frontTools,#front[data-view=settings] .duelArt{display:none}
+#front[data-view=settings] .skyline{filter:blur(6px);opacity:.4}
+#front[data-view=settings] .sunset{background:#0b0a1b9e}
+#frontSettings{position:absolute;inset:0;margin:auto;display:flex;flex-direction:column;width:min(92%,49rem);height:min(93%,47rem);gap:min(2.2cqh,1.15rem);text-align:left;padding-block:1cqh;font-size:clamp(16px,min(2.1cqw,2.7cqh),21px)}
+.prefsBar{display:flex;justify-content:space-between;align-items:center}
+#front #prefsTitle{font-size:clamp(26px,5cqh,50px);transform:skewX(-6deg)}
+#prefTabs,.switchRow{display:flex;align-items:stretch;background:#120e20;border:1px solid #595066;border-radius:3px;overflow:hidden}
+#prefTabs{flex-shrink:0}
+#front #prefTabs button{flex:1 1 auto;min-height:42px;padding:.67em .42em .56em;color:#eee6fc}
+#front #prefTabs button[aria-pressed=true],#front .switchRow button[aria-pressed=true]{background:var(--gold);color:var(--black)}
+#front .prefBody,#front .prefBody *{touch-action:pan-y}
+#front .prefBody{min-height:0;overflow:auto;overscroll-behavior:contain;background:#0c0a1ce8;border-top:2px solid #ffda72;scrollbar-color:#ad90b8 #1e1b30}
+.prefLine{display:flex;gap:.7em;justify-content:space-between;align-items:center;min-height:clamp(60px,9cqh,79px);padding:.55em 1em;border-bottom:1px solid #4b435a91}
+.prefLine small{display:block;font:500 clamp(13px,1.7cqh,16px)/1.4 system-ui,sans-serif;color:#ddd3eb;margin-top:.22em}
+#front .prefLine button{font-size:max(14px,.94em);min-height:40px}
+#front .optionBtn,#front .toggle{padding:.5em 1em .38em;background:#272239;border:1px solid #7d718b;border-radius:4px}
+#front .toggle{width:5.6em;text-align:left;padding:.48em .66em .42em;display:flex;align-items:center;justify-content:space-between;color:#ddd7e3}
+#front .toggle:before{content:"";background:currentColor;width:.68em;height:.68em;border-radius:50%}
+#front .toggle[aria-pressed=true]{color:var(--ice);background:#163140;border-color:#6ed7e3ba}
+#front .switchRow button{padding:.5em .86em .38em;color:#f9f2ff}
+#front #frontSettings button:hover{filter:brightness(1.18)}
+#front .shadeControl{display:flex;align-items:center;gap:.6em}
+#front #lobbyOpacity{width:min(26cqw,13rem);height:40px;touch-action:none;accent-color:var(--gold);margin:0}
+.shadeControl output{width:3.2em;text-align:right;color:var(--gold)}
+#front #frontSettings .launch{width:min(100%,18em);align-self:center;height:clamp(45px,7cqh,68px);font-size:1.14em;flex-shrink:0}
+@container (max-aspect-ratio: 13/10){
+ #front .wing{width:36%}
+ .modeList{width:min(43cqw,47cqh)}
+ .frontLogo{font-size:min(9cqw,14cqh)}
+ #front[data-view=pick] .wing{width:40%}
+ #front .formatBar button{width:max(5.4em,10cqw)}
+ #front .captain{font-size:clamp(14px,1.7cqw,20px)}
+ #front .captain strong{font-size:6.6cqw}
+ #pickFighters{--sideX:3.6cqw}
+ #fighters{height:18%;bottom:14.5%}
+}
+@container (min-aspect-ratio: 19/10){
+ #front[data-view=pick] .wing{width:36%}
+ #front .side{bottom:37%}
+ .modeList{width:clamp(208px,27cqw,60cqh)}
+}
+@container (max-height:580px) and (min-aspect-ratio:1/1){
+ .frontTools{padding:2cqh 1.7cqw}
+ #front .thinTool,#front #frontLang,#front:lang(en) #frontLang{min-height:34px;padding:6px 10px}
+ #front .guideLink{min-width:0}
+ #modeSelect{gap:3cqh}
+ .modeList{gap:1.18cqh}
+ .modeList button{height:clamp(30px,9.13cqh,47px);font-size:clamp(14px,min(2.5cqw,4.5cqh),21px)}
+ .frontLogo{margin-bottom:1cqh;font-size:min(7.8cqw,13.5cqh)}
+ #front .formatBar button{width:10.5cqw;min-width:4.8em;padding-inline:.2em}
+ #front:lang(en) .formatBar button{min-width:5.42em}
+ .formatBar,#cupFormat{min-height:31px;top:13.5%}
+ #front .captain{font-size:14px}
+ #front .captain strong{font-size:min(6.1cqw,9.1cqh)}
+ #front .mate{height:clamp(30px,8.5cqh,41px);gap:.34em;padding-right:.56em}
+ #front .mate b{font-size:1.15em}
+ #front .red .mate{padding-left:.56em;padding-right:0}
+ #front .mate img{width:clamp(43px,11cqh,60px)}
+ #front .discipline{font:650 clamp(12px,2.7cqh,15px)/1.06 system-ui,sans-serif;padding:0}
+ #front .red .discipline{justify-self:end}
+ #front #pickPrompt{bottom:37%;font-size:14px}
+ #front #pickPrompt b{font-size:1.12em}
+ #fighters{height:21.5%;bottom:14%;width:min(94%,174cqh)}
+ #front .fighter .callSign{font-size:13px;padding-bottom:.22em}
+ #front:lang(en) .fighter .callSign{font-size:15px}
+ #front .fighter .seatFlag{font-size:13px;padding:.12em .32em}
+ .pickFoot{height:13%;inset-inline:3.5%}
+ #front .pickFoot .launch{height:min(10.5cqh,46px);font-size:clamp(16px,4.7cqh,23px)}
+ #frontSettings{height:96%;display:grid;grid-template-columns:minmax(130px,24%) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 14px;width:min(94%,980px)}
+ #frontSettings .prefsBar{grid-column:1/-1}
+ #frontSettings #prefTabs{flex-direction:column}
+ #front #prefTabs button{min-height:32px;padding:.36em .3em}
+ #frontSettings .prefBody{grid-area:2/2/4/3}
+ #front #frontSettings .launch{font-size:17px;height:40px}
+ .prefLine{min-height:47px;padding:.27em .8em}
+ #front .prefLine button{min-height:34px}
+ .prefLine small{margin:0}
+}
+@container (max-height:345px) and (min-aspect-ratio:1/1){
+ #front .captain .discipline{display:none}
+ #front .side{gap:1.7cqh}
+ .frontLogo{margin:0}
+ #modeSelect{gap:2.4cqh}
+ #front .modeList button{height:clamp(25px,9.4cqh,33px)}
+ #front #pickPrompt span{display:none}
+ #front .fighter .seatFlag{font-size:12px}
+}
+@container (max-aspect-ratio:1/1){
+ #front .frontTools{padding:min(2.5cqh,4.2cqw) 4cqw}
+ #front .thinTool,#front #frontLang{padding:.5em .76em;min-height:40px}
+ #front[data-view=home] .wing{width:52%;height:52%;mask-image:linear-gradient(#000 66%,transparent 100%);clip-path:polygon(0 0,100% 0,91% 100%,0 100%)}
+ #front[data-view=home] .wing.red{clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+ #front[data-view=home] .wing .inkFrame{clip-path:inherit}
+ #front[data-view=home] .inkFrame:after{background:linear-gradient(0deg,#0b081c 0%,transparent 49%,#0a071c55)}
+ #front[data-view=home] .skyline{object-position:50% 75%}
+ #modeSelect{justify-content:flex-end;padding-bottom:min(3.6cqh,6cqw);gap:min(2.6cqh,5cqw)}
+ #modeSelect:before{inset:44% 0 0;background:linear-gradient(transparent,#140a2385 21%,#0c0a1c 96%)}
+ .frontLogo{font-size:min(16.4cqw,10.3cqh);margin:0 0 1cqh}
+ .modeList{width:min(72%,46cqh);gap:min(1cqh,2.3cqw)}
+ .modeList button{height:clamp(40px,6.5cqh,76px);font-size:clamp(18px,min(5.25cqw,3.45cqh),30px)}
+ #front .guideLink{font-size:clamp(15px,2.3cqh,20px)}
+ #front[data-view=pick] .wing{width:48%;height:39%;bottom:auto;top:16%;clip-path:polygon(0 0,100% 0,89% 100%,0 100%);mask-image:linear-gradient(#000 76%,transparent)}
+ #front[data-view=pick] .wing .inkFrame{clip-path:inherit}
+ #front .captain:before{left:-3.6cqw;width:43cqw;height:26cqh}
+ #front .red .captain:before{left:auto;right:-3.6cqw}
+ #front[data-view=pick] .duelArt:after{inset:44% 0 0}
+ #front #pickTitle{font-size:clamp(21px,min(6.8cqw,4.2cqh),44px);top:min(3.35cqh,5.45cqw)}
+ #front:lang(en) #pickTitle{font-size:clamp(22px,min(7.1cqw,4.6cqh),48px)}
+ .formatBar,#cupFormat{top:calc(8% + 2px);min-height:clamp(36px,5.5cqh,52px);font-size:clamp(14px,3.9cqw,20px)}
+ #front .formatBar button{width:6.2em}
+ .versus{top:42.5%}
+ #front .versus b{font-size:min(11.5cqw,8.5cqh)}
+ .side{bottom:46%;left:3.6cqw;max-width:46%;gap:1cqh}
+ .side.red{right:3.6cqw}
+ #front .captain{font-size:clamp(13px,3.4cqw,21px)}
+ #front .captain strong{font-size:min(10.45cqw,7cqh)}
+ #front .captain .discipline{font:700 clamp(12px,3.25cqw,19px)/1.1 system-ui,sans-serif;padding:.28em 0}
+ #front .captain .sideTag{font-size:1.28em}
+ #front .mate{height:clamp(35px,5.5cqh,59px);padding:0 .64em 0 0;font-size:clamp(13px,3.32cqw,21px);gap:.4em}
+ #front .red .mate{padding:0 0 0 .64em}
+ #front .mate img{width:min(12cqw,7.25cqh)}
+ #front #pickPrompt{bottom:auto;top:57.5%;transform:translate(-50%,-50%);width:100%;display:flex;align-items:center;justify-content:center;gap:.6em;font-size:clamp(14px,3.6cqw,22px)}
+ #front #pickPrompt b{display:inline;font-size:1.08em;margin:0}
+ #front:lang(en) #pickPrompt{font-family:system-ui,sans-serif;font-size:clamp(12px,3.34cqw,20px);font-weight:600}
+ #front:lang(en) #pickPrompt b{font-weight:900}
+ #front:lang(en) .mate span{font-size:.85em}
+ #fighters{height:27.5%;width:min(94%,67cqh);bottom:11.5%;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:min(1cqh,2cqw)}
+ #front .fighter .callSign{font-size:clamp(14px,3.9cqw,23px)}
+ #front:lang(en) .fighter .callSign{font-size:clamp(16px,4.2cqw,24px)}
+ #front .fighter .seatFlag{font-size:clamp(14px,4cqw,20px)}
+ .pickFoot{grid-template-columns:1fr auto;gap:3cqw;height:10.5%;inset-inline:4cqw}
+ #fightKind{display:none}
+ #front .pickFoot .launch{height:clamp(42px,7.25cqh,64px);font-size:clamp(19px,5.6cqw,30px)}
+ #front .pickFoot .thinTool{font-size:clamp(14px,3.8cqw,22px);min-height:clamp(42px,7cqh,64px)}
+ #frontSettings{height:96%;max-height:48rem}
+ .prefLine{padding:.52em .65em}
+ #front .prefLine button{font-size:14px}
+ #front .switchRow button{padding-inline:.6em}
+}
+@container (max-width:550px) and (max-aspect-ratio:1/1){
+ #front .frontTools .thinTool{font-size:14px}
+ #front[data-view=pick] .frontTools button svg{display:none}
+ #front:lang(en) .prefLine:has(.switchRow){flex-wrap:wrap}
+}
+@container (max-width:366px) and (max-aspect-ratio:1/1){
+ #front .frontTools{padding:1.6cqh 2.45cqw}
+ #front #pickPrompt{font-size:12px;gap:.4em}
+ #front #pickPrompt span{display:none}
+ #front #pickPrompt b{font-size:14px}
+ #front:lang(en) #pickTitle{font-size:20px}
+ #front:lang(en) #frontOptions{font-size:13px}
+ #front .frontTools .thinTool{padding-inline:.48em}
+ #front .prefLine:has(.switchRow){flex-wrap:wrap}
+ #front .thinTool svg{display:none}
+}
+@container (max-height:690px) and (max-aspect-ratio:1/1){
+ .formatBar,#cupFormat{top:9%}
+ #front .frontTools{padding-top:1.55cqh}
+ #front .discipline{display:none}
+ #front .captain strong{font-size:5.75cqh}
+ #front[data-view=pick] .wing{top:17%}
+ #front .versus{top:40%}
+ #front .captain:before{height:23cqh}
+ .modeList button{height:6.75cqh}
+}
+@media(prefers-reduced-motion:reduce){
+ #front .sparks,#front .enter{animation:none!important}
+ #front *{transition:none!important}
+}
+body[data-motion=off] #front .sparks,body[data-motion=off] #front .enter{animation:none!important}
 
 </style>
 <!--
@@ -869,6 +1146,87 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body><main id="screen">
 <section id="arena" aria-label="아이언 타이드 2D">
 <canvas id="fight" width="1280" height="720" aria-label="아이언 타이드 2D 대전"></canvas>
+<section id="front" hidden aria-label="게임 메뉴">
+ <img id="venue" class="skyline" alt="" draggable="false">
+ <div class="sunset" aria-hidden="true"></div>
+ <div class="sparks" aria-hidden="true"></div>
+ <div class="frontFrame">
+  <div class="duelArt" aria-hidden="true">
+   <div class="wing blue"><div class="inkFrame"><img alt="" draggable="false"></div></div>
+   <div class="wing red"><div class="inkFrame"><img alt="" draggable="false"></div></div>
+  </div>
+  <div class="frontTools">
+   <button class="thinTool" data-ui="lobby:home" id="modeBack" hidden><svg viewBox="0 0 24 24"><path d="M3 5h7v6H3zM14 5h7v6h-7zM3 15h7v4H3zM14 15h7v4h-7z"/></svg><span>대전 모드</span></button>
+   <button class="thinTool" id="frontLang" data-ui="language" data-language>ENGLISH</button>
+   <button class="thinTool" data-ui="settings" id="frontOptions"><svg viewBox="0 0 24 24"><path d="m10 2-.7 2.5-2 .9-2.4-1-2.3 3.9 2 1.8v3.8l-2 1.8 2.3 3.9 2.4-1 2 .9L10 22h4l.7-2.5 2-.9 2.4 1 2.3-3.9-2-1.8v-3.8l2-1.8-2.3-3.9-2.4 1-2-.9L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg><span>설정</span></button>
+  </div>
+  <section id="modeSelect" aria-label="대전 모드">
+   <div class="frontLogo" role="img" aria-label="IRON TIDE 2D"><span>IRON TIDE</span><b>2D</b></div>
+   <div class="modeList" role="group" aria-label="대전 모드">
+    <button data-ui="lobby:cpu"><svg viewBox="0 0 32 32"><path d="m6 5 6 1 16 16-6 6L6 12zM18 23l6-6m-2 9 4 4M6 27l7-7M21 11l5-5m-22 16 6 6"/></svg><span>CPU 대전</span></button>
+    <button data-ui="lobby:local"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><path d="M2 26v-1c0-8 18-8 18 0v1M21 7a5 5 0 0 1 0 10m2 2c5 0 7 3 7 7"/></svg><span>2인 대전</span></button>
+    <button data-ui="lobby:training"><svg viewBox="0 0 32 32"><path d="M12 6V3h8v3M10 7h12l2 3v15l-2 3H10l-2-3V10zM8 13h16M8 22h16"/></svg><span>연습</span></button>
+    <button data-ui="lobby:cup"><svg viewBox="0 0 32 32"><path d="M9 5h14v6c0 12-14 12-14 0zM9 8H3c0 6 2 8 7 9m13-9h6c0 6-2 8-7 9m-6 4v6m-6 0h12"/></svg><span>태그 토너먼트</span></button>
+    <button data-ui="friends"><svg viewBox="0 0 32 32"><path d="m18 10 3-3a6 6 0 1 1 8 9l-5 5a6 6 0 0 1-9-1M14 22l-3 3a6 6 0 0 1-8-9l5-5a6 6 0 0 1 9 1M11 21l10-10"/></svg><span>친구 대전</span></button>
+    <button data-ui="world"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M4 12h24M4 20h24"/></svg><span>세계 랭킹전</span></button>
+   </div>
+   <button class="thinTool guideLink" data-ui="readMoves"><svg viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v14"/></svg><span>조작과 기술표</span></button>
+  </section>
+  <section id="pickFighters" hidden aria-labelledby="pickTitle">
+   <h1 id="pickTitle">캐릭터 선택</h1>
+   <div class="formatBar" id="localFormat" role="group" aria-label="경기 형식"><button data-ui="single">일반전</button><button data-ui="tag">태그전</button></div>
+   <div id="cupFormat" hidden>8강 태그 토너먼트</div>
+   <div class="versus" aria-hidden="true"><i></i><b>VS</b></div>
+   <div class="side blue">
+    <button class="captain" data-ui="seat:0"><span class="sideTag"></span><strong></strong><span class="discipline"></span></button>
+    <button class="mate" data-ui="seat:2"><img alt=""><span>동료</span><b></b></button>
+   </div>
+   <div class="side red">
+    <button class="captain" data-ui="seat:1"><span class="sideTag"></span><strong></strong><span class="discipline"></span></button>
+    <button class="mate" data-ui="seat:3"><img alt=""><span>동료</span><b></b></button>
+   </div>
+   <div id="pickPrompt" role="status" aria-live="polite" aria-atomic="true"></div>
+   <div id="fighters" role="group" aria-label="캐릭터 선택"></div>
+   <div class="pickFoot">
+    <span id="fightKind"></span>
+    <button id="fightNow" class="launch" data-ui="start">대전 시작</button>
+    <button class="thinTool" data-ui="readMoves"><svg viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v14"/></svg><span>기술표</span></button>
+   </div>
+  </section>
+  <section id="frontSettings" hidden aria-labelledby="prefsTitle">
+   <div class="prefsBar"><h1 id="prefsTitle">설정</h1><button class="thinTool" data-ui="resume">닫기</button></div>
+   <div id="prefTabs" role="group" aria-label="설정 분류">
+    <button data-ui="prefs:match">대전</button><button data-ui="prefs:controls">조작</button><button data-ui="prefs:effects">화면과 소리</button>
+   </div>
+   <div class="prefBody">
+    <div data-pref="match">
+     <div class="prefLine"><span>난이도</span><div class="switchRow"><button data-ui="level:0">쉬움</button><button data-ui="level:1">보통</button><button data-ui="level:2">어려움</button></div></div>
+     <div class="prefLine" id="watchRow"><span>감독 모드<small>두 선수가 자동으로 대전합니다.</small></span><button class="toggle" data-ui="lobby:watch"></button></div>
+     <div class="prefLine" id="mirrorRow"><span>분신 태그<small>선발과 같은 캐릭터를 동료로 씁니다.</small></span><button class="toggle" data-ui="mirror"></button></div>
+     <div class="prefLine" id="swapRow"><span>태그 동료</span><button class="optionBtn" data-ui="swap">양쪽 파트너 교환</button></div>
+     <div class="prefLine"><span>시범 대전</span><button class="optionBtn" data-ui="demo">REN vs TAE</button></div>
+    </div>
+    <div data-pref="controls" hidden>
+     <div class="prefLine"><span>조작 방식</span><div class="switchRow"><button data-ui="controls:easy">간편 조작</button><button data-ui="controls:classic">기존 조작</button></div></div>
+     <div class="prefLine"><span>터치 조작</span><button class="toggle" data-ui="pad"></button></div>
+     <div class="prefLine"><label for="lobbyOpacity">조작부 불투명도</label><div class="shadeControl"><input id="lobbyOpacity" type="range" min="15" max="100" step="1"><output for="lobbyOpacity"></output></div></div>
+     <div class="prefLine"><span>언어</span><button data-ui="language" data-language>ENGLISH</button></div>
+     <div class="prefLine"><button class="optionBtn" data-ui="guide">조작과 기술표</button></div>
+    </div>
+    <div data-pref="effects" hidden>
+     <div class="prefLine"><span>타격 스타일</span><div class="switchRow"><button data-ui="skin0">아케이드</button><button data-ui="skin1">네온</button><button data-ui="skin2">수묵</button></div></div>
+     <div class="prefLine"><span>화면 흔들림</span><button class="toggle" data-ui="quiet"></button></div>
+     <div class="prefLine"><span>타격 효과 강도</span><button class="optionBtn" data-ui="effects"></button></div>
+     <div class="prefLine"><span>소리</span><button class="toggle" data-ui="mute"></button></div>
+     <div class="prefLine"><span>캐릭터 음성</span><button class="toggle" data-ui="voices"></button></div>
+     <div class="prefLine" id="wideRow"><button class="optionBtn" data-ui="wide"></button></div>
+    </div>
+   </div>
+   <button class="launch" data-ui="resume">설정 완료</button>
+  </section>
+ </div>
+</section>
+
 <div id="targets" role="group" aria-label="게임 메뉴"></div>
 <div id="pad" role="group" hidden aria-label="터치 조작"></div>
 <div id="gameTools" hidden>
@@ -912,13 +1270,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="actions"><button type="button" id="retryLoad" hidden>다시 시도</button><button type="button" id="cancelLoad" hidden>뒤로</button><a href="https://iron-tide-2d.aidopro.chatgpt.site/" id="rescue">웹 버전 열기</a></div>
 </div>
 </section>
-<div id="touchDraft" hidden aria-label="선수 바꾸기">
-<button data-ui="cycle0"><small>1P</small><b></b></button>
-<button data-ui="cycle1"><small>상대</small><b></b></button>
-<button data-ui="partner0"><small>1P 동료</small><b></b></button>
-<button data-ui="partner1"><small>상대 동료</small><b></b></button>
-</div>
-<div id="mobileOptions" hidden aria-label="대전 종류"><button data-ui="single">일반</button><button data-ui="tag">태그</button><button data-ui="cup">8강 태그전</button><button data-ui="cpu">CPU 대전</button><button data-ui="local">2인 대전</button><button data-ui="training">연습</button><button data-ui="director">감독 모드</button><button data-ui="friends">친구 대전</button><button data-ui="world">세계 랭킹전  ·  자동 매칭</button><button type="button" data-ui="language" data-language>ENGLISH</button></div>
 <button id="mobileStart" data-ui="start" hidden>대전 시작</button>
 <section id="results" hidden aria-label="경기 결과">
  <strong id="resultWinner"></strong>
@@ -971,6 +1322,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="friendLobby" hidden role="dialog" aria-modal="true" aria-labelledby="friendTitle">
  <div id="friendCard">
   <div class="languageLine"><h2 id="friendTitle" tabindex="-1">친구 대전</h2><button type="button" data-ui="language" data-language>ENGLISH</button></div>
+  <div id="friendFormat" role="group" aria-label="경기 형식"><button type="button" data-format="single">일반전</button><button type="button" data-format="tag">태그전</button></div>
   <p id="friendStatus" role="status"></p>
   <div id="friendLinkBox" hidden>
    <label for="friendLink">친구 초대 링크</label>
@@ -1079,7 +1431,7 @@ function makeLanguage(messages,env){
   init(){bind(env.document.querySelector('title'));bind(env.document.getElementById('screen'));render()}}
 }
 
-window.TideLang=makeLanguage({"미라":"Mira","번개 · 기동전":"Lightning · Mobility","뇌광난무":"Thunderstorm","천공 낙뢰":"Skybolt","번개 도약":"Volt Leap","자전 낙각":"Violet Heel Drop","카이":"Kai","화염 · 돌파":"Fire · Rushdown","화룡연권":"Fire Dragon Flurry","홍련 철산고":"Crimson Shoulder","적룡 연환":"Red Dragon Chain","역화권":"Backdraft Fist","회전 뒤차기":"Spinning Back Kick","밀어차기":"Push Kick","앞손 훅":"Lead Hook","낙뢰 추격":"Lightning Chase","도약 강타":"Leaping Smash","비연수":"Swallow Strike","쌍월장":"Twin Moon Palm","연화장":"Lotus Palm","수면 베기":"Surface Slash","풍차각":"Windmill Kick","나비 비상각":"Butterfly Rise","월광륜":"Moon Wheel","반월 이탈":"Crescent Retreat","철추권":"Iron Hammer","낙산추":"Mountain Drop","철산 훅":"Iron Hook","진각":"Stomp","비룡슬":"Dragon Knee","불꽃 날아차기":"Flying Flame Kick","용맥파":"Dragon Wave","화산진":"Volcanic Burst","렌":"Ren","장법 · 반격":"Palm Strikes · Counters","빙결참":"Frost Cleave","유수장":"Flowing Palm","빙월각":"Ice Moon Kick","월광 반격":"Moon Counter","태":"Tae","철산고 · 잡기":"Shoulder · Grappling","맹호진":"Tiger Quake","맹호 철산고":"Tiger Shoulder","철벽 붕산":"Mountain Breaker","철벽 분쇄":"Iron Crusher","학익수":"Crane Wing","승천장":"Rising Palm","쇄빙수":"Icebreaker","청류각":"River Kick","백학각":"White Crane Kick","설풍각":"Snowstorm Kick","서리 비상":"Frost Rise","운학각":"Cloud Crane Kick","비학장":"Flying Crane Palm","빙정쌍아":"Twin Ice Fangs","빙경진":"Ice Mirror","호포권":"Tiger Roar","산악추":"Mountain Hammer","호아권":"Tiger Fang","철퇴각":"Iron Mace Kick","파성퇴":"Siege Kick","범의 무릎":"Tiger Knee","호랑이 무릎":"Rising Tiger Knee","낙호추":"Tiger Drop","두 발 날리기":"Double Launch","파암탄":"Rock Shot","포호 던지기":"Tiger Clutch","범 내려꽂기":"Tiger Slam","비연십각":"Ten Swallows","십연포":"Ten Cannons","빙하십식":"Glacier Forms","맹호십격":"Tiger Barrage","비룡각":"Dragon Kick","뇌조 비상":"Thunderbird Rise","화룡 돌격":"Fire Dragon Rush","빙학 장타":"Frost Palm","맹호 강습":"Tiger Pounce","소라":"Sora","태권도 · 제공권":"Taekwondo · Air Control","창공 칠성각":"Seven Stars","비연 이단차기":"Double Swallow Kick","푸른 매":"Blue Falcon","구름 밟기":"Cloud Step","운해사":"Cloud Temple","청람각":"Gale Kick","비취십각":"Jade Flurry","천공낙하":"Skyfall","물결처럼 뻗는 바람의 칼날":"Launches a rippling blade of wind.","도약으로 하단을 넘고 차 내려온다":"Leaps over lows and kicks down.","두 번의 발차기로 상대를 공중에 띄운다":"Two kicks launch the opponent.","노아":"Noa","카포에이라 · 회전":"Capoeira · Spins","태양 나선무":"Solar Spiral","황혼의 반달":"Dusk Crescent","황금 독사":"Golden Viper","징가":"Ginga","살바도르":"Salvador","황금 물결":"Golden Wave","리듬 브레이크":"Rhythm Break","태양 선회":"Solar Spin","낮게 흐르는 파동은 앉아서만 막을 수 있다":"A low wave that must be blocked crouching.","상체를 숙여 상단을 피하고 발목을 벤다":"Ducks under highs and sweeps the ankles.","낮게 한 번, 위로 한 번 돌려 찬다":"Spins through a low kick and a rising kick.","진":"Zin","복싱 · 압박":"Boxing · Pressure","녹광 데몰리션":"Neon Demolition","피스톤 러시":"Piston Rush","록 불":"Rock Bull","더킹 카운터":"Duck Counter","언더그라운드 짐":"Underground Gym","소닉 붐":"Sonic Boom","캐논 러시":"Cannon Rush","불릿 해머":"Bullet Hammer","양 주먹으로 묵직한 충격파를 보낸다":"Both fists send out a heavy shock wave.","짧게 파고들어 버티며 몸통을 친다":"Takes a hit on the way in and lands a body blow.","좌우로 두 번 치고 어퍼컷으로 마무리":"Two alternating punches lead into an uppercut.","류":"Ryu","인술 · 기습":"Ninjutsu · Ambush","홍월 잔영진":"Blood Moon Mirage","그림자 꿰기":"Shadow Pierce","붉은 늑대":"Red Wolf","안개 걸음":"Mist Step","홍월 신사":"Blood Moon Shrine","쌍월륜":"Twin Moons","암영십섬":"Shadow Flurry","월영습격":"Moon Ambush","두 장의 회전 칼날이 시차를 두고 날아간다":"Two spinning blades fly out a beat apart.","잠깐 몸을 감추고 장거리를 돌파한다":"Vanishes briefly and closes a long gap.","빠르게 도약해 높은 곳에서 내리친다":"Leaps high and strikes down from above.","태극 앞지르기":"Taegeuk Jab","솔 팔마":"Sol Palma","스냅 잽":"Snap Jab","수리검권":"Shuriken Fist","몸통 연계":"Body Chain","뒤지르기":"Reverse Punch","뒤손 치기":"Rear Strike","리버 어퍼":"Liver Uppercut","암습":"Ambush","돌려차기":"Roundhouse","메이아 루아":"Meia Lua","견제 하이킥":"Checking High Kick","낙월각":"Moon Drop","비상 옆차기":"Flying Side Kick","하스테이라":"Rasteira","하단 쓸기":"Low Sweep","공중 타격":"Air Strike","날아차기":"Flying Kick","쌍뢰 비천":"Twin Thunder","두 번 교차한 뒤 양쪽에서 낙뢰를 내린다.":"Cross twice, then call down lightning from both sides.","뇌염쌍룡":"Storm Dragons","카이가 불로 띄우고 미라가 번개를 내려꽂는다.":"Kai launches with fire. Mira brings the lightning down.","빙뢰 만화경":"Frost Prism","렌이 얼린 상대를 미라의 낙뢰가 꿰뚫는다.":"Ren freezes the target for Mira’s lightning strike.","뇌호 붕천":"Thunder Tiger","태가 던진 상대를 공중에서 감전시켜 내리꽂는다.":"Tae throws the target into a midair shock and a hard slam.","천뢰 유성각":"Meteor Kicks","두 발차기가 하늘까지 치솟아 떨어진다.":"Both fighters kick skyward and crash down together.","극광 삼바":"Aurora Samba","풍차의 궤도에 전류를 흘려보낸다.":"Electricity races along the arc of a spinning kick.","자전 파일벙커":"Volt Driver","감전시킨 상대를 스트레이트로 관통한다.":"A straight punch blasts through a stunned target.","뇌월일섬":"Storm Shadow","낙뢰 속을 분신이 가로질러 뒤에서 벤다.":"A double darts through the lightning and cuts from behind.","쌍룡 폭쇄":"Twin Dragon Blast","발밑에서 시작해 좌우의 불기둥이 합쳐진다.":"Flames erupt underfoot and two pillars of fire converge.","빙화 교차진":"Flash Freeze","불기둥 한가운데서 얼린 뒤 열기로 깨뜨린다.":"Ice forms inside a pillar of fire, then shatters in the heat.","용호 포효":"Dragon & Tiger","태가 머리 위로 던지고 카이가 착지점을 폭발시킨다.":"Tae throws overhead. Kai detonates the landing spot.","화룡 승천각":"Rising Dragon","불길을 타고 올라가 발뒤꿈치로 찍는다.":"Ride the flames up and bring a heel down hard.","일몰 윤무":"Sunset Dance","발목을 쓸고 불꽃 바퀴를 위로 튕긴다.":"Sweep the ankles and send a wheel of fire upward.","용광로":"Furnace","진의 주먹이 불기둥을 정면으로 뚫는다.":"Zin punches straight through a pillar of fire.","적야 화둔":"Night Fire","두 그림자가 교차한 자리에 불길이 터진다.":"Flames burst where the two shadows cross.","쌍학 유빙":"Twin Cranes","얼음벽 두 겹이 안쪽으로 무너진다.":"Two walls of ice collapse inward.","설산 붕락":"Avalanche","태가 던진 상대를 렌이 공중에서 얼린다. 태가 바닥에 깨뜨린다.":"Tae throws, Ren freezes the target in midair, and Tae shatters the ice on impact.","서리 날갯짓":"Frost Wings","회오리로 띄워 얼린 뒤 뒤꿈치로 깬다.":"A whirlwind lifts the target into the ice. A heel kick breaks it.","백야 나선":"Polar Spiral","얼음으로 다리를 묶고 회전 발차기로 부순다.":"Ice traps the legs before a spinning kick breaks it apart.","빙하 파쇄권":"Glacier Breaker","얼음 감옥을 한 방에 관통한다.":"One punch smashes through an icy prison.","월하 설영":"Snow Shadow","얼린 상대 앞뒤로 칼자국을 새겨 깨뜨린다.":"Slashes from both sides split the ice.","쌍호 태산격":"Twin Tigers","공중으로 주고받은 뒤 함께 지면에 꽂는다.":"Pass the opponent back and forth in the air, then slam down together.","폭풍 산맥":"Storm Peaks","위로 던진 상대를 소라가 두 번 차서 내린다.":"Sora kicks the airborne opponent down with two strikes.","대지의 맥동":"Earth Pulse","바닥을 쓸어 띄우면 태가 받아 메친다.":"A sweep pops the target up for Tae to catch and slam.","철산 지진권":"Iron Quake","진의 주먹으로 날려 태의 두 손에 넘긴다.":"Zin punches the opponent straight into Tae’s hands.","야수의 발톱":"Beast Claw","들어 던진 뒤 그림자가 공중에서 십자를 그린다.":"A shadow carves a cross in the air after the throw.","비연 쌍성":"Twin Stars","회오리 사이를 번갈아 뛰어 두 발로 찍는다.":"Leap through alternating whirlwinds for a double stomp.","태양의 날개":"Sun Wings","손을 짚고 올려 차면 소라가 공중 추격한다.":"A handstand kick sets up Sora’s aerial chase.","스카이 브레이크":"Sky Break","공중에서 떨군 상대를 진이 정면으로 받아친다.":"Zin meets the falling opponent with a head-on punch.","일식 낙성각":"Falling Eclipse","공중 가위차기와 분신이 세 방향에서 덮친다.":"A scissor kick and a double attack from three angles.","쌍일환":"Twin Suns","두 풍차가 바닥부터 공중까지 맞물린다.":"Two windmill kicks interlock from the ground to the sky.","황혼의 종":"Dusk Bell","하단을 쓸어 비운 자리에 진의 주먹이 들어간다.":"A low sweep opens a path for Zin’s punch.","금환 월식":"Golden Eclipse","회전축 양끝에서 분신의 칼날이 겹친다.":"A double crosses blades at both ends of the spin.","더블 임팩트":"Double Impact","양쪽에서 박자를 늦춘 강펀치 두 발을 넣는다.":"Heavy punches land from opposite sides, a beat apart.","크림슨 러시":"Crimson Rush","몸통 두 번과 그림자 베기 뒤에 주먹을 꽂는다.":"Two body blows and a shadow slash set up the final punch.","그림자 분신진":"Shadow Legion","네 방향의 잔상이 사라진 뒤 칼자국이 터진다.":"Four afterimages vanish before the cuts burst open.","섬광 4연각":"Flash Flurry","뇌광 파워 펀치":"Volt Power Punch","솟구치는 불기둥":"Pillar of Fire","역화 내려찍기":"Backdraft Slam","작열 철산고":"Blazing Shoulder","홍련 회신격":"Crimson Turn","쇄빙 쌍장":"Icebreaker Palms","거울 흘리기":"Mirror Parry","빙경 반조":"Frost Reflection","빙하 지맥":"Glacier Fault","운학 낙장":"Crane Drop","사자 메치기":"Lion Throw","산왕 들어찍기":"Summit Slam","지축 밟기":"Earth Stomp","맹호 낙하":"Tiger Dive","철문 붕괴":"Iron Gate Crash","비천 가위각":"Sky Scissors","청풍 뒤후려차기":"Gale Hook Kick","백로 내려차기":"Heron Axe Kick","쌍익 연환":"Twin Wings","물구나무 풍차":"Handstand Spin","반달 기상차기":"Crescent Rise","태양 공중제비":"Solar Flip","황금 소용돌이":"Gold Vortex","리버 머신건":"Liver Barrage","풀백 카운터":"Pull Counter","캐논 스트레이트":"Cannon Straight","터미널 훅":"Terminal Hook","숏 보디":"Short Body Shot","그림자 협공":"Shadow Pincer","매화 공중제비":"Blossom Flip","그믐 일섬":"New Moon Flash","낙영 쐐기":"Falling Spike","열화 붕권":"Blazing Fist","화룡 승천추":"Dragon Ascension","팔괘 결빙장":"Frost Seal","설월 천빙진":"Winter Moon","산군 짓밟기":"Tiger Stomp","패왕 지반붕괴":"Earth Splitter","비연 십자각":"Swallow Cross","천공 쌍익낙":"Twin Wing Dive","징가 십연무":"Ginga Flurry","태양 역회전":"Solar Reversal","인파이터 난타":"Inside Barrage","라스트 벨":"Last Bell","십자 그림자":"Shadow Cross","홍월 분신참":"Blood Moon Clones","자전 낙뢰각":"Violet Thunder Kick","발로 띄운 뒤 번개처럼 재접근한다. 두 번의 공중 발차기 뒤 낙뢰로 떨어뜨린다.":"Launch with a kick and dash back in. Two aerial kicks lead to a lightning strike that sends the target crashing down.","화룡 지천포":"Dragon Inferno","상대 발밑에 세 차례 불기둥을 일으킨다. 첫 불길이 솟기 전에 표식에서 멀어지면 피할 수 있다.":"Three pillars of fire erupt beneath the opponent. Get clear of the mark before the first flame rises to dodge it.","빙옥 쇄혼장":"Frost Prison","얼음 장벽으로 상대를 가둔다. 성에가 번지고 금이 가면 쌍장으로 얼음을 산산이 깬다.":"Trap the opponent inside a wall of ice. As the frost spreads and cracks, smash through it with both palms.","산군 천지낙":"Heaven & Earth","근거리에서 가드를 뚫고 잡아 머리 위로 던진다. 뛰어올라 공중에서 붙잡고 함께 내려찍는다. 점프로 피할 수 있다.":"Grab through guard at close range and throw overhead. Leap, catch the target in midair and slam down together. Jump to escape the grab.","천공 오연각":"Five Sky Kicks","발끝으로 띄우고 회오리를 타고 따라간다. 정점에서 곧게 편 다리로 지상까지 내려찍는다.":"Flick the opponent up and ride the whirlwind. At the peak, drive a straight leg down to the ground.","일륜 카포에이라":"Solar Capoeira","낮은 발목 쓸기로 시작한다. 손을 짚고 풍차처럼 하단과 몸통을 번갈아 친 뒤 공중제비로 차 올린다.":"Sweep the ankles, plant both hands and alternate low and mid kicks like a windmill. Finish with a rising flip kick.","상체를 낮춰 상단을 피하며 한 번에 파고든다. 뒷발을 디딘 스트레이트 한 방에 힘을 모두 싣는다.":"Duck under high attacks and close the gap in one step. Plant the rear foot and put everything into a single straight punch.","홍월 십자참":"Blood Moon Cross","분신과 양쪽에서 한 차례씩 벤다. 등을 돌리고 착지한 순간 두 궤적이 겹쳐 십자로 터진다.":"Slash from one side as a double strikes from the other. Turn away and land as the cuts explode in a cross.","재사용 대기":"Cooldown","기력 부족":"Low power","낙뢰 추격 · 표식":"Lightning Chase · Mark","빙경진 · 차단":"Ice Mirror · Block","철벽 붕산 · 준비":"Mountain Breaker · Ready","버티기":"Brace","철갑 돌파":"Armor Rush","정확한 가드":"Perfect Guard","↓+2 · 빙월각":"↓+2 · Ice Moon Kick","S+K · 빙월각":"S+K · Ice Moon Kick","3 · 빙월각":"3 · Ice Moon Kick","N · 빙월각":"N · Ice Moon Kick","카운터":"Counter","가드 파괴":"Guard Break","5  ·  낙뢰 추격":"5  ·  Lightning Chase","O  ·  낙뢰 추격":"O  ·  Lightning Chase","월광 표식":"Moon Mark","U  ·  낙뢰 추격":"U  ·  Lightning Chase","벽 충돌 · 잡기":"Wall Grab","8강":"Quarterfinals","경기":"Match","준결승":"Semifinals","결승":"Final","여수항":"Yeosu Harbor","홍련 제철소":"Crimson Foundry","설월봉":"Snowmoon Peak","맹호문":"Tiger Gate","아케이드":"Arcade","네온":"Neon","수묵":"Ink","조금 더 가까이":"Move closer","자세를 잡은 뒤 연타":"Set stance, then tap","연습":"Practice","앞+K":"Fwd+K","앞+M":"Fwd+M","뒤+K":"Back+K","뒤+M":"Back+M","상대는 대기":"CPU Idle","상대는 가드":"CPU Guard","상대는 반격":"CPU Counter","거리":"Range","근접":"Close","중거리":"Mid","원거리":"Ranged","끝과 끝":"Full screen","일반전":"Single","태그전":"Tag Team","태그 토너먼트":"Tag Cup","변경":"Change","동료 태그":"Tag partner","양쪽 파트너 교환":"Swap partners","8팀  /  2인 1조 태그전":"8 teams  /  Tag duos","분신 태그  ON":"Mirror Tag  ON","분신 태그  OFF":"Mirror Tag  OFF","왼쪽 패드로 이동하고 오른쪽 버튼으로 공격하세요":"Move with the left pad. Attack with the buttons on the right.","J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기":"J  Punch    K  Kick    L  10-hit    Y  Ranged    I  Super","근접 L 두 번은 10연타    ·    기력 100에서 I 필살기":"Tap L twice up close for 10 hits    ·    I for Super at 100 power","CPU 대전":"Vs CPU","2인 대전":"Local 2P","친구 대전":"Friends","8강부터 결승까지 · 매 경기 2라운드 선승":"8 teams · First to 2 rounds","난이도":"Difficulty","쉬움":"Easy","보통":"Normal","어려움":"Hard","/      초상화를 눌러 동료 변경":"/      Tap a portrait to change partner","두 사람이 한 화면에서 터치로 대전합니다":"Two players share touch controls on one screen.","연습  ·  거리와 상대 행동은 화면에서 바꿀 수 있습니다":"Practice  ·  Change distance and CPU behavior on screen.","1P   Q      /      2P   숫자 0      ·      태그 공격":"1P   Q      /      2P   0      ·      Tag attack","Q  태그    ·    C  거리 변경    ·    B  상대 행동":"Q  Tag    ·    C  Range    ·    B  CPU action","키보드 하나로 두 명이 대전합니다":"Two players share one keyboard.","기력 무제한    ·    C로 연습 거리 변경":"Unlimited power    ·    C to set range","미라   앞 + 발차기  4연각    뒤 + 발차기  회전 뒤차기    앞 + 강펀치  파워 펀치":"Fwd + Kick   Flurry     Back + Kick   Spin     Fwd + Heavy   Power","미라    앞 + K  4연각     뒤 + K  회전 뒤차기     앞 + M  파워 펀치":"Fwd + K   Flurry      Back + K   Spin Kick      Fwd + M   Power Punch","근접 10연타 중 태그를 눌러 합동기를 쓰세요":"Tap Tag during a close 10-hit combo for a team finisher.","근접 연속기 두 번  ·  태그가 빛날 때 누르면 합동기":"Tap Combo twice up close  ·  Press Tag when it lights up.","L 두 번":"L twice","10연타 명중 중  Q      /      공중 연계  +  합동 필살기":"→  Q on hit for an air chain + team super","8강 대진표 보기":"View Bracket","연습 시작":"Start Practice","태그 대전 시작":"Start Tag Match","대전 시작":"Start Match","우승":"Champion","감독 모드":"Director","관전":"Watch","경기 승리 팀":" winner","합동기   /":"Team super   /","태그 토너먼트 우승":"Tag champions","감독 모드로 관전합니다":"Director mode · Spectating","10연타 도중 태그로 합동기":"Tap Tag during a 10-hit combo","10연타 도중 Q로 합동기":"Q during a 10-hit combo","캐릭터 선택":"Fighter Select","7경기 종료    ·    8팀 참가":"7 matches complete    ·    8 teams","전 경기 관전    ·    2라운드 선승":"Watch all matches    ·    First to win two rounds","8팀    ·    2라운드 선승    ·    다른 경기는 자동 진행":"8 teams    ·    First to two rounds    ·    Other matches simulated","새 토너먼트":"New Tournament","시작":"Start","공중 연계  +  합동기":"Air chain  +  Team super","1P   홈 무대     /":"1P   Home stage   /","세계 랭킹전":"World Ranked","간편 조작  /  변경":"Easy Controls","기존 조작  /  변경":"Classic Controls","설정":"Settings","설정    ESC":"Settings    ESC","소리 켜기":"Unmute","소리 끄기":"Mute","조작과 기술표":"Controls & Moves","버튼과 타격 효과":"Button & Hit Effects","선택":"Active","소리 끔":"Sound Off","소리 켬":"Sound On","기합 끔":"Voices Off","기합 켬":"Voices On","흔들림 끔":"Shake Off","흔들림 켬":"Shake On","효과 약하게":"Reduce FX","효과 강하게":"Boost FX","전체 화면":"Full Screen","방 나가기":"Leave Room","다시 보기":"Replay","처음부터":"Restart","계속하기":"Resume","시범 대전   /   렌 vs 태":"Exhibition   /   Ren vs Tae","선택 완료":"Ready","최대 연속 타격":"Best combo","회":" hits","경기 결과 확인 중":"Verifying result","다시 대전":"Rematch","배속":"× speed","명중":"Hit","가드":"Guard","최고":"Best","타":" hits","시범 대전":"Exhibition","ESC   설정":"ESC   Settings","초기화":"Reset","주먹":"Punch","발차기":"Kick","강펀치":"Heavy","하단":"Low","10연타":"10-Hit","고유기":"Skill","특수":"Special","필살기":"Super","손날":"Chop","쌍장":"Palms","쓸기":"Sweep","풍차":"Spin","이탈":"Evade","낙뢰":"Bolt","몸통":"Body","강타":"Smash","돌파":"Rush","빙정":"Ice","지르기":"Thrust","뒤손":"Cross","구름":"Cloud","비연":"Soar","팔마":"Palma","반달":"Moon","물결":"Wave","황혼":"Dusk","잽":"Jab","어퍼":"Upper","하이킥":"High","더킹":"Duck","소닉":"Sonic","러시":"Rush","수리검":"Blade","안개":"Mist","그림자":"Shade","잡기":"Throw","철산고":"Bash","연속 ×2":"Combo ×2","터치 조작":"Touch controls","필살기 ·":"Super ·","사용 가능":"ready","충전":"charging","태그 KO":"Tag KO","태그":"Tag","합동기":"Team","월광륜을 맞히고 천공 낙뢰로 거리를 좁히세요. 근접전에서는 앞뒤 방향으로 발차기를 바꿀 수 있습니다.":"Land Moon Wheel, then use Skybolt to close in. Up close, hold forward or back to change kicks.","빠른 손날로 상단을 찌른다.":"Check high with a quick knife-hand strike.","양손으로 몸통을 밀어낸다.":"Push the opponent back with both palms.","몸통과 머리를 연속으로 찬다.":"Kick the body, then the head.","발목을 낮게 쓸어 친다.":"Sweep low at the ankles.","손바닥으로 복부를 친다.":"Strike the stomach with a palm.","앉은 자세에서 짧게 밀어찬다.":"Push out with a short crouching kick.","상단 원반을 맞히면 약 3초간 표식이 남는다.":"The high disc marks the opponent for about three seconds on hit.","상단을 차고 뒤로 뛰어 거리를 벌린다.":"Kick high and hop back to make space.","도약해 내려찍는다. 표식이 있으면 더 멀리 날아가 피해가 4 늘어난다.":"Leap and slam down. A mark adds range and 4 damage.","상대를 공중으로 몰아친 뒤 바닥에 튕긴다.":"Drive the opponent into the air and bounce them off the floor.","고속 발차기":"Rapid kicks","하단에서 시작해 몸통 두 번, 머리까지 4연타.":"Start low, hit the body twice and finish high for four hits.","회전 공격":"Spin attack","상단을 숙여 피하고 뒤꿈치로 넘어뜨린다.":"Duck a high attack and knock down with the heel.","파워 펀치":"Power punch","약한 상단이나 몸통 공격을 한 번 버티고 뻗는다.":"Absorb one light high or mid, then punch through.","번개 도약으로 띄운 뒤 공중에서 추격한다.":"Launch with Volt Leap and chase in the air.","상대가 뜨면 아래를 누른 채 마지막 타를 넣는다.":"Once the target rises, hold down for the last hit.","원반을 던진 뒤 특수를 미리 입력해 추격한다.":"Queue Special after throwing the disc to chase.","용맥파로 상대를 앉힌 뒤 비룡각을 노리세요. 멀리서 가드를 굳히면 발밑에 화산진을 깔아 보세요.":"Make them crouch with Dragon Wave, then use Dragon Kick. Against a distant guard, set Volcanic Burst under their feet.","짧고 빠르게 몸통을 찌른다.":"Land a quick, short body jab.","위에서 찍어 바닥에 튕긴다.":"Slam down for a ground bounce.","뛰어 차서 앉은 가드를 뚫는다.":"Jump kick through a crouching guard.","정강이를 찍어 하단을 노린다.":"Stomp the shin to hit low.","몸을 낮춰 갈비뼈를 친다.":"Duck and strike the ribs.","발바닥으로 몸통을 밀어낸다.":"Push the torso back with the sole.","바닥을 타고 전진한다. 앉아서 막거나 점프로 피한다.":"Travels along the ground. Block low or jump over it.","상대 발밑이 잠시 뒤 폭발해 위로 띄운다.":"A delayed blast under the opponent launches them.","약한 상단이나 몸통 공격을 한 번 버티며 어깨로 넘어뜨린다.":"Absorb one light high or mid, then bowl them over with a shoulder.","불꽃 연타 뒤 어깨로 돌파해 넘어뜨린다.":"Follow a fiery flurry with a shoulder knockdown.","몸통에서 앞손 훅, 무릎으로 이어 넘어뜨린다.":"Go from a body shot to a lead hook and a knee for a knockdown.","역화권으로 띄우고 비룡각으로 추격한다.":"Launch with Backdraft Fist and chase with Dragon Kick.","진각으로 하단을 연 뒤 무릎을 꽂는다.":"Open low with Stomp, then drive in a knee.","빙경진 뒤에서 상대의 접근을 기다리세요. 상대 공격이 닿기 직전에 막고 하단을 누르면 빙월각으로 반격합니다.":"Wait behind Ice Mirror. Guard just before impact, then press Low to counter with Ice Moon Kick.","앞손으로 얼굴을 견제한다.":"Check the face with the lead hand.","손바닥으로 상대를 띄운다.":"Launch with a palm strike.","발끝으로 턱을 노린다.":"Aim the toes at the chin.","발목을 쓸어 장법으로 잇는다.":"Sweep the ankle and follow with a palm.","낮은 자세에서 몸통을 친다.":"Strike the body from a low stance.","옆으로 차서 넘어뜨린다.":"Knock down with a side kick.","높이가 다른 얼음 날 두 개를 쏘아 움직임을 묶는다.":"Fire two ice blades at different heights to pin the target down.","얼음벽이 투사체를 한 번 막거나 닿은 상대를 얼린다.":"An ice wall stops one projectile or freezes the first opponent it touches.","장법으로 밀어내 다시 거리를 벌린다.":"Create space with a palm strike.","연속 장법으로 얼린 뒤 마지막 일격으로 넘어뜨린다.":"Freeze with a flurry of palms, then knock down with the last blow.","가드 반격":"Guard counter","피격 직전 5프레임 안에 가드한 뒤 20프레임 안에 하단을 누른다.":"Guard in the last 5 frames before impact, then press Low within 20 frames.","청류각 다음에 장법이 두 번 들어간다.":"Follow River Kick with two palm strikes.","승천장으로 띄운 뒤 공중에서 내려찬다.":"Launch with Rising Palm and kick down in the air.","상단에서 하단으로 바꾸고 옆차기로 마친다.":"Go from high to low, then finish with a side kick.","가드하는 상대에게 바짝 붙어 포호 던지기를 쓰세요. 벽 쪽으로 몰았다면 철벽 붕산을 모아 가드를 깨세요.":"Get close and use Tiger Clutch against a guard. At the wall, charge Mountain Breaker to break through.","앞손으로 상단을 찌른다.":"Jab high with the lead hand.","내리쳐 상대를 바닥에 튕긴다.":"Hammer down for a ground bounce.","발바닥으로 강하게 밀어낸다.":"Push hard with the sole of the foot.","낮게 정강이를 찍는다.":"Stamp low at the shin.","몸통을 올려쳐 띄운다.":"Launch with a rising body blow.","짧은 거리에서 무릎을 꽂는다.":"Drive in a knee at point-blank range.","상대 위치로 바위를 던진다. 이동하거나 서서 막아야 한다.":"Throw a rock at their position. Move away or block standing.","지상에서 가드 중인 상대도 잡는다. 범 내려꽂기로 자동 연결.":"Grab a grounded opponent through guard. Tiger Slam follows automatically.","짧게 눌러 어깨로 들이받고 넘어뜨린다.":"Tap to knock the target down with a shoulder charge.","무거운 연타 끝에 상대를 지면에 튕긴다.":"A heavy flurry ends in a ground bounce.","모으기":"Charge","준비 표시가 뜨면 놓아 가드를 깬다. 벽에 맞으면 즉시 고유기로 잡는다.":"Release at Ready to break guard. On wall impact, press Skill immediately to grab.","호랑이 무릎 다음 세 번째 공격이 가드를 깬다.":"The third strike after Rising Tiger Knee breaks guard.","호아권으로 띄워 발바닥으로 밀어낸다.":"Launch with Tiger Fang and push away with the sole.","무릎을 막는 상대에게 하단을 섞는다.":"Mix in a low if the opponent blocks the knee.","구름 밟기로 하단 공격을 넘고 비연 이단차기로 상대를 띄우세요. 착지 지점을 노리는 상대에게는 청람각으로 거리를 만드세요.":"Use Cloud Step to jump over lows and Double Swallow Kick to launch. If they wait for your landing, make space with Gale Kick.","빠른 앞지르기로 상단을 노린다.":"Aim high with a swift jab.","뒷손으로 깊게 찌른다.":"Drive the rear hand deep.","머리 위에서 감아 차 앉은 가드를 뚫는다.":"An arcing overhead kick beats crouching guard.","발목을 쓸어 옆차기로 잇는다.":"Sweep the ankle into a side kick.","앞지르기에서 몸통을 친다.":"Follow the jab with a body blow.","멀리 뻗어 상대를 넘어뜨린다.":"Reach far and knock down.","앞으로 뻗는 바람의 칼날로 중거리를 견제한다.":"Control midrange with a forward blade of wind.","도약으로 하단을 넘고 내려차 넘어뜨린다.":"Leap over lows and kick down for a knockdown.","몸통을 찬 뒤 두 번째 발차기로 위로 띄운다.":"Kick the torso, then launch with the second kick.","연속 발차기로 몰아붙이고 내려찍어 마친다.":"Press with rapid kicks and finish with a downward strike.","앞지르기에서 몸통을 거쳐 돌려찬다.":"Jab, strike the body and turn into a roundhouse.","하단을 친 뒤 긴 옆차기로 넘어뜨린다.":"Hit low and finish with a long side kick.","뒤지르기 후 짧게 돌려차기로 잇는다.":"Chain a quick roundhouse after the reverse punch.","황금 물결로 상대가 앉도록 유도하세요. 황혼의 반달은 낮게 시작해 위에서 떨어지므로 막으려면 도중에 일어서야 합니다.":"Use Golden Wave to force a crouch. Dusk Crescent starts low and ends overhead, so defenders must stand up halfway through.","손바닥으로 상단을 견제한다.":"Check high with a palm strike.","회전하며 몸통을 친다.":"Spin into a body blow.","큰 반원을 그려 위에서 내려찬다.":"Trace a wide half-circle and kick down.","발을 쓸어 곧바로 넘어뜨린다.":"Sweep the feet for an instant knockdown.","낮은 자세에서 복부를 친다.":"Strike the stomach from a low stance.","공간을 벌리며 넘어뜨린다.":"Create space with a knockdown.","지면을 따라 움직인다. 서서 가드하면 맞는다.":"Skims the ground and slips under standing guard.","상체를 숙여 상단을 피한 뒤 다리를 쓸어 넘어뜨린다.":"Duck a high attack and sweep the legs out.","하단을 찬 뒤 위에서 내려차는 2단 회전기.":"A two-part spin that hits low, then overhead.","회전 연타 후 상대를 멀리 넘어뜨린다.":"A whirling flurry sends the opponent flying.","몸통을 친 뒤 반달 궤적으로 내려찬다.":"Hit the body and kick down in a crescent arc.","같은 시작에서 발목을 쓸어 넘어뜨린다.":"Use the same opener and sweep the ankles instead.","뒤손으로 견제하고 곧바로 회전한다.":"Check with the rear hand and spin immediately.","더킹 카운터로 상대 앞손 밑을 파고드세요. 가까워지면 피스톤 러시나 리버 어퍼로 띄우세요.":"Use Duck Counter to slip under a jab. Up close, launch with Piston Rush or Liver Uppercut.","짧고 빠르게 얼굴을 찌른다.":"Snap a short jab to the face.","위에서 내려차 앉은 가드를 흔든다.":"Kick down from above to challenge a crouching guard.","복싱 연타 사이에 하단을 노린다.":"Slip a low strike between punches.","잽 다음 복부를 압박한다.":"Press the body after the jab.","상대가 붙으면 차서 넘어뜨린다.":"Kick down an opponent who gets too close.","두 주먹의 묵직한 충격파로 상대를 밀어낸다.":"Push them back with a heavy shock wave from both fists.","숙여 파고든다. 약한 공격을 한 번 버티고 몸통을 친다.":"Duck in, absorb one light attack and strike the body.","좌우 두 번 치고 세 번째 어퍼컷으로 띄운다.":"Alternate two punches, then launch with an uppercut.","주먹으로 압박하고 마지막 강타로 넘어뜨린다.":"Keep up the punches and knock down with the final blow.","세 번째 입력은 발차기지만 리버 어퍼가 나간다.":"Press Kick on the third input to get Liver Uppercut.","리버 어퍼 뒤에 하이킥을 한 번 더 잇는다.":"Add one more high kick after Liver Uppercut.","짧은 잽에서 다리를 노리고 옆차기로 마친다.":"Jab, go for the legs and finish with a side kick.","쌍월륜의 두 칼날로 상대 움직임을 묶어 두세요. 거리를 좁힐 때는 안개 걸음으로 공격을 피하며 들어갑니다.":"Use both Twin Moons blades to limit movement. Slip through attacks with Mist Step to close the distance.","상단을 빠르게 찌른다.":"Strike high and fast.","몸통에 강한 일격을 넣는다.":"Land a powerful body blow.","위에서 아래로 급하게 내려찬다.":"Snap a kick down from overhead.","하단으로 가드를 흔든다.":"Threaten the guard with a low.","첫 공격 뒤 복부를 친다.":"Strike the stomach after the opener.","옆차기로 상대를 넘어뜨린다.":"Knock the opponent down with a side kick.","상단과 몸통 높이의 칼날이 시차를 두고 날아간다.":"Two blades fly a beat apart, one high and one at mid height.","돌진 중 잠깐 공격을 피한 뒤 몸통을 친다.":"Evade briefly during the dash, then strike the body.","빠르게 도약해 내려찍고 상대를 넘어뜨린다.":"Jump in fast and slam down for a knockdown.","잔영을 남기며 몰아친 뒤 마지막 타로 넘어뜨린다.":"Rush in a blur and knock down with the last hit.","암습으로 파고들고 낙월각으로 마친다.":"Close in with Ambush and finish with Moon Drop.","빠르게 높이를 바꾸고 옆차기로 넘어뜨린다.":"Switch heights quickly and down them with a side kick.","앞손과 몸통 연타 뒤에 낙월각을 넣는다.":"Add Moon Drop after a lead strike and a body flurry.","상대가 허리를 숙이면 역화 내려찍기, 가볍게 견제하면 작열 철산고로 파고드세요.":"Use Backdraft Slam against crouching foes. Break through light pokes with Blazing Shoulder.","어깨로 밀고 솟구친 뒤 두 주먹으로 바닥까지 내리찍는다.":"Drive in with a shoulder, rise and slam both fists to the ground.","승천 연타":"Rising chain","낮은 자세에서 띄운 뒤 뛰어올라 양손으로 찍는다.":"Launch from a low stance, leap and hammer down with both hands.","내리찍기":"Overhead","반 발 물러나 뛰어든다. 앉아 있는 상대를 바닥에 튕긴다.":"Step back, then leap in to bounce a crouching opponent.","갑옷 돌진":"Armored rush","5~14프레임에 약한 상·중단 한 번을 버티고 어깨로 밀어낸다.":"Absorb one light high or mid on frames 5–14, then drive through with a shoulder.","짧은 주먹이 닿자마자 몸을 돌려 뒷주먹으로 끝낸다.":"As the short punch hits, spin into a backfist.","뒤로 흘리며 반격하고, 멀어진 상대는 빙하 지맥으로 발을 얼리세요. 하단과 잡기는 흘릴 수 없습니다.":"Lean back to parry and counter. Freeze distant feet with Glacier Fault. Lows and throws cannot be parried.","장법으로 상대를 묶고 바닥에서 얼음을 솟구친 뒤 쌍장으로 깨뜨린다.":"Pin with palm strikes, raise ice from the ground and shatter it with both palms.","첫 장타로 움직임을 묶은 뒤 두 손바닥으로 밀어낸다.":"Hold them with the first palm, then push away with both hands.","반격 자세":"Counter stance","3~16프레임에 상·중단이나 내리찍기를 받으면 빙경 반조가 나간다. 원거리·필살기는 제외.":"Parry a high, mid or overhead on frames 3–16 for Frost Reflection. Excludes projectiles and supers.","하단 결빙":"Low freeze","손을 바닥에 짚고 먼 거리까지 발밑을 얼린다. 점프로 피할 수 있다.":"Plant a hand to freeze the ground at range. Jump to evade.","발목을 쓸고 솟아오른 상대를 공중에서 손날로 내리친다.":"Sweep the ankle, then chop the airborne target down.","가드를 굳히면 사자 메치기로 들어 올리세요. 상대가 잡기를 피해 뛰면 발을 구르는 대신 맹호 낙하로 덮치세요.":"Lift a blocking opponent with Lion Throw. If they jump the grab, chase with Tiger Dive instead of stomping.","발구르기와 양손 찍기를 잇고 상대를 머리 위까지 들어 바닥에 꽂는다.":"Stomp, strike with both hands, then lift overhead and slam down.","전진 잡기":"Advancing grab","지상 가드를 뚫고 상대를 머리 위까지 들어 던진다. 점프에 약하다.":"Grab through a grounded guard and throw overhead. Vulnerable to jumps.","지진파":"Quake","발을 들어 내딛고 지면을 흔든다. 맞으면 상대가 뜬다.":"Raise a foot and stomp to shake the ground. Launches on hit.","몸통 낙하":"Body drop","두 팔을 벌리고 날아들어 몸 전체로 덮친다. 빗나가면 빈틈이 크다.":"Leap with arms spread for a full-body splash. Wide open on a miss.","무릎으로 배를 친 뒤 상대를 들어 양손으로 내던진다.":"Knee the stomach, lift the opponent and throw with both hands.","지상에서는 뒤후려차기로 거리를 조절하세요. 가위를 벌려 뛰고 뒤꿈치를 세워 내려차는 공중전이 강점입니다.":"Control range with hook kicks on the ground. In the air, open into scissors and drive the heel down.","지상 회전차기로 띄우고 공중에서 연속으로 차다가 뒤꿈치로 내리꽂는다.":"A spinning kick launches into an air flurry and a final heel drop.","공중 연타":"Air flurry","앞차기에서 양다리를 펼치고 마지막에 뒤꿈치를 내리꽂는다.":"Open with a front kick, split both legs, then drive the heel down.","뒤후려차기":"Hook kick","몸을 돌리며 잠시 피한 뒤 상단을 후려친다. 앉은 상대에게는 빗나간다.":"Evade briefly during the turn, then strike high. Misses crouching targets.","도끼차기":"Axe kick","발끝을 머리 위까지 세워 앉은 가드를 뚫고 바닥에 튕긴다.":"Raise the foot overhead and break through crouching guard for a ground bounce.","몸통을 친 뒤 축발을 돌려 띄우고 공중 가위차기로 추격한다.":"Hit the body, pivot into a launcher and chase with air scissors.","상체를 낮춰 상대의 상단을 흘리세요. 지면 쓸기와 물구나무 회전을 섞어 방어 높이를 흔드세요.":"Stay low to slip high attacks. Mix sweeps with handstand spins to challenge their guard.","한 손으로 체중을 받치며 발목과 몸통을 번갈아 찬다. 마지막에는 날아올라 다리를 펼친다.":"Balance on one hand and alternate ankle and body kicks. Leap into a split to finish.","역회전":"Reverse spin","손을 짚고 발목, 몸통 두 번, 발목 순으로 휘감아 찬다.":"Plant a hand and spin through the ankles, the body twice, then the ankles again.","기상 반격":"Wake-up counter","등을 대고 굴러 상단을 피하며 걷어찬 뒤 다리를 쓴다.":"Roll back under a high, kick up, then sweep the legs.","공중 회전":"Aerial spin","몸을 옆으로 띄워 양다리를 펼친 뒤 땅에서 다시 걷어찬다.":"Leap sideways with legs extended, then kick up again from the floor.","뒤손에서 바로 물구나무로 전환해 쓸어 차고 위로 띄운다.":"Go from a rear strike into a handstand sweep and launch.","복부를 때려 가드를 흔들고 턱을 노리세요. 상대가 맞받아치면 상체를 뒤로 뺐다가 긴 스트레이트를 뻗으세요.":"Work the body to open up the chin. If they swing back, lean away and return with a long straight.","복부와 얼굴을 빠르게 몰아친 뒤 한 박자 쉬고 오른손 한 방으로 멀리 보낸다.":"Flurry to the body and face, pause for a beat and send them flying with a right.","복싱 5연타":"Five-punch combo","몸을 숙인 채 복부부터 공략해 다섯 번째 어퍼컷으로 띄운다.":"Duck to work the body, then launch with an uppercut on hit five.","풀백":"Pullback","4~9프레임에 상체를 뒤로 빼고 상단으로 되받는다.":"Lean back on frames 4–9 and return with a high strike.","스트레이트":"Straight","상단을 숙여 피하면서 깊게 발을 내딛고 긴 뒷손을 뻗는다.":"Duck under a high as you step deep and extend the rear hand.","짧은 보디를 한 번 더 섞고 훅과 어퍼컷으로 올려친다.":"Mix in another short body shot and lift with a hook and uppercut.","그림자 협공은 등 뒤에서 분신이 두 번째 타격을 넣습니다. 발을 묶은 뒤 빠른 일섬과 뒤집어 차기를 섞으세요.":"In Shadow Pincer a double lands the second hit from behind. Pin them down and mix dash slashes with flip kicks.","본체와 등 뒤 분신이 번갈아 베고 공중에서 비스듬히 찍어 내린다.":"Alternate slashes with a double behind the target, then dive diagonally from the air.","분신 협공":"Clone pincer","돌진한 본체와 뒤에서 나타난 분신이 번갈아 세 번 친다.":"Dash in as a double appears behind. Alternate for three hits.","공중 반전":"Air reversal","뒤로 공중제비를 돌아 공격을 피한 뒤 대각선으로 꽂는다.":"Backflip over an attack and dive diagonally.","순간 돌진":"Flash dash","잠깐 사라졌다가 멀리까지 파고들며 한 번에 벤다.":"Vanish briefly, then cross a long gap with a single slash.","주먹 뒤에 사라졌다가 손날로 띄우고 비스듬히 급강하한다.":"Punch, vanish, launch with a chop and dive at an angle.","양손을 짚고 몸을 뒤집어 발뒤꿈치로 몸통을 내려친다.":"Plant both hands, flip over and drive a heel into the body.","지지발을 돌리고 뒤꿈치를 길게 펴서 머리를 노린다.":"Pivot on the support foot and extend the heel toward the head.","상대에게 뛰어들어 손날로 내리친다.":"Leap toward the target and chop down.","아래":"Down","점프":"Jump","앞":"Fwd","뒤":"Back","길게":"(hold)","앉아 주먹":"Crouch Punch","앉아 차기":"Crouch Kick","점프 주먹":"Jump Punch","점프 차기":"Jump Kick","상단":"High","중단":"Mid","점프한 뒤 주먹으로 내려친다.":"Jump and punch down.","점프한 뒤 발을 뻗어 앉은 가드를 뚫는다.":"Jump and extend a kick through crouching guard.","특수기":"Specials","초":"s","기력 100 ·":"100 power ·","가까이서 첫 타를 맞히면 10타까지 자동으로 이어진다.":"Land the first hit up close to automatically chain all ten strikes.","표식 추격":"Mark chase","연속기":"Combos","분신":"Clone","교대 공격":"Tag attack","의 등장 공격. 동료가 살아 있고 교대 대기 8초가 지나면 쓸 수 있다.":" enters with an attack. Your partner must be active and the 8-second tag cooldown must be over.","태그 합동 필살기":"Team super","10연타 중 1~9타가 적중했을 때 빛나는 태그를 누른다. 동료가 합류해 조합별로 2~6타를 더한다.":"Press the glowing Tag button when hits 1–9 of a 10-hit combo connect. Your partner adds 2–6 hits depending on the pair.","앞 / 뒤":"Forward / Back","상대를 향하는 쪽이 앞이다. 자리가 바뀌면 반대로 입력한다.":"Forward is toward your opponent. Reverse the input when sides change.","대시":"Dash","같은 방향을 두 번 빠르게 입력한다. 뒤로도 가능하다.":"Quickly tap the same direction twice. Works backward too.","점프 / 앉기":"Jump / Crouch","방향을 누른 채 점프하면 그쪽으로 뛰어오른다.":"Hold a direction as you jump to leap that way.","서서 가드":"Standing guard","또는 Space":"or Space","상단과 중단, 위에서 내려찍는 공격을 막는다.":"Block highs, mids and overheads.","앉아 가드":"Crouch guard","하단을 막고 상단을 피한다. 내려찍기는 서서 막는다.":"Block lows and duck under highs. Stand to block overheads.","훈련 설정":"Training setup","경기 메뉴":"Match menu","훈련에서 상대 행동 변경, 거리 변경, 초기화 순서.":"In practice, change CPU behavior, set range or reset.","공통":"Universal","앞은 상대 쪽, 뒤는 반대쪽입니다.":"Forward is toward your opponent. Back is away.","한 기기에서 2P로 플레이할 때의 시작 방향입니다.":"Directions assume the local P2 starting position.","1P 시작 위치 기준입니다. 온라인에서는 양쪽 모두 1P 키를 씁니다.":"Directions assume the P1 starting position. Both players use P1 keys online.","방향 기술은 선 자세에서 쓰세요.":"Use directional moves while standing.","초 단위 표시는 재사용 대기 시간입니다.":"Times in seconds show cooldowns.","기본기":"Basics","상단은 앉아서 피하고, 하단은 낮게 막으세요. 위에서 내려찍는 공격은 서서 막으세요.":"Duck highs and block lows while crouching. Stand to block overheads.","가까이 붙은 뒤 첫 타부터 순서대로 입력하세요. 거리와 방어에 따라 후속타가 빗나갈 수 있습니다.":"Move in close and enter the sequence in order. Range and blocking may cause later hits to miss.","태그전과 태그 토너먼트에서 사용합니다. 합동기는 동료에 따라 달라집니다.":"Available in tag matches and tag tournaments. Each partner gives a different team super.","조작법":"Controls","터치":"Touch","▶ 시범":"▶ Demo","■ 닫기":"■ Close","동작 불러오는 중…":"Loading demo…","동작 시범":"Move demo","일시정지":"Pause","재생":"Play","한 장씩":"Step","0.5배":"0.5×","배":"×","이 조합으로 연습":"Practice this pair","필살기 연습":"Practice super","투사체 차단":"Projectile blocked","타 적중":" hits","준비":"Ready","발동 중":"Active","진입":"Approach","양손 잡기":"Grab","공중 던지기":"Launch","다시 잡기":"Catch","낙하":"Drop","내려찍기":"Slam","시범을 불러오지 못했습니다. 닫고 다시 시도해 주세요.":"Demo failed to load. Close it and try again.","간편 조작":"Easy Controls","기존 조작":"Classic Controls","앞은 상대 쪽입니다.":"Forward means toward the opponent.","오른쪽에 서면 A와 D가 바뀝니다.":"On the right, A and D swap.","왼쪽에 서면 좌우가 바뀝니다.":"On the left, reverse left and right.","로컬 2P":"Local P2","·  +  함께 누르기     ›  순서대로":"·  +  Together     ›  In order","동료별 합동기":"Team supers by partner","· 추가":"· Extra","직접 연결":"Direct","서버 중계":"Relay","닫기":"Close","상대 준비 대기 중":"Waiting for opponent","준비 완료":"Ready","상대 준비 완료 ·":"Opponent ready ·","상대 입장 ·":"Opponent joined ·","방에 연결하는 중…":"Joining room…","캐릭터 동작을 불러오는 중…":"Loading fighter animations…","상대 연결을 기다리는 중…":"Waiting for connection…","캐릭터를 고르고 두 사람 모두 준비 완료를 누르세요.":"Choose your fighters, then both press Ready.","초대 링크를 복사해서 친구에게 보내세요.":"Copy the invite link and send it to a friend.","방을 만들고 초대 링크를 보내세요.":"Create a room and share the invite link.","친구 대전은 웹 버전에서 할 수 있습니다.":"Friend matches are available online.","두 사람 모두 새로고침한 뒤 같은 버전으로 새 방에 입장해 주세요.":"Refresh both devices and create a room on the same version.","이미 두 사람이 있는 방입니다. 새 방을 만들어 주세요.":"This room is full. Create a new room.","닫혔거나 만료된 초대 링크입니다.":"This invitation is closed or expired.","친구가 방에서 나갔습니다.":"Your friend left the room.","친구와 연결이 끊겼습니다.":"Lost connection to your friend.","대기 시간이 지나 방이 닫혔습니다.":"The room timed out.","캐릭터 동작을 불러오지 못했습니다.":"Could not load fighter animations.","두 화면의 진행이 맞지 않아 대전을 종료했습니다. 새 방에서 다시 시도해 주세요.":"The match ended because the two games went out of sync. Try a new room.","친구 대전 서버에 연결할 수 없습니다. 다시 시도해 주세요.":"Could not reach the friend match server. Try again.","링크를 복사했습니다.":"Link copied.","선택된 링크를 복사해 친구에게 보내세요.":"Copy the selected link and send it to your friend.","아직 해금되지 않은 선수입니다.":"This fighter is still locked.","다른 탭에서 대전 중입니다. 대전을 종료한 뒤 다시 시도하세요.":"A match is running in another tab. Finish that match and try again.","서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.":"Cannot reach the server. Check your connection.","선수 동작을 불러오지 못했습니다.":"Could not load fighter animations.","상대가 대전에서 나갔습니다.":"Your opponent left the match.","상대의 연결이 끊겼습니다.":"Your opponent disconnected.","대전 연결이 종료됐습니다.":"Match connection closed.","양쪽 경기 진행이 일치하지 않습니다.":"The two games are out of sync.","두 경기 결과가 달라 점수를 반영하지 않았습니다.":"Results did not match. Ratings are unchanged.","새 버전으로 다시 접속해 주세요.":"Reconnect on the latest version.","게스트 전적을 보존하려면 브라우저의 사이트 저장 공간을 허용해 주세요.":"Allow site storage to keep your guest record.","계정에 저장":"Saved to account","이 브라우저의 게스트":"Browser guest","점수":"Rating","순위":"Rank","승 / 패":"W / L","해금까지":"unlocks in","8명 모두 해금 완료":"All 8 fighters unlocked","랭킹전 선수 선택":"Pick a fighter","1 대 1  ·  두 라운드 선승":"1v1 · First to 2 rounds","경기 후 해금":" matches to unlock","사용 가능한 선수로 변경":"Pick an unlocked fighter","자동 매칭 시작":"Find Match","는 랭킹전":" unlocks after","경기 완주 시 열립니다. 다른 모드에서는 바로 쓸 수 있어요.":" ranked matches. Already playable in other modes.","초대 없이 다른 플레이어를 찾습니다. 승패와 관계없이 완주하면 해금 횟수가 쌓입니다.":"Find another player without an invite. Every completed match counts toward unlocks, win or lose.","세계 랭킹":"Rankings","최근 경기":"Recent matches","상위 50명  ·  점수순":"Top 50  ·  By rating","승률":"Win rate","%   ·   최고":"%   ·   Best","연승":"-win streak","아직 순위가 없습니다.":"No ranked players yet.","아직 완주한 랭킹전이 없습니다.":"No completed ranked matches yet.","첫 대전을 마치면 여기에 표시됩니다.":"Finish a match to see it here.","· 나":"· You","승":"W","패 ·":"L ·","패":"L","점":" pts","새로고침":"Refresh","1,000점에서 시작합니다. 상대 점수와 승패에 따라 점수가 달라집니다.":"Start at 1,000 points. Your result and your opponent’s rating determine the change.","최근 30경기만 표시합니다. 중단된 경기와 친구 대전은 제외됩니다.":"Your last 30 ranked matches. Interrupted matches and friend matches are excluded.","게스트는 사이트 데이터를 지우면 전적을 다시 불러올 수 없습니다.":"Clearing site data permanently removes access to your guest record.","중도 퇴장 후":"Early exit. Matchmaking resumes in","초 뒤에 매칭할 수 있습니다.":" seconds.","랭킹 서버에 연결할 수 없습니다. 다시 시도해 주세요.":"Cannot reach ranked play. Try again.","전적 불러오는 중…":"Loading record…","랭킹전은 웹에서 이용할 수 있습니다.":"Ranked play is available online.","웹 랭킹전 열기":"Open Ranked Online","다시 연결":"Reconnect","친구와 다시 연결하는 중…":"Reconnecting to friend…","랭킹전에서 나갈까요? 진행 중인 경기는 무효가 되며 30초 동안 재매칭이 제한될 수 있습니다.":"Leave ranked play? This match will be void and you may need to wait 30 seconds before finding another.","대전을 취소했습니다.":"Match canceled.","상대 찾는 중":"Finding an opponent","다른 플레이어가 참여하면 자동으로 시작합니다.":"The match will start automatically when another player joins.","매칭을 기다리는 동안 이 창을 열어 두세요.":"Keep this window open while you wait.","매칭 취소":"Cancel Search","다시 연결하는 중…":"Reconnecting…","상대를 찾았습니다. 내 위치는":"Match found. You are","오른쪽 2P":"P2 on the right","왼쪽 1P":"P1 on the left","입니다.":".","대전 취소":"Cancel Match","두 경기 결과를 확인하는 중…":"Verifying both results…","상대와 다시 연결하는 중…":"Reconnecting to opponent…","승리":"Victory","패배":"Defeat","전적 저장 완료":"Record saved","해금 완료! 다음 경기부터 선택할 수 있어요.":"unlocked! Ready for the next match.","다시 매칭":"Find Next Match","선수 변경":"Change Fighter","8강 태그 토너먼트":"8-Team Tag Cup","분신 태그 전환":"Toggle mirror tag","태그 파트너 바꾸기":"Swap tag partners","1P 태그 Q":"P1 Tag Q","2P 태그 0":"P2 Tag 0","다음 경기":"Next match","관전 속도":"Playback speed","캐릭터 음성":"Fighter voices","간편 조작과 기존 조작 전환":"Toggle easy and classic controls","상대 렌":"Opponent Ren","상대 태":"Opponent Tae","상대 카이":"Opponent Kai","상대 미라":"Opponent Mira","타격 효과 강도":"Hit effect intensity","화면 흔들림":"Screen shake","연습 거리 변경":"Change practice range","소리 전환":"Toggle sound","일시정지 및 설정":"Pause and settings","연습 상대 바꾸기":"Change practice opponent","상대":"Opponent","1P 동료 변경":"Change P1 partner","상대 동료 변경":"Change rival partner","웹 게임을 Safari에서 연 뒤 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.":"Open the online game in Safari and tap Share → Add to Home Screen → Open as Web App, then Add.","Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.":"In Safari, tap Share → Add to Home Screen, turn on Open as Web App and tap Add. Launch IRON TIDE from your home screen to hide the address bar and tabs.","이 브라우저에서 전체 화면을 시작할 수 없습니다. Safari라면 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요.":"Full screen is unavailable in this browser. In Safari, use Share → Add to Home Screen → Open as Web App.","상대 대기":"CPU Idle","상대 가드":"CPU Guard","상대 반격":"CPU Counter","중간":"Medium","최대":"Max","터치 끄기":"Disable touch","터치 켜기":"Enable touch","전체 화면 종료":"Exit Full Screen","감독 모드   ·   클릭으로 관전 속도 변경   ·   ESC 설정":"Director   ·   Click to change speed   ·   ESC Settings","J 주먹   K 발차기   L 10연타   Y 원거리   I 필살기   SPACE 가드   ·   ESC 기술표":"J Punch   K Kick   L 10-Hit   Y Ranged   I Super   Space Guard   ·   ESC Moves","기존 조작   ·   ESC 설정에서 조작과 기술표 보기":"Classic controls   ·   ESC for settings, controls and moves","Q 태그   L 연타 중 Q 합동기   J 주먹   K 발차기   SPACE 가드   ·   ESC 기술표":"Q Tag   Q mid-combo for Team Super   J Punch   K Kick   SPACE Guard   ·   ESC Moves","2인 대전  ·  두 사람이 한 화면에서 터치로 플레이합니다":"Local 2P  ·  Both players use touch controls on one screen","터치 패드 켬  ·  경기 시작 후 방향 패드와 공격 버튼이 나타납니다":"Touch on  ·  Controls appear when the match starts","대":"vs","2D 대전":"2D Duel","대진표 보기":"View Bracket","8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다.":"8-team tag tournament  ·  Win two rounds to take the match.","1P와 2P의 조작부를 동시에 사용할 수 있습니다.":"Both players can use their controls at the same time.","가까이서":"Up close, tap","10연타를":"10-Hit","연속기를 두 번":"Combo twice","누른 후 태그가 빛날 때 합동기를 누르세요.":"and press Team when Tag lights up.","방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.":"Slide up to jump or down to crouch.","두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다.":"Two players share one screen. Landscape is recommended.","이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다.":"Tap a name to switch fighters. Touch controls appear when the match starts.","이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.":"Tap a name to switch fighters. Enable touch to show the controls.","터치 켬":"Touch On","터치 끔":"Touch Off","터치 패드":"Touch Pad","터치 패드 숨기기":"Hide touch controls","경기 중 터치 패드 표시":"Show touch controls in battle","설정으로":"Settings","P 태그":"P Tag","다시 시도":"Retry","·  동작 불러오는 중":"·  Loading animations","선수":"Fighters","동작을 불러오지 못했습니다. (M01)":"animations failed to load. (M01)","화면을 열지 못했습니다. 다시 시도해 주세요. (":"Could not open this screen. Please retry. (","게임을 열지 못했습니다.":"Could not start game.","캐릭터 선택 화면을 여는 중":"Opening fighter select","파일을 다시 불러와 주세요. (L01)":"Reload the file. (L01)","브라우저에서 실행 오류가 발생했습니다. (L02)":"Browser error. (L02)","다시 시도하거나 간편 실행을 이용하세요. (L03)":"Retry or use Quick Launch. (L03)","IRON TIDE 2D V4.4  •  세계 랭킹전 • 태그 • 8강 토너먼트":"IRON TIDE 2D V4.4  •  World Ranked • Tag • 8-Team Tournament","아이언 타이드 2D":"IRON TIDE 2D","아이언 타이드 2D 대전":"IRON TIDE 2D Battle","게임 메뉴":"Game menu","조작부 불투명도":"Control opacity","기본값":"Default","연습 설정":"Practice settings","거리 근접":"Close range","기술표":"Moves","주소창 없이 플레이":"Play without browser bars","웹 게임 열기":"Open Web Game","뒤로":"Back","선수 바꾸기":"Change Fighter","1P 동료":"P1 tag","상대 동료":"Opponent tag","대전 종류":"Match type","일반":"Single","8강 태그전":"Tag Cup","세계 랭킹전  ·  자동 매칭":"World Ranked  ·  Play","경기 결과":"Match result","설정에서 조작과 기술표 보기":"View controls and moves in settings","터치 조작 설정":"Touch Setup","친구 초대 링크":"Friend invite link","링크 복사":"Copy Link","내 캐릭터":"My fighter","태그 동료":"Tag partner","방 만들기":"Create Room","표시할 조작법":"Control scheme","닫기 ×":"Close ×","온라인 경기는 기술표를 보는 동안에도 계속됩니다.":"Online matches continue while the move list is open.","캐릭터별 기술표":"Fighter moves","기술 분류":"Categories","기술 목록":"Moves","랭킹전 메뉴":"Ranked menu","자동 대전":"Play","내 전적":"My Record","랭킹전 닫기":"Close ranked play","간편 실행":"Quick Launch","웹 버전 열기":"Open Web Version","이동, 위로 점프, 아래로 앉기":"Move, up to jump, down to crouch","동작 보기":"demo","시작되지 않으면 아래 간편 실행을 눌러 주세요.":"If the game does not start, select Quick Launch below.","실행되지 않으면 파일을 저장하고 Chrome 또는 Edge에서 열어 주세요.":"Save this file and open it in Chrome or Edge if it does not start.","파일을 내려받아 Chrome 또는 Edge로 열어 주세요. (L03)":"Download the file and open it in Chrome or Edge. (L03)","IRON TIDE 2D V4.4 간편 실행  •  세계 랭킹전 • 태그 • 8강 토너먼트":"IRON TIDE 2D V4.4 Quick Launch  •  World Ranked • Tag • 8-Team Tournament"},window)
+window.TideLang=makeLanguage({"미라":"Mira","번개 · 기동전":"Lightning · Mobility","뇌광난무":"Thunderstorm","천공 낙뢰":"Skybolt","번개 도약":"Volt Leap","자전 낙각":"Violet Heel Drop","카이":"Kai","화염 · 돌파":"Fire · Rushdown","화룡연권":"Fire Dragon Flurry","홍련 철산고":"Crimson Shoulder","적룡 연환":"Red Dragon Chain","역화권":"Backdraft Fist","회전 뒤차기":"Spinning Back Kick","밀어차기":"Push Kick","앞손 훅":"Lead Hook","낙뢰 추격":"Lightning Chase","도약 강타":"Leaping Smash","비연수":"Swallow Strike","쌍월장":"Twin Moon Palm","연화장":"Lotus Palm","수면 베기":"Surface Slash","풍차각":"Windmill Kick","나비 비상각":"Butterfly Rise","월광륜":"Moon Wheel","반월 이탈":"Crescent Retreat","철추권":"Iron Hammer","낙산추":"Mountain Drop","철산 훅":"Iron Hook","진각":"Stomp","비룡슬":"Dragon Knee","불꽃 날아차기":"Flying Flame Kick","용맥파":"Dragon Wave","화산진":"Volcanic Burst","렌":"Ren","장법 · 반격":"Palm Strikes · Counters","빙결참":"Frost Cleave","유수장":"Flowing Palm","빙월각":"Ice Moon Kick","월광 반격":"Moon Counter","태":"Tae","철산고 · 잡기":"Shoulder · Grappling","맹호진":"Tiger Quake","맹호 철산고":"Tiger Shoulder","철벽 붕산":"Mountain Breaker","철벽 분쇄":"Iron Crusher","학익수":"Crane Wing","승천장":"Rising Palm","쇄빙수":"Icebreaker","청류각":"River Kick","백학각":"White Crane Kick","설풍각":"Snowstorm Kick","서리 비상":"Frost Rise","운학각":"Cloud Crane Kick","비학장":"Flying Crane Palm","빙정쌍아":"Twin Ice Fangs","빙경진":"Ice Mirror","호포권":"Tiger Roar","산악추":"Mountain Hammer","호아권":"Tiger Fang","철퇴각":"Iron Mace Kick","파성퇴":"Siege Kick","범의 무릎":"Tiger Knee","호랑이 무릎":"Rising Tiger Knee","낙호추":"Tiger Drop","두 발 날리기":"Double Launch","파암탄":"Rock Shot","포호 던지기":"Tiger Clutch","범 내려꽂기":"Tiger Slam","비연십각":"Ten Swallows","십연포":"Ten Cannons","빙하십식":"Glacier Forms","맹호십격":"Tiger Barrage","비룡각":"Dragon Kick","뇌조 비상":"Thunderbird Rise","화룡 돌격":"Fire Dragon Rush","빙학 장타":"Frost Palm","맹호 강습":"Tiger Pounce","소라":"Sora","태권도 · 제공권":"Taekwondo · Air Control","창공 칠성각":"Seven Stars","비연 이단차기":"Double Swallow Kick","푸른 매":"Blue Falcon","구름 밟기":"Cloud Step","운해사":"Cloud Temple","청람각":"Gale Kick","비취십각":"Jade Flurry","천공낙하":"Skyfall","물결처럼 뻗는 바람의 칼날":"Launches a rippling blade of wind.","도약으로 하단을 넘고 차 내려온다":"Leaps over lows and kicks down.","두 번의 발차기로 상대를 공중에 띄운다":"Two kicks launch the opponent.","노아":"Noa","카포에이라 · 회전":"Capoeira · Spins","태양 나선무":"Solar Spiral","황혼의 반달":"Dusk Crescent","황금 독사":"Golden Viper","징가":"Ginga","살바도르":"Salvador","황금 물결":"Golden Wave","리듬 브레이크":"Rhythm Break","태양 선회":"Solar Spin","낮게 흐르는 파동은 앉아서만 막을 수 있다":"A low wave that must be blocked crouching.","상체를 숙여 상단을 피하고 발목을 벤다":"Ducks under highs and sweeps the ankles.","낮게 한 번, 위로 한 번 돌려 찬다":"Spins through a low kick and a rising kick.","진":"Zin","복싱 · 압박":"Boxing · Pressure","녹광 데몰리션":"Neon Demolition","피스톤 러시":"Piston Rush","록 불":"Rock Bull","더킹 카운터":"Duck Counter","언더그라운드 짐":"Underground Gym","소닉 붐":"Sonic Boom","캐논 러시":"Cannon Rush","불릿 해머":"Bullet Hammer","양 주먹으로 묵직한 충격파를 보낸다":"Both fists send out a heavy shock wave.","짧게 파고들어 버티며 몸통을 친다":"Takes a hit on the way in and lands a body blow.","좌우로 두 번 치고 어퍼컷으로 마무리":"Two alternating punches lead into an uppercut.","류":"Ryu","인술 · 기습":"Ninjutsu · Ambush","홍월 잔영진":"Blood Moon Mirage","그림자 꿰기":"Shadow Pierce","붉은 늑대":"Red Wolf","안개 걸음":"Mist Step","홍월 신사":"Blood Moon Shrine","쌍월륜":"Twin Moons","암영십섬":"Shadow Flurry","월영습격":"Moon Ambush","두 장의 회전 칼날이 시차를 두고 날아간다":"Two spinning blades fly out a beat apart.","잠깐 몸을 감추고 장거리를 돌파한다":"Vanishes briefly and closes a long gap.","빠르게 도약해 높은 곳에서 내리친다":"Leaps high and strikes down from above.","태극 앞지르기":"Taegeuk Jab","솔 팔마":"Sol Palma","스냅 잽":"Snap Jab","수리검권":"Shuriken Fist","몸통 연계":"Body Chain","뒤지르기":"Reverse Punch","뒤손 치기":"Rear Strike","리버 어퍼":"Liver Uppercut","암습":"Ambush","돌려차기":"Roundhouse","메이아 루아":"Meia Lua","견제 하이킥":"Checking High Kick","낙월각":"Moon Drop","비상 옆차기":"Flying Side Kick","하스테이라":"Rasteira","하단 쓸기":"Low Sweep","공중 타격":"Air Strike","날아차기":"Flying Kick","쌍뢰 비천":"Twin Thunder","두 번 교차한 뒤 양쪽에서 낙뢰를 내린다.":"Cross twice, then call down lightning from both sides.","뇌염쌍룡":"Storm Dragons","카이가 불로 띄우고 미라가 번개를 내려꽂는다.":"Kai launches with fire. Mira brings the lightning down.","빙뢰 만화경":"Frost Prism","렌이 얼린 상대를 미라의 낙뢰가 꿰뚫는다.":"Ren freezes the target for Mira’s lightning strike.","뇌호 붕천":"Thunder Tiger","태가 던진 상대를 공중에서 감전시켜 내리꽂는다.":"Tae throws the target into a midair shock and a hard slam.","천뢰 유성각":"Meteor Kicks","두 발차기가 하늘까지 치솟아 떨어진다.":"Both fighters kick skyward and crash down together.","극광 삼바":"Aurora Samba","풍차의 궤도에 전류를 흘려보낸다.":"Electricity races along the arc of a spinning kick.","자전 파일벙커":"Volt Driver","감전시킨 상대를 스트레이트로 관통한다.":"A straight punch blasts through a stunned target.","뇌월일섬":"Storm Shadow","낙뢰 속을 분신이 가로질러 뒤에서 벤다.":"A double darts through the lightning and cuts from behind.","쌍룡 폭쇄":"Twin Dragon Blast","발밑에서 시작해 좌우의 불기둥이 합쳐진다.":"Flames erupt underfoot and two pillars of fire converge.","빙화 교차진":"Flash Freeze","불기둥 한가운데서 얼린 뒤 열기로 깨뜨린다.":"Ice forms inside a pillar of fire, then shatters in the heat.","용호 포효":"Dragon & Tiger","태가 머리 위로 던지고 카이가 착지점을 폭발시킨다.":"Tae throws overhead. Kai detonates the landing spot.","화룡 승천각":"Rising Dragon","불길을 타고 올라가 발뒤꿈치로 찍는다.":"Ride the flames up and bring a heel down hard.","일몰 윤무":"Sunset Dance","발목을 쓸고 불꽃 바퀴를 위로 튕긴다.":"Sweep the ankles and send a wheel of fire upward.","용광로":"Furnace","진의 주먹이 불기둥을 정면으로 뚫는다.":"Zin punches straight through a pillar of fire.","적야 화둔":"Night Fire","두 그림자가 교차한 자리에 불길이 터진다.":"Flames burst where the two shadows cross.","쌍학 유빙":"Twin Cranes","얼음벽 두 겹이 안쪽으로 무너진다.":"Two walls of ice collapse inward.","설산 붕락":"Avalanche","태가 던진 상대를 렌이 공중에서 얼린다. 태가 바닥에 깨뜨린다.":"Tae throws, Ren freezes the target in midair, and Tae shatters the ice on impact.","서리 날갯짓":"Frost Wings","회오리로 띄워 얼린 뒤 뒤꿈치로 깬다.":"A whirlwind lifts the target into the ice. A heel kick breaks it.","백야 나선":"Polar Spiral","얼음으로 다리를 묶고 회전 발차기로 부순다.":"Ice traps the legs before a spinning kick breaks it apart.","빙하 파쇄권":"Glacier Breaker","얼음 감옥을 한 방에 관통한다.":"One punch smashes through an icy prison.","월하 설영":"Snow Shadow","얼린 상대 앞뒤로 칼자국을 새겨 깨뜨린다.":"Slashes from both sides split the ice.","쌍호 태산격":"Twin Tigers","공중으로 주고받은 뒤 함께 지면에 꽂는다.":"Pass the opponent back and forth in the air, then slam down together.","폭풍 산맥":"Storm Peaks","위로 던진 상대를 소라가 두 번 차서 내린다.":"Sora kicks the airborne opponent down with two strikes.","대지의 맥동":"Earth Pulse","바닥을 쓸어 띄우면 태가 받아 메친다.":"A sweep pops the target up for Tae to catch and slam.","철산 지진권":"Iron Quake","진의 주먹으로 날려 태의 두 손에 넘긴다.":"Zin punches the opponent straight into Tae’s hands.","야수의 발톱":"Beast Claw","들어 던진 뒤 그림자가 공중에서 십자를 그린다.":"A shadow carves a cross in the air after the throw.","비연 쌍성":"Twin Stars","회오리 사이를 번갈아 뛰어 두 발로 찍는다.":"Leap through alternating whirlwinds for a double stomp.","태양의 날개":"Sun Wings","손을 짚고 올려 차면 소라가 공중 추격한다.":"A handstand kick sets up Sora’s aerial chase.","스카이 브레이크":"Sky Break","공중에서 떨군 상대를 진이 정면으로 받아친다.":"Zin meets the falling opponent with a head-on punch.","일식 낙성각":"Falling Eclipse","공중 가위차기와 분신이 세 방향에서 덮친다.":"A scissor kick and a double attack from three angles.","쌍일환":"Twin Suns","두 풍차가 바닥부터 공중까지 맞물린다.":"Two windmill kicks interlock from the ground to the sky.","황혼의 종":"Dusk Bell","하단을 쓸어 비운 자리에 진의 주먹이 들어간다.":"A low sweep opens a path for Zin’s punch.","금환 월식":"Golden Eclipse","회전축 양끝에서 분신의 칼날이 겹친다.":"A double crosses blades at both ends of the spin.","더블 임팩트":"Double Impact","양쪽에서 박자를 늦춘 강펀치 두 발을 넣는다.":"Heavy punches land from opposite sides, a beat apart.","크림슨 러시":"Crimson Rush","몸통 두 번과 그림자 베기 뒤에 주먹을 꽂는다.":"Two body blows and a shadow slash set up the final punch.","그림자 분신진":"Shadow Legion","네 방향의 잔상이 사라진 뒤 칼자국이 터진다.":"Four afterimages vanish before the cuts burst open.","섬광 4연각":"Flash Flurry","뇌광 파워 펀치":"Volt Power Punch","솟구치는 불기둥":"Pillar of Fire","역화 내려찍기":"Backdraft Slam","작열 철산고":"Blazing Shoulder","홍련 회신격":"Crimson Turn","쇄빙 쌍장":"Icebreaker Palms","거울 흘리기":"Mirror Parry","빙경 반조":"Frost Reflection","빙하 지맥":"Glacier Fault","운학 낙장":"Crane Drop","사자 메치기":"Lion Throw","산왕 들어찍기":"Summit Slam","지축 밟기":"Earth Stomp","맹호 낙하":"Tiger Dive","철문 붕괴":"Iron Gate Crash","비천 가위각":"Sky Scissors","청풍 뒤후려차기":"Gale Hook Kick","백로 내려차기":"Heron Axe Kick","쌍익 연환":"Twin Wings","물구나무 풍차":"Handstand Spin","반달 기상차기":"Crescent Rise","태양 공중제비":"Solar Flip","황금 소용돌이":"Gold Vortex","리버 머신건":"Liver Barrage","풀백 카운터":"Pull Counter","캐논 스트레이트":"Cannon Straight","터미널 훅":"Terminal Hook","숏 보디":"Short Body Shot","그림자 협공":"Shadow Pincer","매화 공중제비":"Blossom Flip","그믐 일섬":"New Moon Flash","낙영 쐐기":"Falling Spike","열화 붕권":"Blazing Fist","화룡 승천추":"Dragon Ascension","팔괘 결빙장":"Frost Seal","설월 천빙진":"Winter Moon","산군 짓밟기":"Tiger Stomp","패왕 지반붕괴":"Earth Splitter","비연 십자각":"Swallow Cross","천공 쌍익낙":"Twin Wing Dive","징가 십연무":"Ginga Flurry","태양 역회전":"Solar Reversal","인파이터 난타":"Inside Barrage","라스트 벨":"Last Bell","십자 그림자":"Shadow Cross","홍월 분신참":"Blood Moon Clones","자전 낙뢰각":"Violet Thunder Kick","발로 띄운 뒤 번개처럼 재접근한다. 두 번의 공중 발차기 뒤 낙뢰로 떨어뜨린다.":"Launch with a kick and dash back in. Two aerial kicks lead to a lightning strike that sends the target crashing down.","화룡 지천포":"Dragon Inferno","상대 발밑에 세 차례 불기둥을 일으킨다. 첫 불길이 솟기 전에 표식에서 멀어지면 피할 수 있다.":"Three pillars of fire erupt beneath the opponent. Get clear of the mark before the first flame rises to dodge it.","빙옥 쇄혼장":"Frost Prison","얼음 장벽으로 상대를 가둔다. 성에가 번지고 금이 가면 쌍장으로 얼음을 산산이 깬다.":"Trap the opponent inside a wall of ice. As the frost spreads and cracks, smash through it with both palms.","산군 천지낙":"Heaven & Earth","근거리에서 가드를 뚫고 잡아 머리 위로 던진다. 뛰어올라 공중에서 붙잡고 함께 내려찍는다. 점프로 피할 수 있다.":"Grab through guard at close range and throw overhead. Leap, catch the target in midair and slam down together. Jump to escape the grab.","천공 오연각":"Five Sky Kicks","발끝으로 띄우고 회오리를 타고 따라간다. 정점에서 곧게 편 다리로 지상까지 내려찍는다.":"Flick the opponent up and ride the whirlwind. At the peak, drive a straight leg down to the ground.","일륜 카포에이라":"Solar Capoeira","낮은 발목 쓸기로 시작한다. 손을 짚고 풍차처럼 하단과 몸통을 번갈아 친 뒤 공중제비로 차 올린다.":"Sweep the ankles, plant both hands and alternate low and mid kicks like a windmill. Finish with a rising flip kick.","상체를 낮춰 상단을 피하며 한 번에 파고든다. 뒷발을 디딘 스트레이트 한 방에 힘을 모두 싣는다.":"Duck under high attacks and close the gap in one step. Plant the rear foot and put everything into a single straight punch.","홍월 십자참":"Blood Moon Cross","분신과 양쪽에서 한 차례씩 벤다. 등을 돌리고 착지한 순간 두 궤적이 겹쳐 십자로 터진다.":"Slash from one side as a double strikes from the other. Turn away and land as the cuts explode in a cross.","재사용 대기":"Cooldown","기력 부족":"Low power","낙뢰 추격 · 표식":"Lightning Chase · Mark","빙경진 · 차단":"Ice Mirror · Block","철벽 붕산 · 준비":"Mountain Breaker · Ready","버티기":"Brace","철갑 돌파":"Armor Rush","정확한 가드":"Perfect Guard","↓+2 · 빙월각":"↓+2 · Ice Moon Kick","S+K · 빙월각":"S+K · Ice Moon Kick","3 · 빙월각":"3 · Ice Moon Kick","N · 빙월각":"N · Ice Moon Kick","카운터":"Counter","가드 파괴":"Guard Break","5  ·  낙뢰 추격":"5  ·  Lightning Chase","O  ·  낙뢰 추격":"O  ·  Lightning Chase","월광 표식":"Moon Mark","U  ·  낙뢰 추격":"U  ·  Lightning Chase","벽 충돌 · 잡기":"Wall Grab","8강":"Quarterfinals","경기":"Match","준결승":"Semifinals","결승":"Final","여수항":"Yeosu Harbor","홍련 제철소":"Crimson Foundry","설월봉":"Snowmoon Peak","맹호문":"Tiger Gate","아케이드":"Arcade","네온":"Neon","수묵":"Ink","조금 더 가까이":"Move closer","자세를 잡은 뒤 연타":"Set stance, then tap","연습":"Practice","앞+K":"Fwd+K","앞+M":"Fwd+M","뒤+K":"Back+K","뒤+M":"Back+M","상대는 대기":"CPU Idle","상대는 가드":"CPU Guard","상대는 반격":"CPU Counter","거리":"Range","근접":"Close","중거리":"Mid","원거리":"Ranged","끝과 끝":"Full screen","일반전":"Single","태그전":"Tag Team","태그 토너먼트":"Tag Cup","변경":"Change","동료 태그":"Tag partner","양쪽 파트너 교환":"Swap partners","8팀  /  2인 1조 태그전":"8 teams  /  Tag duos","분신 태그  ON":"Mirror Tag  ON","분신 태그  OFF":"Mirror Tag  OFF","왼쪽 패드로 이동하고 오른쪽 버튼으로 공격하세요":"Move with the left pad. Attack with the buttons on the right.","J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기":"J  Punch    K  Kick    L  10-hit    Y  Ranged    I  Super","근접 L 두 번은 10연타    ·    기력 100에서 I 필살기":"Tap L twice up close for 10 hits    ·    I for Super at 100 power","CPU 대전":"Vs CPU","2인 대전":"Local 2P","친구 대전":"Friends","8강부터 결승까지 · 매 경기 2라운드 선승":"8 teams · First to 2 rounds","난이도":"Difficulty","쉬움":"Easy","보통":"Normal","어려움":"Hard","/      초상화를 눌러 동료 변경":"/      Tap a portrait to change partner","두 사람이 한 화면에서 터치로 대전합니다":"Two players share touch controls on one screen.","연습  ·  거리와 상대 행동은 화면에서 바꿀 수 있습니다":"Practice  ·  Change distance and CPU behavior on screen.","1P   Q      /      2P   숫자 0      ·      태그 공격":"1P   Q      /      2P   0      ·      Tag attack","Q  태그    ·    C  거리 변경    ·    B  상대 행동":"Q  Tag    ·    C  Range    ·    B  CPU action","키보드 하나로 두 명이 대전합니다":"Two players share one keyboard.","기력 무제한    ·    C로 연습 거리 변경":"Unlimited power    ·    C to set range","미라   앞 + 발차기  4연각    뒤 + 발차기  회전 뒤차기    앞 + 강펀치  파워 펀치":"Fwd + Kick   Flurry     Back + Kick   Spin     Fwd + Heavy   Power","미라    앞 + K  4연각     뒤 + K  회전 뒤차기     앞 + M  파워 펀치":"Fwd + K   Flurry      Back + K   Spin Kick      Fwd + M   Power Punch","근접 10연타 중 태그를 눌러 합동기를 쓰세요":"Tap Tag during a close 10-hit combo for a team finisher.","근접 연속기 두 번  ·  태그가 빛날 때 누르면 합동기":"Tap Combo twice up close  ·  Press Tag when it lights up.","L 두 번":"L twice","10연타 명중 중  Q      /      공중 연계  +  합동 필살기":"→  Q on hit for an air chain + team super","8강 대진표 보기":"View Bracket","연습 시작":"Start Practice","태그 대전 시작":"Start Tag Match","대전 시작":"Start Match","우승":"Champion","감독 모드":"Director","관전":"Watch","경기 승리 팀":" winner","합동기   /":"Team super   /","태그 토너먼트 우승":"Tag champions","감독 모드로 관전합니다":"Director mode · Spectating","10연타 도중 태그로 합동기":"Tap Tag during a 10-hit combo","10연타 도중 Q로 합동기":"Q during a 10-hit combo","캐릭터 선택":"Fighter Select","7경기 종료    ·    8팀 참가":"7 matches complete    ·    8 teams","전 경기 관전    ·    2라운드 선승":"Watch all matches    ·    First to win two rounds","8팀    ·    2라운드 선승    ·    다른 경기는 자동 진행":"8 teams    ·    First to two rounds    ·    Other matches simulated","새 토너먼트":"New Tournament","시작":"Start","공중 연계  +  합동기":"Air chain  +  Team super","1P   홈 무대     /":"1P   Home stage   /","세계 랭킹전":"World Ranked","간편 조작  /  변경":"Easy Controls","기존 조작  /  변경":"Classic Controls","설정":"Settings","설정    ESC":"Settings    ESC","소리 켜기":"Unmute","소리 끄기":"Mute","조작과 기술표":"Controls & Moves","버튼과 타격 효과":"Button & Hit Effects","선택":"Active","소리 끔":"Sound Off","소리 켬":"Sound On","기합 끔":"Voices Off","기합 켬":"Voices On","흔들림 끔":"Shake Off","흔들림 켬":"Shake On","효과 약하게":"Reduce FX","효과 강하게":"Boost FX","전체 화면":"Full Screen","방 나가기":"Leave Room","다시 보기":"Replay","처음부터":"Restart","계속하기":"Resume","시범 대전   /   렌 vs 태":"Exhibition   /   Ren vs Tae","선택 완료":"Ready","최대 연속 타격":"Best combo","회":" hits","경기 결과 확인 중":"Verifying result","다시 대전":"Rematch","배속":"× speed","명중":"Hit","가드":"Guard","최고":"Best","타":" hits","시범 대전":"Exhibition","ESC   설정":"ESC   Settings","초기화":"Reset","주먹":"Punch","발차기":"Kick","강펀치":"Heavy","하단":"Low","10연타":"10-Hit","고유기":"Skill","특수":"Special","필살기":"Super","손날":"Chop","쌍장":"Palms","쓸기":"Sweep","풍차":"Spin","이탈":"Evade","낙뢰":"Bolt","몸통":"Body","강타":"Smash","돌파":"Rush","빙정":"Ice","지르기":"Thrust","뒤손":"Cross","구름":"Cloud","비연":"Soar","팔마":"Palma","반달":"Moon","물결":"Wave","황혼":"Dusk","잽":"Jab","어퍼":"Upper","하이킥":"High","더킹":"Duck","소닉":"Sonic","러시":"Rush","수리검":"Blade","안개":"Mist","그림자":"Shade","잡기":"Throw","철산고":"Bash","연속 ×2":"Combo ×2","터치 조작":"Touch controls","필살기 ·":"Super ·","사용 가능":"ready","충전":"charging","태그 KO":"Tag KO","태그":"Tag","합동기":"Team","월광륜을 맞히고 천공 낙뢰로 거리를 좁히세요. 근접전에서는 앞뒤 방향으로 발차기를 바꿀 수 있습니다.":"Land Moon Wheel, then use Skybolt to close in. Up close, hold forward or back to change kicks.","빠른 손날로 상단을 찌른다.":"Check high with a quick knife-hand strike.","양손으로 몸통을 밀어낸다.":"Push the opponent back with both palms.","몸통과 머리를 연속으로 찬다.":"Kick the body, then the head.","발목을 낮게 쓸어 친다.":"Sweep low at the ankles.","손바닥으로 복부를 친다.":"Strike the stomach with a palm.","앉은 자세에서 짧게 밀어찬다.":"Push out with a short crouching kick.","상단 원반을 맞히면 약 3초간 표식이 남는다.":"The high disc marks the opponent for about three seconds on hit.","상단을 차고 뒤로 뛰어 거리를 벌린다.":"Kick high and hop back to make space.","도약해 내려찍는다. 표식이 있으면 더 멀리 날아가 피해가 4 늘어난다.":"Leap and slam down. A mark adds range and 4 damage.","상대를 공중으로 몰아친 뒤 바닥에 튕긴다.":"Drive the opponent into the air and bounce them off the floor.","고속 발차기":"Rapid kicks","하단에서 시작해 몸통 두 번, 머리까지 4연타.":"Start low, hit the body twice and finish high for four hits.","회전 공격":"Spin attack","상단을 숙여 피하고 뒤꿈치로 넘어뜨린다.":"Duck a high attack and knock down with the heel.","파워 펀치":"Power punch","약한 상단이나 몸통 공격을 한 번 버티고 뻗는다.":"Absorb one light high or mid, then punch through.","번개 도약으로 띄운 뒤 공중에서 추격한다.":"Launch with Volt Leap and chase in the air.","상대가 뜨면 아래를 누른 채 마지막 타를 넣는다.":"Once the target rises, hold down for the last hit.","원반을 던진 뒤 특수를 미리 입력해 추격한다.":"Queue Special after throwing the disc to chase.","용맥파로 상대를 앉힌 뒤 비룡각을 노리세요. 멀리서 가드를 굳히면 발밑에 화산진을 깔아 보세요.":"Make them crouch with Dragon Wave, then use Dragon Kick. Against a distant guard, set Volcanic Burst under their feet.","짧고 빠르게 몸통을 찌른다.":"Land a quick, short body jab.","위에서 찍어 바닥에 튕긴다.":"Slam down for a ground bounce.","뛰어 차서 앉은 가드를 뚫는다.":"Jump kick through a crouching guard.","정강이를 찍어 하단을 노린다.":"Stomp the shin to hit low.","몸을 낮춰 갈비뼈를 친다.":"Duck and strike the ribs.","발바닥으로 몸통을 밀어낸다.":"Push the torso back with the sole.","바닥을 타고 전진한다. 앉아서 막거나 점프로 피한다.":"Travels along the ground. Block low or jump over it.","상대 발밑이 잠시 뒤 폭발해 위로 띄운다.":"A delayed blast under the opponent launches them.","약한 상단이나 몸통 공격을 한 번 버티며 어깨로 넘어뜨린다.":"Absorb one light high or mid, then bowl them over with a shoulder.","불꽃 연타 뒤 어깨로 돌파해 넘어뜨린다.":"Follow a fiery flurry with a shoulder knockdown.","몸통에서 앞손 훅, 무릎으로 이어 넘어뜨린다.":"Go from a body shot to a lead hook and a knee for a knockdown.","역화권으로 띄우고 비룡각으로 추격한다.":"Launch with Backdraft Fist and chase with Dragon Kick.","진각으로 하단을 연 뒤 무릎을 꽂는다.":"Open low with Stomp, then drive in a knee.","빙경진 뒤에서 상대의 접근을 기다리세요. 상대 공격이 닿기 직전에 막고 하단을 누르면 빙월각으로 반격합니다.":"Wait behind Ice Mirror. Guard just before impact, then press Low to counter with Ice Moon Kick.","앞손으로 얼굴을 견제한다.":"Check the face with the lead hand.","손바닥으로 상대를 띄운다.":"Launch with a palm strike.","발끝으로 턱을 노린다.":"Aim the toes at the chin.","발목을 쓸어 장법으로 잇는다.":"Sweep the ankle and follow with a palm.","낮은 자세에서 몸통을 친다.":"Strike the body from a low stance.","옆으로 차서 넘어뜨린다.":"Knock down with a side kick.","높이가 다른 얼음 날 두 개를 쏘아 움직임을 묶는다.":"Fire two ice blades at different heights to pin the target down.","얼음벽이 투사체를 한 번 막거나 닿은 상대를 얼린다.":"An ice wall stops one projectile or freezes the first opponent it touches.","장법으로 밀어내 다시 거리를 벌린다.":"Create space with a palm strike.","연속 장법으로 얼린 뒤 마지막 일격으로 넘어뜨린다.":"Freeze with a flurry of palms, then knock down with the last blow.","가드 반격":"Guard counter","피격 직전 5프레임 안에 가드한 뒤 20프레임 안에 하단을 누른다.":"Guard in the last 5 frames before impact, then press Low within 20 frames.","청류각 다음에 장법이 두 번 들어간다.":"Follow River Kick with two palm strikes.","승천장으로 띄운 뒤 공중에서 내려찬다.":"Launch with Rising Palm and kick down in the air.","상단에서 하단으로 바꾸고 옆차기로 마친다.":"Go from high to low, then finish with a side kick.","가드하는 상대에게 바짝 붙어 포호 던지기를 쓰세요. 벽 쪽으로 몰았다면 철벽 붕산을 모아 가드를 깨세요.":"Get close and use Tiger Clutch against a guard. At the wall, charge Mountain Breaker to break through.","앞손으로 상단을 찌른다.":"Jab high with the lead hand.","내리쳐 상대를 바닥에 튕긴다.":"Hammer down for a ground bounce.","발바닥으로 강하게 밀어낸다.":"Push hard with the sole of the foot.","낮게 정강이를 찍는다.":"Stamp low at the shin.","몸통을 올려쳐 띄운다.":"Launch with a rising body blow.","짧은 거리에서 무릎을 꽂는다.":"Drive in a knee at point-blank range.","상대 위치로 바위를 던진다. 이동하거나 서서 막아야 한다.":"Throw a rock at their position. Move away or block standing.","지상에서 가드 중인 상대도 잡는다. 범 내려꽂기로 자동 연결.":"Grab a grounded opponent through guard. Tiger Slam follows automatically.","짧게 눌러 어깨로 들이받고 넘어뜨린다.":"Tap to knock the target down with a shoulder charge.","무거운 연타 끝에 상대를 지면에 튕긴다.":"A heavy flurry ends in a ground bounce.","모으기":"Charge","준비 표시가 뜨면 놓아 가드를 깬다. 벽에 맞으면 즉시 고유기로 잡는다.":"Release at Ready to break guard. On wall impact, press Skill immediately to grab.","호랑이 무릎 다음 세 번째 공격이 가드를 깬다.":"The third strike after Rising Tiger Knee breaks guard.","호아권으로 띄워 발바닥으로 밀어낸다.":"Launch with Tiger Fang and push away with the sole.","무릎을 막는 상대에게 하단을 섞는다.":"Mix in a low if the opponent blocks the knee.","구름 밟기로 하단 공격을 넘고 비연 이단차기로 상대를 띄우세요. 착지 지점을 노리는 상대에게는 청람각으로 거리를 만드세요.":"Use Cloud Step to jump over lows and Double Swallow Kick to launch. If they wait for your landing, make space with Gale Kick.","빠른 앞지르기로 상단을 노린다.":"Aim high with a swift jab.","뒷손으로 깊게 찌른다.":"Drive the rear hand deep.","머리 위에서 감아 차 앉은 가드를 뚫는다.":"An arcing overhead kick beats crouching guard.","발목을 쓸어 옆차기로 잇는다.":"Sweep the ankle into a side kick.","앞지르기에서 몸통을 친다.":"Follow the jab with a body blow.","멀리 뻗어 상대를 넘어뜨린다.":"Reach far and knock down.","앞으로 뻗는 바람의 칼날로 중거리를 견제한다.":"Control midrange with a forward blade of wind.","도약으로 하단을 넘고 내려차 넘어뜨린다.":"Leap over lows and kick down for a knockdown.","몸통을 찬 뒤 두 번째 발차기로 위로 띄운다.":"Kick the torso, then launch with the second kick.","연속 발차기로 몰아붙이고 내려찍어 마친다.":"Press with rapid kicks and finish with a downward strike.","앞지르기에서 몸통을 거쳐 돌려찬다.":"Jab, strike the body and turn into a roundhouse.","하단을 친 뒤 긴 옆차기로 넘어뜨린다.":"Hit low and finish with a long side kick.","뒤지르기 후 짧게 돌려차기로 잇는다.":"Chain a quick roundhouse after the reverse punch.","황금 물결로 상대가 앉도록 유도하세요. 황혼의 반달은 낮게 시작해 위에서 떨어지므로 막으려면 도중에 일어서야 합니다.":"Use Golden Wave to force a crouch. Dusk Crescent starts low and ends overhead, so defenders must stand up halfway through.","손바닥으로 상단을 견제한다.":"Check high with a palm strike.","회전하며 몸통을 친다.":"Spin into a body blow.","큰 반원을 그려 위에서 내려찬다.":"Trace a wide half-circle and kick down.","발을 쓸어 곧바로 넘어뜨린다.":"Sweep the feet for an instant knockdown.","낮은 자세에서 복부를 친다.":"Strike the stomach from a low stance.","공간을 벌리며 넘어뜨린다.":"Create space with a knockdown.","지면을 따라 움직인다. 서서 가드하면 맞는다.":"Skims the ground and slips under standing guard.","상체를 숙여 상단을 피한 뒤 다리를 쓸어 넘어뜨린다.":"Duck a high attack and sweep the legs out.","하단을 찬 뒤 위에서 내려차는 2단 회전기.":"A two-part spin that hits low, then overhead.","회전 연타 후 상대를 멀리 넘어뜨린다.":"A whirling flurry sends the opponent flying.","몸통을 친 뒤 반달 궤적으로 내려찬다.":"Hit the body and kick down in a crescent arc.","같은 시작에서 발목을 쓸어 넘어뜨린다.":"Use the same opener and sweep the ankles instead.","뒤손으로 견제하고 곧바로 회전한다.":"Check with the rear hand and spin immediately.","더킹 카운터로 상대 앞손 밑을 파고드세요. 가까워지면 피스톤 러시나 리버 어퍼로 띄우세요.":"Use Duck Counter to slip under a jab. Up close, launch with Piston Rush or Liver Uppercut.","짧고 빠르게 얼굴을 찌른다.":"Snap a short jab to the face.","위에서 내려차 앉은 가드를 흔든다.":"Kick down from above to challenge a crouching guard.","복싱 연타 사이에 하단을 노린다.":"Slip a low strike between punches.","잽 다음 복부를 압박한다.":"Press the body after the jab.","상대가 붙으면 차서 넘어뜨린다.":"Kick down an opponent who gets too close.","두 주먹의 묵직한 충격파로 상대를 밀어낸다.":"Push them back with a heavy shock wave from both fists.","숙여 파고든다. 약한 공격을 한 번 버티고 몸통을 친다.":"Duck in, absorb one light attack and strike the body.","좌우 두 번 치고 세 번째 어퍼컷으로 띄운다.":"Alternate two punches, then launch with an uppercut.","주먹으로 압박하고 마지막 강타로 넘어뜨린다.":"Keep up the punches and knock down with the final blow.","세 번째 입력은 발차기지만 리버 어퍼가 나간다.":"Press Kick on the third input to get Liver Uppercut.","리버 어퍼 뒤에 하이킥을 한 번 더 잇는다.":"Add one more high kick after Liver Uppercut.","짧은 잽에서 다리를 노리고 옆차기로 마친다.":"Jab, go for the legs and finish with a side kick.","쌍월륜의 두 칼날로 상대 움직임을 묶어 두세요. 거리를 좁힐 때는 안개 걸음으로 공격을 피하며 들어갑니다.":"Use both Twin Moons blades to limit movement. Slip through attacks with Mist Step to close the distance.","상단을 빠르게 찌른다.":"Strike high and fast.","몸통에 강한 일격을 넣는다.":"Land a powerful body blow.","위에서 아래로 급하게 내려찬다.":"Snap a kick down from overhead.","하단으로 가드를 흔든다.":"Threaten the guard with a low.","첫 공격 뒤 복부를 친다.":"Strike the stomach after the opener.","옆차기로 상대를 넘어뜨린다.":"Knock the opponent down with a side kick.","상단과 몸통 높이의 칼날이 시차를 두고 날아간다.":"Two blades fly a beat apart, one high and one at mid height.","돌진 중 잠깐 공격을 피한 뒤 몸통을 친다.":"Evade briefly during the dash, then strike the body.","빠르게 도약해 내려찍고 상대를 넘어뜨린다.":"Jump in fast and slam down for a knockdown.","잔영을 남기며 몰아친 뒤 마지막 타로 넘어뜨린다.":"Rush in a blur and knock down with the last hit.","암습으로 파고들고 낙월각으로 마친다.":"Close in with Ambush and finish with Moon Drop.","빠르게 높이를 바꾸고 옆차기로 넘어뜨린다.":"Switch heights quickly and down them with a side kick.","앞손과 몸통 연타 뒤에 낙월각을 넣는다.":"Add Moon Drop after a lead strike and a body flurry.","상대가 허리를 숙이면 역화 내려찍기, 가볍게 견제하면 작열 철산고로 파고드세요.":"Use Backdraft Slam against crouching foes. Break through light pokes with Blazing Shoulder.","어깨로 밀고 솟구친 뒤 두 주먹으로 바닥까지 내리찍는다.":"Drive in with a shoulder, rise and slam both fists to the ground.","승천 연타":"Rising chain","낮은 자세에서 띄운 뒤 뛰어올라 양손으로 찍는다.":"Launch from a low stance, leap and hammer down with both hands.","내리찍기":"Overhead","반 발 물러나 뛰어든다. 앉아 있는 상대를 바닥에 튕긴다.":"Step back, then leap in to bounce a crouching opponent.","갑옷 돌진":"Armored rush","5~14프레임에 약한 상·중단 한 번을 버티고 어깨로 밀어낸다.":"Absorb one light high or mid on frames 5–14, then drive through with a shoulder.","짧은 주먹이 닿자마자 몸을 돌려 뒷주먹으로 끝낸다.":"As the short punch hits, spin into a backfist.","뒤로 흘리며 반격하고, 멀어진 상대는 빙하 지맥으로 발을 얼리세요. 하단과 잡기는 흘릴 수 없습니다.":"Lean back to parry and counter. Freeze distant feet with Glacier Fault. Lows and throws cannot be parried.","장법으로 상대를 묶고 바닥에서 얼음을 솟구친 뒤 쌍장으로 깨뜨린다.":"Pin with palm strikes, raise ice from the ground and shatter it with both palms.","첫 장타로 움직임을 묶은 뒤 두 손바닥으로 밀어낸다.":"Hold them with the first palm, then push away with both hands.","반격 자세":"Counter stance","3~16프레임에 상·중단이나 내리찍기를 받으면 빙경 반조가 나간다. 원거리·필살기는 제외.":"Parry a high, mid or overhead on frames 3–16 for Frost Reflection. Excludes projectiles and supers.","하단 결빙":"Low freeze","손을 바닥에 짚고 먼 거리까지 발밑을 얼린다. 점프로 피할 수 있다.":"Plant a hand to freeze the ground at range. Jump to evade.","발목을 쓸고 솟아오른 상대를 공중에서 손날로 내리친다.":"Sweep the ankle, then chop the airborne target down.","가드를 굳히면 사자 메치기로 들어 올리세요. 상대가 잡기를 피해 뛰면 발을 구르는 대신 맹호 낙하로 덮치세요.":"Lift a blocking opponent with Lion Throw. If they jump the grab, chase with Tiger Dive instead of stomping.","발구르기와 양손 찍기를 잇고 상대를 머리 위까지 들어 바닥에 꽂는다.":"Stomp, strike with both hands, then lift overhead and slam down.","전진 잡기":"Advancing grab","지상 가드를 뚫고 상대를 머리 위까지 들어 던진다. 점프에 약하다.":"Grab through a grounded guard and throw overhead. Vulnerable to jumps.","지진파":"Quake","발을 들어 내딛고 지면을 흔든다. 맞으면 상대가 뜬다.":"Raise a foot and stomp to shake the ground. Launches on hit.","몸통 낙하":"Body drop","두 팔을 벌리고 날아들어 몸 전체로 덮친다. 빗나가면 빈틈이 크다.":"Leap with arms spread for a full-body splash. Wide open on a miss.","무릎으로 배를 친 뒤 상대를 들어 양손으로 내던진다.":"Knee the stomach, lift the opponent and throw with both hands.","지상에서는 뒤후려차기로 거리를 조절하세요. 가위를 벌려 뛰고 뒤꿈치를 세워 내려차는 공중전이 강점입니다.":"Control range with hook kicks on the ground. In the air, open into scissors and drive the heel down.","지상 회전차기로 띄우고 공중에서 연속으로 차다가 뒤꿈치로 내리꽂는다.":"A spinning kick launches into an air flurry and a final heel drop.","공중 연타":"Air flurry","앞차기에서 양다리를 펼치고 마지막에 뒤꿈치를 내리꽂는다.":"Open with a front kick, split both legs, then drive the heel down.","뒤후려차기":"Hook kick","몸을 돌리며 잠시 피한 뒤 상단을 후려친다. 앉은 상대에게는 빗나간다.":"Evade briefly during the turn, then strike high. Misses crouching targets.","도끼차기":"Axe kick","발끝을 머리 위까지 세워 앉은 가드를 뚫고 바닥에 튕긴다.":"Raise the foot overhead and break through crouching guard for a ground bounce.","몸통을 친 뒤 축발을 돌려 띄우고 공중 가위차기로 추격한다.":"Hit the body, pivot into a launcher and chase with air scissors.","상체를 낮춰 상대의 상단을 흘리세요. 지면 쓸기와 물구나무 회전을 섞어 방어 높이를 흔드세요.":"Stay low to slip high attacks. Mix sweeps with handstand spins to challenge their guard.","한 손으로 체중을 받치며 발목과 몸통을 번갈아 찬다. 마지막에는 날아올라 다리를 펼친다.":"Balance on one hand and alternate ankle and body kicks. Leap into a split to finish.","역회전":"Reverse spin","손을 짚고 발목, 몸통 두 번, 발목 순으로 휘감아 찬다.":"Plant a hand and spin through the ankles, the body twice, then the ankles again.","기상 반격":"Wake-up counter","등을 대고 굴러 상단을 피하며 걷어찬 뒤 다리를 쓴다.":"Roll back under a high, kick up, then sweep the legs.","공중 회전":"Aerial spin","몸을 옆으로 띄워 양다리를 펼친 뒤 땅에서 다시 걷어찬다.":"Leap sideways with legs extended, then kick up again from the floor.","뒤손에서 바로 물구나무로 전환해 쓸어 차고 위로 띄운다.":"Go from a rear strike into a handstand sweep and launch.","복부를 때려 가드를 흔들고 턱을 노리세요. 상대가 맞받아치면 상체를 뒤로 뺐다가 긴 스트레이트를 뻗으세요.":"Work the body to open up the chin. If they swing back, lean away and return with a long straight.","복부와 얼굴을 빠르게 몰아친 뒤 한 박자 쉬고 오른손 한 방으로 멀리 보낸다.":"Flurry to the body and face, pause for a beat and send them flying with a right.","복싱 5연타":"Five-punch combo","몸을 숙인 채 복부부터 공략해 다섯 번째 어퍼컷으로 띄운다.":"Duck to work the body, then launch with an uppercut on hit five.","풀백":"Pullback","4~9프레임에 상체를 뒤로 빼고 상단으로 되받는다.":"Lean back on frames 4–9 and return with a high strike.","스트레이트":"Straight","상단을 숙여 피하면서 깊게 발을 내딛고 긴 뒷손을 뻗는다.":"Duck under a high as you step deep and extend the rear hand.","짧은 보디를 한 번 더 섞고 훅과 어퍼컷으로 올려친다.":"Mix in another short body shot and lift with a hook and uppercut.","그림자 협공은 등 뒤에서 분신이 두 번째 타격을 넣습니다. 발을 묶은 뒤 빠른 일섬과 뒤집어 차기를 섞으세요.":"In Shadow Pincer a double lands the second hit from behind. Pin them down and mix dash slashes with flip kicks.","본체와 등 뒤 분신이 번갈아 베고 공중에서 비스듬히 찍어 내린다.":"Alternate slashes with a double behind the target, then dive diagonally from the air.","분신 협공":"Clone pincer","돌진한 본체와 뒤에서 나타난 분신이 번갈아 세 번 친다.":"Dash in as a double appears behind. Alternate for three hits.","공중 반전":"Air reversal","뒤로 공중제비를 돌아 공격을 피한 뒤 대각선으로 꽂는다.":"Backflip over an attack and dive diagonally.","순간 돌진":"Flash dash","잠깐 사라졌다가 멀리까지 파고들며 한 번에 벤다.":"Vanish briefly, then cross a long gap with a single slash.","주먹 뒤에 사라졌다가 손날로 띄우고 비스듬히 급강하한다.":"Punch, vanish, launch with a chop and dive at an angle.","양손을 짚고 몸을 뒤집어 발뒤꿈치로 몸통을 내려친다.":"Plant both hands, flip over and drive a heel into the body.","지지발을 돌리고 뒤꿈치를 길게 펴서 머리를 노린다.":"Pivot on the support foot and extend the heel toward the head.","상대에게 뛰어들어 손날로 내리친다.":"Leap toward the target and chop down.","아래":"Down","점프":"Jump","앞":"Fwd","뒤":"Back","길게":"(hold)","앉아 주먹":"Crouch Punch","앉아 차기":"Crouch Kick","점프 주먹":"Jump Punch","점프 차기":"Jump Kick","상단":"High","중단":"Mid","점프한 뒤 주먹으로 내려친다.":"Jump and punch down.","점프한 뒤 발을 뻗어 앉은 가드를 뚫는다.":"Jump and extend a kick through crouching guard.","특수기":"Specials","초":"s","기력 100 ·":"100 power ·","가까이서 첫 타를 맞히면 10타까지 자동으로 이어진다.":"Land the first hit up close to automatically chain all ten strikes.","표식 추격":"Mark chase","연속기":"Combos","분신":"Clone","교대 공격":"Tag attack","의 등장 공격. 동료가 살아 있고 교대 대기 8초가 지나면 쓸 수 있다.":" enters with an attack. Your partner must be active and the 8-second tag cooldown must be over.","태그 합동 필살기":"Team super","10연타 중 1~9타가 적중했을 때 빛나는 태그를 누른다. 동료가 합류해 조합별로 2~6타를 더한다.":"Press the glowing Tag button when hits 1–9 of a 10-hit combo connect. Your partner adds 2–6 hits depending on the pair.","앞 / 뒤":"Forward / Back","상대를 향하는 쪽이 앞이다. 자리가 바뀌면 반대로 입력한다.":"Forward is toward your opponent. Reverse the input when sides change.","대시":"Dash","같은 방향을 두 번 빠르게 입력한다. 뒤로도 가능하다.":"Quickly tap the same direction twice. Works backward too.","점프 / 앉기":"Jump / Crouch","방향을 누른 채 점프하면 그쪽으로 뛰어오른다.":"Hold a direction as you jump to leap that way.","서서 가드":"Standing guard","또는 Space":"or Space","상단과 중단, 위에서 내려찍는 공격을 막는다.":"Block highs, mids and overheads.","앉아 가드":"Crouch guard","하단을 막고 상단을 피한다. 내려찍기는 서서 막는다.":"Block lows and duck under highs. Stand to block overheads.","훈련 설정":"Training setup","경기 메뉴":"Match menu","훈련에서 상대 행동 변경, 거리 변경, 초기화 순서.":"In practice, change CPU behavior, set range or reset.","공통":"Universal","앞은 상대 쪽, 뒤는 반대쪽입니다.":"Forward is toward your opponent. Back is away.","한 기기에서 2P로 플레이할 때의 시작 방향입니다.":"Directions assume the local P2 starting position.","1P 시작 위치 기준입니다. 온라인에서는 양쪽 모두 1P 키를 씁니다.":"Directions assume the P1 starting position. Both players use P1 keys online.","방향 기술은 선 자세에서 쓰세요.":"Use directional moves while standing.","초 단위 표시는 재사용 대기 시간입니다.":"Times in seconds show cooldowns.","기본기":"Basics","상단은 앉아서 피하고, 하단은 낮게 막으세요. 위에서 내려찍는 공격은 서서 막으세요.":"Duck highs and block lows while crouching. Stand to block overheads.","가까이 붙은 뒤 첫 타부터 순서대로 입력하세요. 거리와 방어에 따라 후속타가 빗나갈 수 있습니다.":"Move in close and enter the sequence in order. Range and blocking may cause later hits to miss.","태그전과 태그 토너먼트에서 사용합니다. 합동기는 동료에 따라 달라집니다.":"Available in tag matches and tag tournaments. Each partner gives a different team super.","조작법":"Controls","터치":"Touch","▶ 시범":"▶ Demo","■ 닫기":"■ Close","동작 불러오는 중…":"Loading demo…","동작 시범":"Move demo","일시정지":"Pause","재생":"Play","한 장씩":"Step","0.5배":"0.5×","배":"×","이 조합으로 연습":"Practice this pair","필살기 연습":"Practice super","투사체 차단":"Projectile blocked","타 적중":" hits","준비":"Ready","발동 중":"Active","진입":"Approach","양손 잡기":"Grab","공중 던지기":"Launch","다시 잡기":"Catch","낙하":"Drop","내려찍기":"Slam","시범을 불러오지 못했습니다. 닫고 다시 시도해 주세요.":"Demo failed to load. Close it and try again.","간편 조작":"Easy Controls","기존 조작":"Classic Controls","앞은 상대 쪽입니다.":"Forward means toward the opponent.","오른쪽에 서면 A와 D가 바뀝니다.":"On the right, A and D swap.","왼쪽에 서면 좌우가 바뀝니다.":"On the left, reverse left and right.","로컬 2P":"Local P2","·  +  함께 누르기     ›  순서대로":"·  +  Together     ›  In order","동료별 합동기":"Team supers by partner","· 추가":"· Extra","직접 연결":"Direct","서버 중계":"Relay","닫기":"Close","상대 준비 대기 중":"Waiting for opponent","준비 완료":"Ready","상대 준비 완료 ·":"Opponent ready ·","상대 입장 ·":"Opponent joined ·","방에 연결하는 중…":"Joining room…","캐릭터 동작을 불러오는 중…":"Loading fighter animations…","상대 연결을 기다리는 중…":"Waiting for connection…","캐릭터를 고르고 두 사람 모두 준비 완료를 누르세요.":"Choose your fighters, then both press Ready.","초대 링크를 복사해서 친구에게 보내세요.":"Copy the invite link and send it to a friend.","방을 만들고 초대 링크를 보내세요.":"Create a room and share the invite link.","친구 대전은 웹 버전에서 할 수 있습니다.":"Friend matches are available online.","두 사람 모두 새로고침한 뒤 같은 버전으로 새 방에 입장해 주세요.":"Refresh both devices and create a room on the same version.","이미 두 사람이 있는 방입니다. 새 방을 만들어 주세요.":"This room is full. Create a new room.","닫혔거나 만료된 초대 링크입니다.":"This invitation is closed or expired.","친구가 방에서 나갔습니다.":"Your friend left the room.","친구와 연결이 끊겼습니다.":"Lost connection to your friend.","대기 시간이 지나 방이 닫혔습니다.":"The room timed out.","캐릭터 동작을 불러오지 못했습니다.":"Could not load fighter animations.","두 화면의 진행이 맞지 않아 대전을 종료했습니다. 새 방에서 다시 시도해 주세요.":"The match ended because the two games went out of sync. Try a new room.","친구 대전 서버에 연결할 수 없습니다. 다시 시도해 주세요.":"Could not reach the friend match server. Try again.","링크를 복사했습니다.":"Link copied.","선택된 링크를 복사해 친구에게 보내세요.":"Copy the selected link and send it to your friend.","아직 해금되지 않은 선수입니다.":"This fighter is still locked.","다른 탭에서 대전 중입니다. 대전을 종료한 뒤 다시 시도하세요.":"A match is running in another tab. Finish that match and try again.","서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.":"Cannot reach the server. Check your connection.","선수 동작을 불러오지 못했습니다.":"Could not load fighter animations.","상대가 대전에서 나갔습니다.":"Your opponent left the match.","상대의 연결이 끊겼습니다.":"Your opponent disconnected.","대전 연결이 종료됐습니다.":"Match connection closed.","양쪽 경기 진행이 일치하지 않습니다.":"The two games are out of sync.","두 경기 결과가 달라 점수를 반영하지 않았습니다.":"Results did not match. Ratings are unchanged.","새 버전으로 다시 접속해 주세요.":"Reconnect on the latest version.","게스트 전적을 보존하려면 브라우저의 사이트 저장 공간을 허용해 주세요.":"Allow site storage to keep your guest record.","계정에 저장":"Saved to account","이 브라우저의 게스트":"Browser guest","점수":"Rating","순위":"Rank","승 / 패":"W / L","해금까지":"unlocks in","8명 모두 해금 완료":"All 8 fighters unlocked","랭킹전 선수 선택":"Pick a fighter","1 대 1  ·  두 라운드 선승":"1v1 · First to 2 rounds","경기 후 해금":" matches to unlock","사용 가능한 선수로 변경":"Pick an unlocked fighter","자동 매칭 시작":"Find Match","는 랭킹전":" unlocks after","경기 완주 시 열립니다. 다른 모드에서는 바로 쓸 수 있어요.":" ranked matches. Already playable in other modes.","초대 없이 다른 플레이어를 찾습니다. 승패와 관계없이 완주하면 해금 횟수가 쌓입니다.":"Find another player without an invite. Every completed match counts toward unlocks, win or lose.","세계 랭킹":"Rankings","최근 경기":"Recent matches","상위 50명  ·  점수순":"Top 50  ·  By rating","승률":"Win rate","%   ·   최고":"%   ·   Best","연승":"-win streak","아직 순위가 없습니다.":"No ranked players yet.","아직 완주한 랭킹전이 없습니다.":"No completed ranked matches yet.","첫 대전을 마치면 여기에 표시됩니다.":"Finish a match to see it here.","· 나":"· You","승":"W","패 ·":"L ·","패":"L","점":" pts","새로고침":"Refresh","1,000점에서 시작합니다. 상대 점수와 승패에 따라 점수가 달라집니다.":"Start at 1,000 points. Your result and your opponent’s rating determine the change.","최근 30경기만 표시합니다. 중단된 경기와 친구 대전은 제외됩니다.":"Your last 30 ranked matches. Interrupted matches and friend matches are excluded.","게스트는 사이트 데이터를 지우면 전적을 다시 불러올 수 없습니다.":"Clearing site data permanently removes access to your guest record.","중도 퇴장 후":"Early exit. Matchmaking resumes in","초 뒤에 매칭할 수 있습니다.":" seconds.","랭킹 서버에 연결할 수 없습니다. 다시 시도해 주세요.":"Cannot reach ranked play. Try again.","전적 불러오는 중…":"Loading record…","랭킹전은 웹에서 이용할 수 있습니다.":"Ranked play is available online.","웹 랭킹전 열기":"Open Ranked Online","다시 연결":"Reconnect","친구와 다시 연결하는 중…":"Reconnecting to friend…","랭킹전에서 나갈까요? 진행 중인 경기는 무효가 되며 30초 동안 재매칭이 제한될 수 있습니다.":"Leave ranked play? This match will be void and you may need to wait 30 seconds before finding another.","대전을 취소했습니다.":"Match canceled.","상대 찾는 중":"Finding an opponent","다른 플레이어가 참여하면 자동으로 시작합니다.":"The match will start automatically when another player joins.","매칭을 기다리는 동안 이 창을 열어 두세요.":"Keep this window open while you wait.","매칭 취소":"Cancel Search","다시 연결하는 중…":"Reconnecting…","상대를 찾았습니다. 내 위치는":"Match found. You are","오른쪽 2P":"P2 on the right","왼쪽 1P":"P1 on the left","입니다.":".","대전 취소":"Cancel Match","두 경기 결과를 확인하는 중…":"Verifying both results…","상대와 다시 연결하는 중…":"Reconnecting to opponent…","승리":"Victory","패배":"Defeat","전적 저장 완료":"Record saved","해금 완료! 다음 경기부터 선택할 수 있어요.":"unlocked! Ready for the next match.","다시 매칭":"Find Next Match","선수 변경":"Change Fighter","8강 태그 토너먼트":"8-Team Tag Cup","분신 태그 전환":"Toggle mirror tag","태그 파트너 바꾸기":"Swap tag partners","1P 태그 Q":"P1 Tag Q","2P 태그 0":"P2 Tag 0","다음 경기":"Next match","관전 속도":"Playback speed","캐릭터 음성":"Fighter voices","간편 조작과 기존 조작 전환":"Toggle easy and classic controls","상대 렌":"Opponent Ren","상대 태":"Opponent Tae","상대 카이":"Opponent Kai","상대 미라":"Opponent Mira","타격 효과 강도":"Hit effect intensity","화면 흔들림":"Screen shake","연습 거리 변경":"Change practice range","소리 전환":"Toggle sound","일시정지 및 설정":"Pause and settings","연습 상대 바꾸기":"Change practice opponent","상대":"Opponent","1P 동료 변경":"Change P1 partner","상대 동료 변경":"Change rival partner","웹 게임을 Safari에서 연 뒤 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 켜고 추가하세요.":"Open the online game in Safari and tap Share → Add to Home Screen → Open as Web App, then Add.","Safari에서 공유 → 홈 화면에 추가 → ‘웹 앱으로 열기’를 켜고 추가하세요. 홈 화면의 IRON TIDE 아이콘으로 실행하면 주소창과 탭이 사라집니다.":"In Safari, tap Share → Add to Home Screen, turn on Open as Web App and tap Add. Launch IRON TIDE from your home screen to hide the address bar and tabs.","이 브라우저에서 전체 화면을 시작할 수 없습니다. Safari라면 공유 → 홈 화면에 추가 → 웹 앱으로 열기를 선택하세요.":"Full screen is unavailable in this browser. In Safari, use Share → Add to Home Screen → Open as Web App.","상대 대기":"CPU Idle","상대 가드":"CPU Guard","상대 반격":"CPU Counter","중간":"Medium","최대":"Max","터치 끄기":"Disable touch","터치 켜기":"Enable touch","전체 화면 종료":"Exit Full Screen","감독 모드   ·   클릭으로 관전 속도 변경   ·   ESC 설정":"Director   ·   Click to change speed   ·   ESC Settings","J 주먹   K 발차기   L 10연타   Y 원거리   I 필살기   SPACE 가드   ·   ESC 기술표":"J Punch   K Kick   L 10-Hit   Y Ranged   I Super   Space Guard   ·   ESC Moves","기존 조작   ·   ESC 설정에서 조작과 기술표 보기":"Classic controls   ·   ESC for settings, controls and moves","Q 태그   L 연타 중 Q 합동기   J 주먹   K 발차기   SPACE 가드   ·   ESC 기술표":"Q Tag   Q mid-combo for Team Super   J Punch   K Kick   SPACE Guard   ·   ESC Moves","2인 대전  ·  두 사람이 한 화면에서 터치로 플레이합니다":"Local 2P  ·  Both players use touch controls on one screen","터치 패드 켬  ·  경기 시작 후 방향 패드와 공격 버튼이 나타납니다":"Touch on  ·  Controls appear when the match starts","대":"vs","2D 대전":"2D Duel","대진표 보기":"View Bracket","8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다.":"8-team tag tournament  ·  Win two rounds to take the match.","1P와 2P의 조작부를 동시에 사용할 수 있습니다.":"Both players can use their controls at the same time.","가까이서":"Up close, tap","10연타를":"10-Hit","연속기를 두 번":"Combo twice","누른 후 태그가 빛날 때 합동기를 누르세요.":"and press Team when Tag lights up.","방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.":"Slide up to jump or down to crouch.","두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다.":"Two players share one screen. Landscape is recommended.","이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다.":"Tap a name to switch fighters. Touch controls appear when the match starts.","이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.":"Tap a name to switch fighters. Enable touch to show the controls.","터치 켬":"Touch On","터치 끔":"Touch Off","터치 패드":"Touch Pad","터치 패드 숨기기":"Hide touch controls","경기 중 터치 패드 표시":"Show touch controls in battle","설정으로":"Settings","P 태그":"P Tag","다시 시도":"Retry","·  동작 불러오는 중":"·  Loading animations","선수":"Fighters","동작을 불러오지 못했습니다. (M01)":"animations failed to load. (M01)","화면을 열지 못했습니다. 다시 시도해 주세요. (":"Could not open this screen. Please retry. (","게임을 열지 못했습니다.":"Could not start game.","캐릭터 선택 화면을 여는 중":"Opening fighter select","파일을 다시 불러와 주세요. (L01)":"Reload the file. (L01)","브라우저에서 실행 오류가 발생했습니다. (L02)":"Browser error. (L02)","다시 시도하거나 간편 실행을 이용하세요. (L03)":"Retry or use Quick Launch. (L03)","IRON TIDE 2D V4.4  •  세계 랭킹전 • 태그 • 8강 토너먼트":"IRON TIDE 2D V4.4  •  World Ranked • Tag • 8-Team Tournament","아이언 타이드 2D":"IRON TIDE 2D","아이언 타이드 2D 대전":"IRON TIDE 2D Battle","게임 메뉴":"Game menu","조작부 불투명도":"Control opacity","기본값":"Default","연습 설정":"Practice settings","거리 근접":"Close range","기술표":"Moves","주소창 없이 플레이":"Play without browser bars","웹 게임 열기":"Open Web Game","뒤로":"Back","선수 바꾸기":"Change Fighter","1P 동료":"P1 tag","상대 동료":"Opponent tag","대전 종류":"Match type","일반":"Single","8강 태그전":"Tag Cup","세계 랭킹전  ·  자동 매칭":"World Ranked  ·  Play","경기 결과":"Match result","설정에서 조작과 기술표 보기":"View controls and moves in settings","터치 조작 설정":"Touch Setup","친구 초대 링크":"Friend invite link","링크 복사":"Copy Link","내 캐릭터":"My fighter","태그 동료":"Tag partner","방 만들기":"Create Room","표시할 조작법":"Control scheme","닫기 ×":"Close ×","온라인 경기는 기술표를 보는 동안에도 계속됩니다.":"Online matches continue while the move list is open.","캐릭터별 기술표":"Fighter moves","기술 분류":"Categories","기술 목록":"Moves","랭킹전 메뉴":"Ranked menu","자동 대전":"Play","내 전적":"My Record","랭킹전 닫기":"Close ranked play","간편 실행":"Quick Launch","웹 버전 열기":"Open Web Version","이동, 위로 점프, 아래로 앉기":"Move, up to jump, down to crouch","동작 보기":"demo","시작되지 않으면 아래 간편 실행을 눌러 주세요.":"If the game does not start, select Quick Launch below.","실행되지 않으면 파일을 저장하고 Chrome 또는 Edge에서 열어 주세요.":"Save this file and open it in Chrome or Edge if it does not start.","파일을 내려받아 Chrome 또는 Edge로 열어 주세요. (L03)":"Download the file and open it in Chrome or Edge. (L03)","IRON TIDE 2D V4.4 간편 실행  •  세계 랭킹전 • 태그 • 8강 토너먼트":"IRON TIDE 2D V4.4 Quick Launch  •  World Ranked • Tag • 8-Team Tournament","대전 메뉴를 여는 중":"Opening the match menu","대전 모드":"Modes","경기 형식":"Match format","동료":"Partner","설정 분류":"Settings tabs","대전":"Match","조작":"Controls","화면과 소리":"Video & Audio","두 선수가 자동으로 대전합니다.":"Watch two CPU fighters compete.","분신 태그":"Mirror Tag","선발과 같은 캐릭터를 동료로 씁니다.":"Team up with a copy of your lead.","조작 방식":"Controls","언어":"Language","타격 스타일":"Hit style","소리":"Sound","설정 완료":"Done","켬":"On","끔":"Off","약하게":"Low","강하게":"High","선발":"Lead","선택 중":"select","바꿀 자리를 누르고 선수를 고르세요":"Tap a slot, then a fighter","관전 시작":"Watch Match"},window)
 window.TideLang.init()
 </script>
 <script>
@@ -1098,7 +1450,7 @@ window.TideLang.init()
  }
  retry.onclick=function(){window.location.reload()}
  el.setAttribute('data-busy','yes')
- msg.textContent=tr("캐릭터 선택 화면을 여는 중")
+ msg.textContent=tr("대전 메뉴를 여는 중")
  window.addEventListener('error',function(e){
   if(e.target&&e.target.id==='mainGame')fail(tr("파일을 다시 불러와 주세요. (L01)"))
   if(!window.tideReady&&e.filename&&e.filename.indexOf('extension://')===-1&&e.message)fail(tr("브라우저에서 실행 오류가 발생했습니다. (L02)"))
@@ -3514,13 +3866,6 @@ function Painter(ctx,images,atlas){
    }
    orb(0,0,26,26,white,true)
   }
-  C.restore()
- }
- function logo(x,y,s){
-  C.save();C.translate(x,y);C.scale(s,s)
-  word('IRON TIDE',0,0,100,ivory,D,'left',4)
-  slash(371,-72,109,80,red,18)
-  word('2D',433,-5,86,ink,D,'center')
   C.restore()
  }
  function portrait(id,x,y,w,h,dir=1,focus=0){
@@ -6447,52 +6792,6 @@ function signature(id,t,scale=1){
   }
  }
 
- function draft(ui,ids,opp,prime){
-  const fmt=ui.format||'single',cup=fmt==='cup',tag=fmt==='tag'||cup,mode=ui.mode
-  const reserve=Tide.partners(...ids,ui.reserves)
-  const px=theme===1?'#060822f7':'#0d0a1bf4'
-  poly([347,158,933,158,974,631,306,631],px,theme===1?'#47f3eb9e':theme===2?'#efe6ccab':'#fae19677',2)
-  ;[['single',tr("일반전")],['tag',tr("태그전")],['cup',tr("태그 토너먼트")]].forEach(([id,name],j)=>box(id,364+j*186,173,179,51,name,fmt===id?yellow:ivory,fmt===id,24))
-  for(let j=0;j<2;j++){
-   const y=239+j*62,id=ids[j],c=cast[id],label=j?opp:'1P'
-   word(TideLang.en&&j&&mode==='training'?'CPU':label,377,y+34,label===tr("연습")?20:26,c.col,label===tr("연습")?K:D,'center')
-   roster.forEach((k,n)=>{
-    let x=407+65*n
-    const sel=k===id,over=click((j?'vs_':'')+k,x,y,61,49)
-    slash(x,y,58,49,sel||over?cast[k].lite:'#252236',4,sel?ivory:cast[k].col+'b8',sel?2:1.2)
-    if(sel)slash(x-1,y+46,59,4,c.col,1)
-    word(cast[k].name,x+31,y+33,21,sel||over?ink:ivory,K,'center',0,54)
-   })
-   if(tag){
-    let who=ui.mirror?id:reserve[j],e=cast[who],x=j?1006:20
-    const over=click('partner'+j,x,271,254,106)
-    C.save();C.translate(j?1280:0,0);C.scale(j?-1:1,1)
-    slash(22,271,244,106,over?'#241736':'#09081bf5',12, e.col,2)
-    C.save();path([38,274,133,274,124,374,25,374]);C.clip()
-    portrait(who,12,273,130,102,1,.37);C.restore();C.restore()
-    let tx=x+(j?70:182)
-    word(ui.mirror?'ECHO':TideLang.en?tr('변경'):e.name+'  변경',tx,302,20,e.col,ui.mirror?D:K,'center',0,116)
-    word(e.eng+'  ›',tx,347,37,ivory,D,'center',0,122)
-    word(Tide.recipe(id,who).name,x+129,257,25,ivory,K,'center',5,249)
-   }
-  }
-  if(tag){
-   box('swap',369,366,240,42,ui.mirror?tr("동료 태그"):tr("양쪽 파트너 교환"),ivory,false,21)
-   if(cup)word(tr("8팀  /  2인 1조 태그전"),764,395,21,yellow,K,'center')
-   else box('mirror',617,366,286,42,ui.mirror?tr("분신 태그  ON"):tr("분신 태그  OFF"),yellow,!!ui.mirror,21)
-  }else word(touch?tr("왼쪽 패드로 이동하고 오른쪽 버튼으로 공격하세요"):simple?tr("J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기"):tr("근접 L 두 번은 10연타    ·    기력 100에서 I 필살기"),640,396,21,cast[ui.first].lite,K,'center',0,520)
-  if(!cup){
-   ;[['cpu',tr("CPU 대전")],['local',tr("2인 대전")],['training',tr("연습")],['friends',tr("친구 대전")]].forEach(([v,label],j)=>box(v,367+j*138,420,130,44,label,mode===v||v==='friends'?yellow:ivory,mode===v,21))
-  }else{
-   word(tr("8강부터 결승까지 · 매 경기 2라운드 선승"),573,452,20,ivory,K,'center',0,387)
-   box('friends',790,420,130,44,tr("친구 대전"),yellow,false,21)
-  }
-  if(mode==='cpu')box('level',367,473,548,40,tr("난이도    ")+[tr("쉬움"),tr("보통"),tr("어려움")][ui.level]+(tag?tr("      /      초상화를 눌러 동료 변경"):''),ivory,false,21)
-  else word(touch?(mode==='local'?tr("두 사람이 한 화면에서 터치로 대전합니다"):tr("연습  ·  거리와 상대 행동은 화면에서 바꿀 수 있습니다")):tag?(mode==='local'?tr("1P   Q      /      2P   숫자 0      ·      태그 공격"):tr("Q  태그    ·    C  거리 변경    ·    B  상대 행동")):mode==='local'?tr("키보드 하나로 두 명이 대전합니다"):tr("기력 무제한    ·    C로 연습 거리 변경"),640,502,21,ivory,K,'center',0,550)
-  if(tag&&ui.first==='mira'&&!cup&&simple)word(touch?tr("미라   앞 + 발차기  4연각    뒤 + 발차기  회전 뒤차기    앞 + 강펀치  파워 펀치"):tr("미라    앞 + K  4연각     뒤 + K  회전 뒤차기     앞 + M  파워 펀치"),640,541,20,cast.mira.lite,K,'center',1,553)
-  else if(tag)word(touch?(simple?tr("근접 10연타 중 태그를 눌러 합동기를 쓰세요"):tr("근접 연속기 두 번  ·  태그가 빛날 때 누르면 합동기")):(simple?'L':tr("L 두 번"))+tr("  10연타 명중 중  Q      /      공중 연계  +  합동 필살기"),640,542,21,yellow,K,'center',1,560)
-  box('start',365,tag?553:534,550,tag?58:71,cup?tr("8강 대진표 보기"):mode==='training'?tr("연습 시작"):tag?tr("태그 대전 시작"):tr("대전 시작"),yellow,true,33)
- }
  function bracket(ui){
   const cup=ui.cup,done=cup.done,active=done?6:cup.index
   const accent=theme===1?'#4feaea':theme===2?'#ffdfae':yellow
@@ -6698,46 +6997,6 @@ function signature(id,t,scale=1){
    }
   }
  }
- function lobby(ui){
-  let t=ui.t,mode=ui.mode,ids=[ui.first,ui.second],opp=mode==='local'?'2P':mode==='training'?tr("연습"):'CPU'
-  stage(t,0,.16)
-  solid(0,0,W,H,grad(0,0,0,H,'#0a0620ba','#140c1812','#09091ae9'))
-  const prime=theme===1?az:theme===2?paper:yellow
-  for(let i=0;i<2;i++){
-   let id=ids[i],c=cast[id]
-   let x=i?1280:0,d=i?-1:1
-   C.save();C.translate(x,0);C.scale(d,1)
-   const edge=theme===2?paper:theme===1?i?pink:az:c.col
-   if(theme===1){C.shadowColor=edge;C.shadowBlur=32}
-   poly([-12,0,384,0,294,649,-12,649],edge)
-   C.shadowBlur=0
-   C.save();path([-12,0,374,0,284,649,-12,649]);C.clip()
-   portrait(id,-63-4*Math.cos(t*.015+i),-5,466,675,1,.397)
-   solid(0,0,480,650,grad(0,140,0,650,'#08061100','#120f1c11','#140e1cdb','#0b0917'))
-   for(let j=0;j<7;j++)poly([0,634-j*10,0,641-j*10,169,599-j*10],c.col+'43')
-   if(theme===2)brush(0,470,320,136,'#151313da')
-   C.restore()
-   for(let j=0;j<3;j++)slash(304+11*j,552,6,69,edge,-9)
-   C.restore()
-   const tx=i?1253:27,alignment=i?'right':'left'
-   word(c.eng,tx,555,119,ivory,D,alignment,6,260)
-   word(TideLang.en?tr(c.style):c.name+'  /  '+c.style,tx,605,26,c.lite,K,alignment,5,264)
-   const label=i?opp:'1P'
-   slash(i?1156:28,395,87,49,edge,10,ink,3)
-   word(TideLang.en&&i&&mode==='training'?'CPU':label,i?1204:76,433,label===tr("연습")?26:38,ink,label===tr("연습")?K:D,'center')
-  }
-  logo(419,102,.88)
-  word(tr("1P   홈 무대     /     ")+tr(courts[home]),640,142,23,cast[home].lite,K,'center',4)
-  draft(ui,ids,opp,prime)
-  solid(0,649,W,71,'#0b0918f7')
-  word('V.4.4',26,696,27,prime)
-  box('world',111,658,159,51,tr("세계 랭킹전"),theme===1?az:yellow,true,22)
-  box('director',285,661,176,45,tr("감독 모드"),prime,false,21)
-  box('easy',475,661,213,45,simple?tr("간편 조작  /  변경"):tr("기존 조작  /  변경"),ivory,false,21)
-  box('settings',702,661,199,45,touch?tr("설정"):tr("설정    ESC"),ivory,false,21)
-  box('mute',915,661,140,45,ui.muted?tr("소리 켜기"):tr("소리 끄기"),ivory,false,20)
-  box('language',1069,658,185,51,TideLang.label,az,false,23)
- }
  function settings(ui,g){
   solid(0,0,W,H,'#060412db')
   const pale=theme===1?az:theme===2?paper:yellow
@@ -6794,7 +7053,7 @@ function signature(id,t,scale=1){
   wideScale=ui.wideScale||1;menuInset=ui.menuInset||0;hudInset=ui.hudInset||0
   buttons=[];quiet=!!ui.quiet;weaker=!!ui.reduced;theme=ui.theme||0;pressed=ui.pressed||'';time=ui.t
   C.save();C.scale(C.canvas.width/W,C.canvas.height/frameHeight)
-  if(!g){if(ui.cup){stage(time,0,.15);bracket(ui)}else lobby(ui)}
+  if(!g){stage(time,0,.15);if(ui.cup)bracket(ui)}
   else{
    battle(g)
    if(ui.director&&g.phase!=='result'&&!g.cut){
@@ -7805,6 +8064,8 @@ const friends={
  refresh(){
   const duel=this.duel,room=this.room
   if(!this.available)by('friendWeb').href=TideLaunch.destination('friends',ui,TideLang.en?'en':'ko',this.invitation)
+  by('friendFormat').hidden=!!room||this.opening
+  for(const b of by('friendFormat').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.format===ui.format))
   by('friendCreate').hidden=!!room||!this.available
   by('friendCreate').disabled=this.opening
   by('friendExit').textContent=room?tr("방 나가기"):tr("닫기")
@@ -7921,6 +8182,12 @@ const friends={
    const el=by(id)
    for(const f of roster){const option=document.createElement('option');option.value=f;option.textContent=names[f];el.append(option)}
    el.onchange=()=>this.choose()
+  }
+  for(const b of by('friendFormat').querySelectorAll('button'))b.onclick=()=>{
+   if(this.room||this.opening)return
+   ui.format=b.dataset.format
+   lobby.handle(ui.format)
+   this.refresh()
   }
   by('friendReady').onclick=()=>{setupAudio();this.duel?.ready();this.refresh()}
   by('friendCreate').onclick=()=>this.open()
@@ -8244,6 +8511,225 @@ const League44=(()=>{
 })()
 
 ;
+// Store the four distinct assignments in match order. Choosing an occupied
+// fighter trades slots, so picking a lead never silently rerolls a teammate.
+const Lineup=(()=>{
+ function team(s){return [s.first,s.second,...Tide.partners(s.first,s.second,s.reserves)]}
+ function assign(s,seat,id){
+  if(!Tide.fighters.includes(id)||!Number.isInteger(seat)||seat<0||seat>3)return
+  const teamIds=team(s),source=teamIds.indexOf(id)
+  if(source>=0)teamIds[source]=teamIds[seat]
+  teamIds[seat]=id
+  ;[s.first,s.second,...s.reserves]=teamIds
+  if(seat>1)s.mirror=false
+ }
+ function next(s,seat,step){
+  const ids=Tide.fighters,all=team(s),idx=ids.indexOf(all[seat])
+  for(let n=1;n<ids.length;n++){
+   const id=ids[(idx+step*n+ids.length)%ids.length]
+   if(seat<2||!all.includes(id)){assign(s,seat,id);return}
+  }
+ }
+ return {team,assign,next}
+})()
+
+function makeLobby(root){
+ const q=s=>root.querySelector(s),many=s=>[...root.querySelectorAll(s)]
+ const slots=[...many('.captain'),...many('.mate')],wings=many('.wing img')
+ const menu=many('.modeList button'),namesByMode={cpu:'CPU 대전',training:'연습',local:'2인 대전'}
+ const button=k=>q('[data-ui="'+k+'"]')
+ const press=(b,on)=>b.setAttribute('aria-pressed',String(on))
+ const say=(b,t)=>b.setAttribute('aria-label',t)
+ let seat=0,page='home',tab='match',hot=0,view='',watch=false,lastFormat='tag'
+ const showWatch=()=>watch&&ui.mode==='cpu'
+ function art(el,key){
+  if(el.dataset.art===key)return
+  const preview=SRC.preview[key]
+  el.dataset.art=key
+  el.onerror=()=>{el.onerror=null;el.src=preview}
+  el.src=SRC.image[key]||preview
+  if(el.closest('.wing')){
+   el.classList.remove('enter')
+   void el.offsetWidth
+   el.classList.add('enter')
+  }
+ }
+ function current(n){
+  if(n===hot&&menu[n].classList.contains('current'))return
+  menu[hot].classList.remove('current')
+  hot=n;menu[n].classList.add('current')
+ }
+ menu.forEach((b,i)=>{
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')current(i)})
+  b.addEventListener('focus',()=>current(i))
+ })
+ const cards=roster.map(id=>{
+  const b=document.createElement('button')
+  b.type='button';b.className='fighter';b.dataset.ui='pick:'+id
+  b.innerHTML='<img alt="" draggable="false"><span class="callSign"></span><span class="seatFlag" hidden></span>'
+  art(b.firstElementChild,id+'Face')
+  q('#fighters').append(b)
+  return b
+ })
+ const range=q('#lobbyOpacity')
+ range.oninput=()=>{
+  setPadOpacity(range.valueAsNumber);prefs()
+  range.nextElementSibling.value=padOpacity+'%'
+ }
+ function renderPrefs(){
+  for(const b of many('#prefTabs button'))press(b,b.dataset.ui==='prefs:'+tab)
+  for(const p of many('[data-pref]'))p.hidden=p.dataset.pref!==tab
+  const tag=ui.format==='tag'
+  q('#mirrorRow').hidden=!tag
+  q('#swapRow').hidden=ui.format==='single'||ui.mirror
+  q('#watchRow').hidden=page==='pick'&&ui.mode!=='cpu'
+  q('#wideRow').hidden=ui.webApp
+  button('wide').textContent=fullscreenElement()?tr('전체 화면 종료'):tr('전체 화면')
+  for(const [id,active] of Object.entries({'lobby:watch':watch,mirror:ui.mirror,pad:padPref,quiet:!ui.quiet,mute:!ui.muted,voices:ui.voices})){
+   const b=button(id)
+   press(b,active);b.textContent=active?tr('켬'):tr('끔')
+   say(b,b.parentNode.firstElementChild.firstChild.textContent.trim()+' '+b.textContent)
+  }
+  button('effects').textContent=ui.reduced?tr('약하게'):tr('강하게')
+  say(button('effects'),tr('타격 효과 강도')+' '+button('effects').textContent)
+  for(let i=0;i<3;i++){
+   press(button('level:'+i),ui.level===i)
+   press(button('skin'+i),ui.theme===i)
+  }
+  press(button('controls:easy'),ui.easy)
+  press(button('controls:classic'),!ui.easy)
+  range.value=padOpacity
+  range.nextElementSibling.value=padOpacity+'%'
+ }
+ function renderLineup(team){
+  const tag=ui.format!=='single',cup=ui.format==='cup',echo=ui.mirror&&ui.format==='tag'
+  const tags=[showWatch()?'CPU 1':'1P',showWatch()?'CPU 2':ui.mode==='local'?'2P':'CPU']
+  if(!tag||echo)seat%=2
+  if(echo)team=[team[0],team[1],team[0],team[1]]
+  if(!tag)team.length=2
+  const mode=showWatch()?tr('감독 모드'):cup?tr('태그 토너먼트'):tr(namesByMode[ui.mode])
+  const role=i=>tags[i%2]+' '+(i<2?tr('선발'):tr('동료'))
+  const fighter=id=>tr(Tide.cast[id].name)
+  q('#localFormat').hidden=cup;q('#cupFormat').hidden=!cup
+  q('#fightKind').textContent=mode
+  q('#fightNow').textContent=cup?tr('8강 대진표 보기'):showWatch()?tr('관전 시작'):ui.mode==='training'?tr('연습 시작'):tag?tr('태그 대전 시작'):tr('대전 시작')
+  for(const key of ['single','tag'])press(button(key),key===ui.format)
+  slots.forEach((b,i)=>{
+   b.hidden=i>=team.length
+   if(b.hidden)return
+   const id=team[i],c=Tide.cast[id]
+   press(b,seat===i)
+   say(b,role(i)+' · '+fighter(id)+' · '+tr('변경'))
+   if(i<2){
+    b.querySelector('.sideTag').textContent=tags[i]
+    b.querySelector('strong').textContent=c.eng
+    b.querySelector('.discipline').textContent=tr(c.style)
+   }else{
+    art(b.querySelector('img'),id+'Face')
+    b.querySelector('span').textContent=echo?tr('분신'):tr('동료')
+    b.querySelector('b').textContent=c.eng
+   }
+  })
+  const prompt=q('#pickPrompt')
+  prompt.className=seat%2?'red':'blue'
+  prompt.replaceChildren()
+  const label=document.createElement('b'),help=document.createElement('span')
+  label.textContent=TideLang.en?'Pick '+role(seat):role(seat)+' '+tr('선택 중')
+  help.textContent=tr('바꿀 자리를 누르고 선수를 고르세요')
+  prompt.append(label,help)
+  cards.forEach((b,i)=>{
+   const id=roster[i],at=team.indexOf(id),flag=b.lastElementChild
+   b.classList.toggle('blue',at>=0&&at%2===0)
+   b.classList.toggle('red',at>=0&&at%2===1)
+   flag.hidden=at<0
+   flag.textContent=at<0?'':at>=2?'TAG':tags[at]
+   b.querySelector('.callSign').textContent=fighter(id)
+   press(b,at===seat)
+   say(b,fighter(id)+(at<0?'':' · '+role(at)))
+  })
+ }
+ function sync(active){
+  root.hidden=!active
+  root.inert=ui.fullscreenHelp||friends.shown||!!waitForFight
+  if(!active)return
+  const next=ui.pause&&!ui.book?'settings':page
+  if(view!==next){
+   view=next
+   root.dataset.view=view
+   q('#modeSelect').hidden=view!=='home'
+   q('#pickFighters').hidden=view!=='pick'
+   q('#frontSettings').hidden=view!=='settings'
+   q('#modeBack').hidden=view!=='pick'
+   if(view==='settings')q('.prefBody').scrollTop=0
+  }
+  if(view==='settings'){renderPrefs();return}
+  const team=Lineup.team(ui)
+  art(q('#venue'),ui.first==='mira'?'stage':ui.first+'Stage')
+  wings.forEach((im,i)=>art(im,team[i]+'Face'))
+  if(view==='pick')renderLineup(team)
+  else current(hot)
+ }
+ function handle(id){
+  const [op,value]=id.split(':')
+  if(op==='lobby'){
+   if(value==='home'){page='home';if(ui.format==='cup')ui.format=lastFormat}
+   else if(value==='watch')watch=!watch
+   else{
+    page='pick';seat=0
+    current(menu.indexOf(button(id)))
+    ui.mode=value==='cup'?'cpu':value
+    ui.format=value==='cup'?'cup':lastFormat
+    if(value==='cup')ui.mirror=false
+   }
+  }else if(op==='seat'){
+   seat=Number(value)
+   if(seat>=2)ui.mirror=false
+  }else if(op==='pick')Lineup.assign(ui,seat,value)
+  else if(op==='prefs'){tab=value;q('.prefBody').scrollTop=0}
+  else if(op==='controls'){ui.easy=value==='easy';prefs()}
+  else if(op==='level'){ui.level=Number(value);prefs()}
+  else if(id==='single'||id==='tag'){
+   lastFormat=ui.format=id
+   if(id==='single'){seat%=2;ui.mirror=false}
+  }else if(id==='swap'){
+   ui.reserves=Lineup.team(ui).slice(2).reverse();ui.mirror=false
+  }else if(id==='mirror'){ui.mirror=!ui.mirror;if(ui.mirror)seat%=2}
+  else return false
+  return true
+ }
+ function keys(ev){
+  const k=ev.code
+  if(k==='Escape'){select(view==='settings'?'resume':view==='pick'?'lobby:home':'settings');return}
+  if(k==='KeyV'||k==='KeyF'){select(k==='KeyV'?'mute':'wide');return}
+  const enter=k==='Enter'||k==='Space',up=k==='KeyW'||k==='ArrowUp',down=k==='KeyS'||k==='ArrowDown'
+  if(view==='settings'){
+   if(enter)select('resume')
+   if(k==='ArrowLeft'||k==='ArrowRight'){
+    const tabs=['match','controls','effects']
+    select('prefs:'+tabs[(tabs.indexOf(tab)+(k==='ArrowLeft'?2:1))%3])
+   }
+   return
+  }
+  if(view==='home'){
+   if(enter)select(menu[hot].dataset.ui)
+   if(up||down){current((hot+(up?-1:1)+menu.length)%menu.length);menu[hot].focus({preventScroll:true})}
+   return
+  }
+  if(enter){select('start');return}
+  const pos={KeyA:0,KeyD:0,ArrowLeft:1,ArrowRight:1,KeyQ:2,Digit0:3,Numpad0:3}[k]
+  if(pos!==undefined){
+   if(pos>=2&&ui.format==='single')return
+   seat=pos
+   Lineup.next(ui,seat,k==='KeyA'||k==='ArrowLeft'?-1:1)
+   select('lobbyUpdate')
+  }else if((up||down)&&ui.format!=='cup')select(ui.format==='tag'?'single':'tag')
+ }
+ return {sync,handle,keys,watch:showWatch,focusId:()=>page==='pick'?Lineup.team(ui)[seat]:ui.first,
+  returnToPick(){page='pick';seat=0;if(ui.format!=='cup')lastFormat=ui.format;if(ui.mode!=='cpu')watch=false},
+  home(){page='home';seat=0}}
+}
+
+;
 const by=id=>document.getElementById(id),canvas=by('fight'),ctx=canvas.getContext('2d',{alpha:false}),screenEl=by('screen')
 const ui={format:'tag',mirror:false,reserves:['sora','ryu'],cup:null,easy:true,voices:true,director:false,speed:1,mode:'cpu',first:'mira',second:'kai',theme:0,pressed:'',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,level:1,t:0,guide:'mira',muted:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,pause:false,book:false,demo:false}
 let game=null,painter=null,ptr=0,stamp=0,delta=0,buttonCache='',padPref=matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0
@@ -8253,6 +8739,7 @@ let padOpacity=defaultPadOpacity
 ui.padSettings=false
 ui.fullscreenHelp=false
 const roster=Tide.fighters
+const lobby=makeLobby(by('front'))
 const movePanel=createMovePanel(by('moveBook'),select)
 let bookOrigin='settings'
 function bookLink(id){
@@ -8263,10 +8750,11 @@ try{
  const opt=JSON.parse(localStorage.getItem('tide3.prefs')||'{}')
  if(Number.isFinite(opt.padOpacity))padOpacity=Math.round(Tide.clamp(opt.padOpacity,15,100))
  if(typeof opt.pad==='boolean'){padPref=opt.pad;padManual=true}
+ if([0,1,2].includes(opt.level))ui.level=opt.level
  if([0,1,2].includes(opt.theme))ui.theme=opt.theme
  for(const k of ['reduced','quiet','muted','voices','easy'])if(typeof opt[k]==='boolean')ui[k]=opt[k]
 }catch{}
-function prefs(){try{const {theme,quiet,reduced,muted,voices}=ui,easy=friends.previousEasy??ui.easy;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
+function prefs(){try{const {theme,quiet,reduced,muted,voices}=ui,easy=friends.previousEasy??ui.easy;localStorage.setItem('tide3.prefs',JSON.stringify({level:ui.level,theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
 const names={}
 function refreshNames(){
  const source={single:'일반전',tag:'태그전',cup:'8강 태그 토너먼트',mirror:'분신 태그 전환',swap:'태그 파트너 바꾸기',tag0:'1P 태그 Q',tag1:'2P 태그 0',next:'다음 경기',director:'감독 모드',speed:'관전 속도',voices:'캐릭터 음성',easy:'간편 조작과 기존 조작 전환',ren:'렌',tae:'태',vs_ren:'상대 렌',vs_tae:'상대 태',vs_kai:'상대 카이',vs_mira:'상대 미라',settings:'설정',skin0:'아케이드',skin1:'네온',skin2:'수묵',effects:'타격 효과 강도',quiet:'화면 흔들림',distance:'연습 거리 변경',start:'대전 시작',demo:'시범 대전',mira:'미라',kai:'카이',cpu:'CPU 대전',local:'2인 대전',training:'연습',level:'난이도',guide:'조작과 기술표',mute:'소리 전환',pause:'일시정지 및 설정',dummy:'연습 상대 바꾸기',reset:'초기화',title:'캐릭터 선택',back:'닫기',again:'다시 대전',resume:'계속하기'}
@@ -8415,6 +8903,8 @@ function updateLayout(bounds=viewportBounds()){
  const {width,height,left,top}=bounds
  const portrait=width<height
  const landscapeGame=!portrait&&!!game
+ const menu=!game&&!ui.cup
+ document.body.classList.toggle('at-menu',menu)
  const webApp=inWebApp()
  const fullscreen=!!fullscreenElement()
  ui.webApp=webApp&&!fullscreen
@@ -8468,23 +8958,10 @@ function updateLayout(bounds=viewportBounds()){
  document.body.classList.toggle('kai',who==='kai')
  by('pad').hidden=!pad
  by('pad').inert=ui.padSettings||ui.fullscreenHelp
- by('mobileStart').hidden=!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
+ by('mobileStart').hidden=menu||!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
  canvas.setAttribute('aria-label',names[game?.f[0].id||ui.first]+tr(" 대 ")+names[game?.f[1].id||ui.second]+tr(" 2D 대전"))
  by('mobileStart').textContent=ui.cup?.done?tr("새 토너먼트"):ui.cup?tr(ui.cup.label)+(ui.cup.watch?tr(" 관전"):tr(" 시작")):ui.format==='cup'?tr("대진표 보기"):ui.mode==='training'?tr("연습 시작"):ui.format==='tag'?tr("태그 대전 시작"):tr("대전 시작")
- by('tip').hidden=!portrait||!!game||ui.book||ui.pause
- const touch=by('touchDraft')
- touch.hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
- if(!touch.hidden){
-  const pair=[ui.first,ui.second],group=pair.concat(ui.mirror?pair:Tide.partners(...pair,ui.reserves))
-  touch.querySelectorAll('button').forEach((b,n)=>{
-   const c=Tide.cast[group[n]]
-   b.hidden=n>1&&ui.format==='single'
-   b.querySelector('b').textContent=tr(c.name)+(ui.mirror&&n>1?' Ⅱ':'')
-   b.style.setProperty('--accent',c.col)
-  })
- }
- by('mobileOptions').hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
- for(const b of by('mobileOptions').querySelectorAll('button:not([data-language])'))b.setAttribute('aria-pressed',String(b.dataset.ui===ui.mode||b.dataset.ui===ui.format))
+ by('tip').hidden=menu||!portrait||!!game||ui.book||ui.pause
  by('mobileStart').dataset.ui=game?.phase==='result'?'again':'start'
  by('tip').textContent=ui.cup&&!game?tr("8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다."):game?(local?tr("1P와 2P의 조작부를 동시에 사용할 수 있습니다."):game.tag?tr("가까이서 ")+(ui.easy?tr("10연타를"):tr("연속기를 두 번"))+tr(" 누른 후 태그가 빛날 때 합동기를 누르세요."):tr("방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.")):ui.mode==='local'&&padPref?tr("두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다."):padPref?tr("이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다."):tr("이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.")
  by('sound').textContent=ui.muted?tr("소리 끔"):tr("소리 켬")
@@ -8495,7 +8972,7 @@ function updateLayout(bounds=viewportBounds()){
  by('padBtn').title=padPref?tr("터치 패드 숨기기"):tr("경기 중 터치 패드 표시")
  by('padBtn').hidden=!!(game&&(ui.director||ui.demo||game.phase==='result'))
  by('fx').hidden=!!(pad&&screenEl.clientWidth<540)
- by('bar').hidden=pad||landscapeGame||!by('results').hidden
+ by('bar').hidden=menu||pad||landscapeGame||!by('results').hidden
  by('readMoves').hidden=!!game||ui.pause||ui.book||!!ui.cup
  by('pause').hidden=game?.phase==='result'
  by('pause').textContent=ui.book?tr("설정으로"):ui.pause?(game?tr("계속하기"):tr("닫기")):tr("설정")
@@ -8505,17 +8982,18 @@ function updateLayout(bounds=viewportBounds()){
  by('targets').inert=ui.fullscreenHelp||friends.shown
  by('padSettings').inert=ui.fullscreenHelp
  by('bar').inert=ui.fullscreenHelp||friends.shown
- for(const id of ['touchDraft','mobileOptions','mobileStart','results'])by(id).inert=ui.fullscreenHelp||friends.shown
+ for(const id of ['mobileStart','results'])by(id).inert=ui.fullscreenHelp||friends.shown
  let css=getComputedStyle(screenEl),vw=screenEl.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
  let vh=screenEl.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
- for(const id of ['bar','tip','results','mobileStart','mobileOptions','touchDraft']){
+ for(const id of ['bar','tip','results','mobileStart']){
   const el=by(id)
   if(el.hidden)continue
   const style=getComputedStyle(el)
   if(style.display==='none')continue
   vh-=el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0)
  }
- const fill=expanded||landscapeGame
+ lobby.sync(menu)
+ const fill=menu||expanded||landscapeGame
  const dw=Math.max(0,Math.floor(fill?vw:Math.min(vw,vh*16/9)))
  const dh=fill?Math.floor(vh):dw*9/16
  ui.wideScale=landscapeGame&&dw?Math.min(1,(dh*16/9)/dw):1
@@ -8557,6 +9035,10 @@ function render(){
  if(game?.tag&&(game.f[ui.online?friends.side:0].id!==document.body.dataset.fighter||game.f[ui.online?1-friends.side:1].id!==document.body.dataset.rival))updateLayout()
  if(ui.book){movePanel.show(ui);return}
  movePanel.hide()
+ if(!game&&!ui.cup){
+  if(buttonCache){by('targets').textContent='';buttonCache=''}
+  return
+ }
  painter.paint(ui,game);targets()
  if(game&&!by('pad').hidden)controls.sync(game,ui.easy)
 }
@@ -8644,6 +9126,7 @@ function useSheet(id){
 }
 function showStatus(message,retry,cancel){
  loading.hidden=false
+ by('front').inert=true
  loading.dataset.busy=retry?'no':'yes'
  by('msg').textContent=message
  by('retryLoad').hidden=!retry
@@ -8726,12 +9209,6 @@ function select(id){
  if(!painter||!id||stopped||waitForFight)return
  if(id==='language'){switchLanguage();return}
  setupAudio()
- if(!game&&!ui.pause&&!ui.book&&!ui.cup&&['cycle0','cycle1'].includes(id)){
-  let second=id==='cycle1',who=second?ui.second:ui.first,opp=second?ui.first:ui.second
-  let next=(roster.indexOf(who)+1)%roster.length
-  if(roster[next]===opp)next=(next+1)%roster.length
-  id=(second?'vs_':'')+roster[next]
- }
  if(id==='wide'){toggleFullscreen();return}
  if(id==='closeFullscreen'){showFullscreenHelp(false);return}
  if(ui.fullscreenHelp||friends.shown)return
@@ -8742,11 +9219,15 @@ function select(id){
   if(ui.second===lead||ui.second===mate)ui.second=roster.find(v=>v!==lead&&v!==mate)
   ui.mode='training';ui.format=mate?'tag':'single';ui.mirror=mate===lead
   if(mate)ui.reserves=Tide.partners(lead,ui.second,[mate])
+  lobby.returnToPick()
   bookLink(null);ui.book=ui.pause=ui.padSettings=false
   movePanel.hide();updateLayout();render()
   start();return
  }
  if(League44.visible())return
+ if(!game&&!ui.cup&&!ui.book&&lobby.handle(id)){
+  sound('snap',.15,.87);updateLayout();render();return
+ }
  if(id==='world'&&!game){League44.open();return}
  if(id==='friends'&&!game){friends.show();return}
  if(ui.ranked&&(id==='title'||id==='again')){if(id==='title')League44.cancel();return}
@@ -8778,22 +9259,8 @@ function select(id){
  if(['guide','quickGuide','readMoves'].includes(id)){
   bookOrigin=id==='quickGuide'?'quick':id==='readMoves'?'lobby':'settings'
   ui.padSettings=false;ui.pause=true;ui.book=true
-  ui.guide=game?.f[ui.online?friends.side:0].id||ui.first;clearPlay()
+  ui.guide=game?.f[ui.online?friends.side:0].id||lobby.focusId();clearPlay()
  }
- else if(['single','tag','cup'].includes(id)&&!game&&!ui.cup){
-  ui.format=id
-  if(id==='cup'){ui.mode='cpu';ui.mirror=false}
- }
- else if((id==='partner0'||id==='partner1'||id==='swap')&&!game){
-  let r=Tide.partners(ui.first,ui.second,ui.reserves),side=Number(id.at(-1))
-  if(id==='swap'){if(!ui.mirror)r.reverse()}
-  else{
-   let list=roster.filter(x=>x!==ui.first&&x!==ui.second&&x!==r[1-side])
-   r[side]=list[(list.indexOf(r[side])+1)%list.length]
-  }
-  ui.reserves=r;ui.mirror=false
- }
- else if(id==='mirror'&&!game&&!ui.cup&&ui.format==='tag')ui.mirror=!ui.mirror
  else if((id==='tag0'||id==='tag1')&&canPlay()){
   const side=+id[3]
   if(ui.online){if(side===friends.side)friends.duel?.key('tag',true)}
@@ -8805,7 +9272,7 @@ function select(id){
   ui.pause=ui.padSettings||bookOrigin==='settings'&&game?.phase!=='result'
   bookOrigin='settings'
  }
- else if(id==='start')start(false,ui.cup?.director||false)
+ else if(id==='start')start(false,ui.cup?.director??lobby.watch())
  else if(id==='demo'){ui.cup=null;start(true)}
  else if(id==='director')start(false,true)
  else if(id==='speed'&&ui.director)ui.speed=ui.speed===1?.5:ui.speed===.5?.25:1
@@ -8816,15 +9283,8 @@ function select(id){
   else start()
  }
  else if(id==='again')start(ui.demo,ui.director)
- else if(id==='title'){clearPlay();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
- else if(roster.includes(id)){
-  if(ui.book){ui.guide=id;bookLink(id)}
-  else if(!game&&!ui.pause){if(id===ui.second)ui.second=ui.first;ui.first=id}
- }else if(id.startsWith('vs_')&&roster.includes(id.slice(3))&&!game&&!ui.pause){
-  const next=id.slice(3);if(next===ui.first)ui.first=ui.second;ui.second=next
- }
- else if(!game&&!ui.cup&&['local','cpu','training'].includes(id)){ui.mode=id;if(ui.format==='cup'&&id!=='cpu')ui.format='single'}
- else if(id==='level')ui.level=(ui.level+1)%3
+ else if(id==='title'){clearPlay();lobby.returnToPick();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
+ else if(roster.includes(id)&&ui.book){ui.guide=id;bookLink(id)}
  else if(id==='mute'){ui.muted=!ui.muted;if(!ui.muted)setupAudio()}
  else if(id==='quiet')ui.quiet=!ui.quiet
  else if(id==='effects')ui.reduced=!ui.reduced
@@ -8917,7 +9377,7 @@ function keydown(ev){
   if(pane){ev.preventDefault();const n=k.startsWith('Page')?pane.clientHeight*.88:54;pane.scrollTop=k==='Home'?0:k==='End'?pane.scrollHeight:pane.scrollTop+(k.endsWith('Up')?-n:n)}
   return
  }
- if(document.activeElement?.id==='padOpacity'&&k!=='Escape')return
+ if(['padOpacity','lobbyOpacity'].includes(document.activeElement?.id)&&k!=='Escape')return
  if((k==='Space'||k==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON')return
  const num=/^(?:Digit|Numpad)([1-9])$/.exec(k)
  const found=ui.easy&&num?[1,['j','k','auto','y','u','i','t','n','m'][+num[1]-1]]:dict[k]
@@ -8927,6 +9387,7 @@ function keydown(ev){
  setupAudio()
  if(ui.fullscreenHelp){if(k==='Escape')select('closeFullscreen');return}
  if(ui.padSettings){if(k==='Escape')select('quickMenu');return}
+ if(!game&&!ui.cup&&!ui.book){lobby.keys(ev);return}
  if(k==='Escape'&&!game&&ui.cup&&!ui.pause&&!ui.book){select('title');return}
  if(k==='Escape'){select(ui.book?'back':(game&&game.phase)==='result'?'title':'pause');return}
  const cycle=(id,left)=>roster[(roster.indexOf(id)+(left?roster.length-1:1))%roster.length]
@@ -8941,11 +9402,6 @@ function keydown(ev){
  if(k==='KeyF')return select('wide')
  if(!game){
   if(k==='Space'||k==='Enter'){select('start');return}
-  if(ui.cup)return
-  if(ui.format!=='single'&&['KeyQ','Digit0','Numpad0'].includes(k))select(k==='KeyQ'?'partner0':'partner1')
-  if(['KeyA','KeyD'].includes(k))select(cycle(ui.first,k==='KeyA'))
-  if(['ArrowLeft','ArrowRight'].includes(k))select('vs_'+cycle(ui.second,k==='ArrowLeft'))
-  if(['ArrowUp','ArrowDown','KeyW','KeyS'].includes(k))select(['cpu','local','training'][(['cpu','local','training'].indexOf(ui.mode)+(['ArrowUp','KeyW'].includes(k)?2:1))%3])
   return
  }
  if(game.opts.mode==='online'&&game.phase!=='result'){
@@ -8993,7 +9449,7 @@ function register(){
  window.addEventListener('pagehide',stopBlur)
  // Some embedded browsers report a mouse until their first real touch.
  window.addEventListener('pointerdown',ev=>{
-  if(ev.pointerType==='touch'&&!padManual&&!padPref&&ev.target!==by('padBtn')){
+  if(ev.pointerType==='touch'&&!padManual&&!padPref&&!ev.target.closest?.('[data-ui=pad]')){
    padPref=true;updateLayout()
   }
  },true)
@@ -9015,7 +9471,8 @@ function register(){
  screenEl.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-ui]')
   if(!b||stopped||waitForFight||ui.fullscreenHelp&&!b.closest('#fullscreenHelp'))return
-  b.blur();select(b.dataset.ui)
+  if(ev.detail||!b.closest('#front'))b.blur()
+  select(b.dataset.ui)
  })
 
 }
@@ -9055,7 +9512,8 @@ function advanceMatch(before){
 function frame(ms){
  if(stopped)return
  try{
-  if(ui.ranked&&game){
+  if(!game&&!ui.cup){stamp=0}
+  else if(ui.ranked&&game){
    // Competition runs on its own 60 Hz clock. A throttled paint loop on
    // a phone / embedded window must not hold up the other fighter.
    if(!document.hidden)render()
@@ -9071,7 +9529,10 @@ function boot(){
  setPadOpacity(padOpacity)
  by('cancelLoad').onclick=undoStart
  const showLobby=TideLaunch.apply(location,ui,roster)
- const requested=new URLSearchParams(location.search).get('moves')
+ if(showLobby)lobby.handle(ui.format)
+ const options=new URLSearchParams(location.search)
+ if(!showLobby&&!friends.invitation&&!options.has('league')&&!options.has('moves')&&options.get('select')==='1')lobby.handle('lobby:cpu')
+ const requested=options.get('moves')
  if(roster.includes(requested)&&!friends.invitation){bookOrigin='link';ui.guide=requested;ui.pause=ui.book=true
   const move=new URLSearchParams(location.search).get('show')
   if(move==='super'||roster.includes(move))ui.featured=move}
