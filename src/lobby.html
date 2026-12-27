@@ -1,0 +1,80 @@
+<section id="front" hidden aria-label="게임 메뉴">
+ <img id="venue" class="skyline" alt="" draggable="false">
+ <div class="sunset" aria-hidden="true"></div>
+ <div class="sparks" aria-hidden="true"></div>
+ <div class="frontFrame">
+  <div class="duelArt" aria-hidden="true">
+   <div class="wing blue"><div class="inkFrame"><img alt="" draggable="false"></div></div>
+   <div class="wing red"><div class="inkFrame"><img alt="" draggable="false"></div></div>
+  </div>
+  <div class="frontTools">
+   <button class="thinTool" data-ui="lobby:home" id="modeBack" hidden><svg viewBox="0 0 24 24"><path d="M3 5h7v6H3zM14 5h7v6h-7zM3 15h7v4H3zM14 15h7v4h-7z"/></svg><span>대전 모드</span></button>
+   <button class="thinTool" id="frontLang" data-ui="language" data-language>ENGLISH</button>
+   <button class="thinTool" data-ui="settings" id="frontOptions"><svg viewBox="0 0 24 24"><path d="m10 2-.7 2.5-2 .9-2.4-1-2.3 3.9 2 1.8v3.8l-2 1.8 2.3 3.9 2.4-1 2 .9L10 22h4l.7-2.5 2-.9 2.4 1 2.3-3.9-2-1.8v-3.8l2-1.8-2.3-3.9-2.4 1-2-.9L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg><span>설정</span></button>
+  </div>
+  <section id="modeSelect" aria-label="대전 모드">
+   <div class="frontLogo" role="img" aria-label="IRON TIDE 2D"><span>IRON TIDE</span><b>2D</b></div>
+   <div class="modeList" role="group" aria-label="대전 모드">
+    <button data-ui="lobby:cpu"><svg viewBox="0 0 32 32"><path d="m6 5 6 1 16 16-6 6L6 12zM18 23l6-6m-2 9 4 4M6 27l7-7M21 11l5-5m-22 16 6 6"/></svg><span>CPU 대전</span></button>
+    <button data-ui="lobby:local"><svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="5"/><path d="M2 26v-1c0-8 18-8 18 0v1M21 7a5 5 0 0 1 0 10m2 2c5 0 7 3 7 7"/></svg><span>2인 대전</span></button>
+    <button data-ui="lobby:training"><svg viewBox="0 0 32 32"><path d="M12 6V3h8v3M10 7h12l2 3v15l-2 3H10l-2-3V10zM8 13h16M8 22h16"/></svg><span>연습</span></button>
+    <button data-ui="lobby:cup"><svg viewBox="0 0 32 32"><path d="M9 5h14v6c0 12-14 12-14 0zM9 8H3c0 6 2 8 7 9m13-9h6c0 6-2 8-7 9m-6 4v6m-6 0h12"/></svg><span>태그 토너먼트</span></button>
+    <button data-ui="friends"><svg viewBox="0 0 32 32"><path d="m18 10 3-3a6 6 0 1 1 8 9l-5 5a6 6 0 0 1-9-1M14 22l-3 3a6 6 0 0 1-8-9l5-5a6 6 0 0 1 9 1M11 21l10-10"/></svg><span>친구 대전</span></button>
+    <button data-ui="world"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M4 12h24M4 20h24"/></svg><span>세계 랭킹전</span></button>
+   </div>
+   <button class="thinTool guideLink" data-ui="readMoves"><svg viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v14"/></svg><span>조작과 기술표</span></button>
+  </section>
+  <section id="pickFighters" hidden aria-labelledby="pickTitle">
+   <h1 id="pickTitle">캐릭터 선택</h1>
+   <div class="formatBar" id="localFormat" role="group" aria-label="경기 형식"><button data-ui="single">일반전</button><button data-ui="tag">태그전</button></div>
+   <div id="cupFormat" hidden>8강 태그 토너먼트</div>
+   <div class="versus" aria-hidden="true"><i></i><b>VS</b></div>
+   <div class="side blue">
+    <button class="captain" data-ui="seat:0"><span class="sideTag"></span><strong></strong><span class="discipline"></span></button>
+    <button class="mate" data-ui="seat:2"><img alt=""><span>동료</span><b></b></button>
+   </div>
+   <div class="side red">
+    <button class="captain" data-ui="seat:1"><span class="sideTag"></span><strong></strong><span class="discipline"></span></button>
+    <button class="mate" data-ui="seat:3"><img alt=""><span>동료</span><b></b></button>
+   </div>
+   <div id="pickPrompt" role="status" aria-live="polite" aria-atomic="true"></div>
+   <div id="fighters" role="group" aria-label="캐릭터 선택"></div>
+   <div class="pickFoot">
+    <span id="fightKind"></span>
+    <button id="fightNow" class="launch" data-ui="start">대전 시작</button>
+    <button class="thinTool" data-ui="readMoves"><svg viewBox="0 0 24 24"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v14"/></svg><span>기술표</span></button>
+   </div>
+  </section>
+  <section id="frontSettings" hidden aria-labelledby="prefsTitle">
+   <div class="prefsBar"><h1 id="prefsTitle">설정</h1><button class="thinTool" data-ui="resume">닫기</button></div>
+   <div id="prefTabs" role="group" aria-label="설정 분류">
+    <button data-ui="prefs:match">대전</button><button data-ui="prefs:controls">조작</button><button data-ui="prefs:effects">화면과 소리</button>
+   </div>
+   <div class="prefBody">
+    <div data-pref="match">
+     <div class="prefLine"><span>난이도</span><div class="switchRow"><button data-ui="level:0">쉬움</button><button data-ui="level:1">보통</button><button data-ui="level:2">어려움</button></div></div>
+     <div class="prefLine" id="watchRow"><span>감독 모드<small>두 선수가 자동으로 대전합니다.</small></span><button class="toggle" data-ui="lobby:watch"></button></div>
+     <div class="prefLine" id="mirrorRow"><span>분신 태그<small>선발과 같은 캐릭터를 동료로 씁니다.</small></span><button class="toggle" data-ui="mirror"></button></div>
+     <div class="prefLine" id="swapRow"><span>태그 동료</span><button class="optionBtn" data-ui="swap">양쪽 파트너 교환</button></div>
+     <div class="prefLine"><span>시범 대전</span><button class="optionBtn" data-ui="demo">REN vs TAE</button></div>
+    </div>
+    <div data-pref="controls" hidden>
+     <div class="prefLine"><span>조작 방식</span><div class="switchRow"><button data-ui="controls:easy">간편 조작</button><button data-ui="controls:classic">기존 조작</button></div></div>
+     <div class="prefLine"><span>터치 조작</span><button class="toggle" data-ui="pad"></button></div>
+     <div class="prefLine"><label for="lobbyOpacity">조작부 불투명도</label><div class="shadeControl"><input id="lobbyOpacity" type="range" min="15" max="100" step="1"><output for="lobbyOpacity"></output></div></div>
+     <div class="prefLine"><span>언어</span><button data-ui="language" data-language>ENGLISH</button></div>
+     <div class="prefLine"><button class="optionBtn" data-ui="guide">조작과 기술표</button></div>
+    </div>
+    <div data-pref="effects" hidden>
+     <div class="prefLine"><span>타격 스타일</span><div class="switchRow"><button data-ui="skin0">아케이드</button><button data-ui="skin1">네온</button><button data-ui="skin2">수묵</button></div></div>
+     <div class="prefLine"><span>화면 흔들림</span><button class="toggle" data-ui="quiet"></button></div>
+     <div class="prefLine"><span>타격 효과 강도</span><button class="optionBtn" data-ui="effects"></button></div>
+     <div class="prefLine"><span>소리</span><button class="toggle" data-ui="mute"></button></div>
+     <div class="prefLine"><span>캐릭터 음성</span><button class="toggle" data-ui="voices"></button></div>
+     <div class="prefLine" id="wideRow"><button class="optionBtn" data-ui="wide"></button></div>
+    </div>
+   </div>
+   <button class="launch" data-ui="resume">설정 완료</button>
+  </section>
+ </div>
+</section>

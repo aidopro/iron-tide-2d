@@ -4,13 +4,13 @@
 
 미라, 카이, 렌, 태, 소라, 노아, 진, 류가 각자의 홈 무대에서 맞붙는 2D 격투 게임입니다. 키보드와 터치를 지원합니다. 혼자 연습하거나 한 기기에서 둘이 겨룰 수 있습니다. 태그 토너먼트에는 8팀이 참가합니다.
 
-![캐릭터와 태그 파트너 선택 화면](docs/roster.jpg)
+[캐릭터 선택 바로 열기](https://aidopro.github.io/iron-tide-2d/?lang=ko&select=1) · [Fighter Select](https://aidopro.github.io/iron-tide-2d/?lang=en&select=1)
 
 ## Play in English
 
 [Play on GitHub Pages](https://aidopro.github.io/iron-tide-2d/) · [Online server](https://iron-tide-2d.aidopro.chatgpt.site/) · [Fighter moves](https://aidopro.github.io/iron-tide-2d/?lang=en&moves=mira)
 
-Pick a fighter and a partner, then press **Start Match**. Move with **A / D**, jump with **W**, guard with **Space**, punch with **J** and kick with **K**. Land a **10-Hit** with **L** and tag with **Q** during hits 1–9 for a team finisher. Press **I** with full power for your fighter’s super.
+Choose **Vs CPU**, **Local 2P**, **Practice** or **Tag Cup**. Select a portrait or a partner slot, then choose one of the eight fighters below. Pick an occupied fighter to swap slots. **Settings** keeps your lineup intact. Move with **A / D**, jump with **W**, guard with **Space**, punch with **J** and kick with **K**. Land a **10-Hit** with **L** and tag with **Q** during hits 1–9 for a team finisher. Press **I** with full power for your fighter’s super.
 
 Open **Moves** to watch a technique frame by frame or jump straight into practice. Try [Tae’s throw](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en&moves=tae&show=super) or [Zin and Tae’s team finisher](https://iron-tide-2d.aidopro.chatgpt.site/?lang=en&moves=zin&show=tae).
 
@@ -32,13 +32,13 @@ Extract the ZIP and open **index.html** in Chrome or Edge. This single file incl
 
 ## 터치로 대전하기
 
-[브라우저에서 바로 실행](https://iron-tide-2d.aidopro.chatgpt.site/)한 뒤 연습이나 대전을 시작하세요. 터치 기기에서는 패드가 자동으로 켜집니다. 아래쪽 **터치 끔**을 누르면 **터치 켬**으로 바뀝니다. 이 설정은 같은 브라우저에서 유지됩니다. 키보드도 함께 사용할 수 있습니다.
+[브라우저에서 바로 실행](https://iron-tide-2d.aidopro.chatgpt.site/)한 뒤 연습이나 대전을 시작하세요. 터치 기기에서는 패드가 자동으로 켜집니다. 첫 화면이나 캐릭터 선택 화면의 **설정 → 조작**에서 터치 조작과 불투명도를 바꿀 수 있습니다. 이 설정은 같은 브라우저에서 유지됩니다. 키보드도 함께 사용할 수 있습니다.
 
 - **이동**은 원형 패드 안에서 손가락을 밉니다. 위로 밀면 점프, 대각선 위로 밀면 이동 점프, 아래로 밀면 앉기, 같은 쪽을 두 번 누르면 대시합니다. 중앙으로 돌아오거나 손을 떼면 멈춥니다.
 - **공격**은 오른쪽에 있는 주먹과 발차기, 강펀치, 하단, 원거리, 고유기, 특수, 10연타, 필살기 버튼으로 합니다. 이동과 공격을 함께 입력할 수 있습니다. 기력이 100이 되면 필살기 버튼이 빛납니다.
 - **태그 합동기**는 간편 조작에서 상대에게 붙어 10연타를 누른 뒤 1~9타가 명중할 때 밝아진 합동기 버튼을 누릅니다. 태그 대기 시간은 8초입니다.
 - **2인 대전**을 고르면 한 기기에서 두 패드를 동시에 쓸 수 있습니다. 가로 화면에서는 왼쪽이 1P, 오른쪽이 2P입니다. 세로 화면에서는 위가 1P, 아래가 2P입니다. 두 사람이 움직이면서 공격하려면 기기에서 손가락 네 개의 동시 입력을 지원해야 합니다. 작은 휴대폰에서는 태블릿보다 버튼이 좁습니다.
-- **설정 → 조작과 기술표**에서 파이터별 기술을 확인합니다. 화면 회전 또는 일시정지 시 누르던 입력은 해제됩니다.
+- 첫 화면의 **조작과 기술표**나 캐릭터 선택 화면의 **기술표**에서 파이터별 기술을 확인합니다. 화면 회전 또는 일시정지 시 누르던 입력은 해제됩니다.
 
 경기 중 **경기 메뉴(☰)**에서 조작부 불투명도를 15~100%로 조절할 수 있습니다. 기본값은 58%이며 같은 브라우저에 저장됩니다.
 
@@ -50,7 +50,7 @@ Extract the ZIP and open **index.html** in Chrome or Edge. This single file incl
 
 ## 첫 경기
 
-1. 경기 형식과 1P 선수를 선택합니다. 태그전에서는 양옆의 동료 초상화를 눌러 팀을 바꿉니다.
+1. 첫 화면에서 **CPU 대전**, **2인 대전**, **연습**, **태그 토너먼트** 중 하나를 고릅니다. 큰 초상화나 동료 칸을 먼저 누른 뒤 아래 명단에서 선수를 고르세요. 이미 선택한 선수를 누르면 두 자리를 서로 바꿉니다. 일반전에는 선발만 표시됩니다. 설정을 다녀와도 선택은 유지됩니다.
 2. 태그 토너먼트는 **8강 대진표 보기 → 8강 1경기 시작**으로 들어갑니다. 각 경기는 두 라운드를 먼저 따면 승리합니다.
 3. 가까이서 **L**을 누르고 첫 타가 명중한 뒤 아홉 번째 타격까지 **Q**로 교체하면 공중 연계와 합동 필살기가 이어집니다. 가드되거나 동료의 체력이 없거나 교체 대기 중일 때는 발동하지 않습니다.
 
@@ -64,7 +64,7 @@ Extract the ZIP and open **index.html** in Chrome or Edge. This single file incl
 | 필살기 · 기력 100 | I | 6 |
 | 가드 / 태그 | Space 또는 G / Q | 슬래시 / 0 |
 
-**Esc → 조작과 기술표**에서 캐릭터별 기술과 조작 방식을 확인할 수 있습니다. 터치 화면에서는 가로 모드를 권장합니다.
+캐릭터 선택에서 **A/D**는 왼쪽 선발, **←/→**는 오른쪽 선발, **Q**와 **0**은 양쪽 동료를 바꿉니다. **Enter**로 시작하고 **Esc**로 이전 화면에 돌아갑니다. 각 선수의 동작은 **기술표**에서 확인하세요. 터치 화면에서는 가로 모드를 권장합니다.
 
 ![8팀 태그 토너먼트 대진표](docs/bracket.jpg)
 

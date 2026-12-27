@@ -18,11 +18,11 @@ const audioList=fs.readdirSync(audio).filter(k=>k.endsWith('.wav')).sort()
 const dictionary=JSON.stringify(JSON.parse(read('src/en.json'))).replace(/</g,'\\u003c')
 const locale=read('src/language.js')+'\nwindow.TideLang=makeLanguage('+dictionary+',window)\nwindow.TideLang.init()'
 new Function(locale)
-const header=read('src/index.html').replace('@LANGCSS@',()=>read('src/language.css')).replace('@LANGUAGE@',()=>'<script>\n'+locale+'\n</script>').replace('@WORLDCSS@',()=>read('src/world.css')).replace('@WORLDHTML@',()=>read('src/world.html')).replace('@MOVES@',()=>read('src/moves.css'))
+const header=read('src/index.html').replace('@LOBBYCSS@',()=>read('src/lobby.css')).replace('@LOBBYHTML@',()=>read('src/lobby.html')).replace('@LANGCSS@',()=>read('src/language.css')).replace('@LANGUAGE@',()=>'<script>\n'+locale+'\n</script>').replace('@WORLDCSS@',()=>read('src/world.css')).replace('@WORLDHTML@',()=>read('src/world.html')).replace('@MOVES@',()=>read('src/moves.css'))
 const licenses=['font','blackhan'].map(n=>read('assets/fonts/'+n+'-LICENSE.txt')).join('\n\n').replace(/-->/g,'–>')
 const watch=read('src/watch.js')
 const dims=JSON.parse(read('assets/dimensions.json'))
-const core="const tr=TideLang.tr,hitCount=(n,unit)=>TideLang.en?n+(n===1?' hit':' hits'):n+unit\n"+['fight','draw','touch','moves','move-panel','duel','room','launch','friends','world','client'].map(k=>read('src/'+k+'.js')).join('\n;\n')
+const core="const tr=TideLang.tr,hitCount=(n,unit)=>TideLang.en?n+(n===1?' hit':' hits'):n+unit\n"+['fight','draw','touch','moves','move-panel','duel','room','launch','friends','world','lobby','client'].map(k=>read('src/'+k+'.js')).join('\n;\n')
 const entry=(src)=>"(()=>{'use strict'\nconst SRC="+JSON.stringify(src)+",ATLAS="+read('assets/frames.json')+",TAPE="+read('assets/tape.json')+';\n'+core+'\n})()'
 const safe='dist/play/index.html'
 const link='<a class="featured" href="./play/" id="rescue">간편 실행</a>'

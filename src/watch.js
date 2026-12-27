@@ -13,7 +13,7 @@
  }
  retry.onclick=function(){window.location.reload()}
  el.setAttribute('data-busy','yes')
- msg.textContent=tr("캐릭터 선택 화면을 여는 중")
+ msg.textContent=tr("대전 메뉴를 여는 중")
  window.addEventListener('error',function(e){
   if(e.target&&e.target.id==='mainGame')fail(tr("파일을 다시 불러와 주세요. (L01)"))
   if(!window.tideReady&&e.filename&&e.filename.indexOf('extension://')===-1&&e.message)fail(tr("브라우저에서 실행 오류가 발생했습니다. (L02)"))

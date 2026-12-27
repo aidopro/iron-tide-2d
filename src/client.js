@@ -7,6 +7,7 @@ let padOpacity=defaultPadOpacity
 ui.padSettings=false
 ui.fullscreenHelp=false
 const roster=Tide.fighters
+const lobby=makeLobby(by('front'))
 const movePanel=createMovePanel(by('moveBook'),select)
 let bookOrigin='settings'
 function bookLink(id){
@@ -17,10 +18,11 @@ try{
  const opt=JSON.parse(localStorage.getItem('tide3.prefs')||'{}')
  if(Number.isFinite(opt.padOpacity))padOpacity=Math.round(Tide.clamp(opt.padOpacity,15,100))
  if(typeof opt.pad==='boolean'){padPref=opt.pad;padManual=true}
+ if([0,1,2].includes(opt.level))ui.level=opt.level
  if([0,1,2].includes(opt.theme))ui.theme=opt.theme
  for(const k of ['reduced','quiet','muted','voices','easy'])if(typeof opt[k]==='boolean')ui[k]=opt[k]
 }catch{}
-function prefs(){try{const {theme,quiet,reduced,muted,voices}=ui,easy=friends.previousEasy??ui.easy;localStorage.setItem('tide3.prefs',JSON.stringify({theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
+function prefs(){try{const {theme,quiet,reduced,muted,voices}=ui,easy=friends.previousEasy??ui.easy;localStorage.setItem('tide3.prefs',JSON.stringify({level:ui.level,theme,quiet,reduced,muted,voices,easy,padOpacity,pad:padManual?padPref:undefined}))}catch{}}
 const names={}
 function refreshNames(){
  const source={single:'일반전',tag:'태그전',cup:'8강 태그 토너먼트',mirror:'분신 태그 전환',swap:'태그 파트너 바꾸기',tag0:'1P 태그 Q',tag1:'2P 태그 0',next:'다음 경기',director:'감독 모드',speed:'관전 속도',voices:'캐릭터 음성',easy:'간편 조작과 기존 조작 전환',ren:'렌',tae:'태',vs_ren:'상대 렌',vs_tae:'상대 태',vs_kai:'상대 카이',vs_mira:'상대 미라',settings:'설정',skin0:'아케이드',skin1:'네온',skin2:'수묵',effects:'타격 효과 강도',quiet:'화면 흔들림',distance:'연습 거리 변경',start:'대전 시작',demo:'시범 대전',mira:'미라',kai:'카이',cpu:'CPU 대전',local:'2인 대전',training:'연습',level:'난이도',guide:'조작과 기술표',mute:'소리 전환',pause:'일시정지 및 설정',dummy:'연습 상대 바꾸기',reset:'초기화',title:'캐릭터 선택',back:'닫기',again:'다시 대전',resume:'계속하기'}
@@ -169,6 +171,8 @@ function updateLayout(bounds=viewportBounds()){
  const {width,height,left,top}=bounds
  const portrait=width<height
  const landscapeGame=!portrait&&!!game
+ const menu=!game&&!ui.cup
+ document.body.classList.toggle('at-menu',menu)
  const webApp=inWebApp()
  const fullscreen=!!fullscreenElement()
  ui.webApp=webApp&&!fullscreen
@@ -222,23 +226,10 @@ function updateLayout(bounds=viewportBounds()){
  document.body.classList.toggle('kai',who==='kai')
  by('pad').hidden=!pad
  by('pad').inert=ui.padSettings||ui.fullscreenHelp
- by('mobileStart').hidden=!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
+ by('mobileStart').hidden=menu||!portrait||!!game&&(game.phase!=='result'||!ui.cup)||ui.book||ui.pause
  canvas.setAttribute('aria-label',names[game?.f[0].id||ui.first]+tr(" 대 ")+names[game?.f[1].id||ui.second]+tr(" 2D 대전"))
  by('mobileStart').textContent=ui.cup?.done?tr("새 토너먼트"):ui.cup?tr(ui.cup.label)+(ui.cup.watch?tr(" 관전"):tr(" 시작")):ui.format==='cup'?tr("대진표 보기"):ui.mode==='training'?tr("연습 시작"):ui.format==='tag'?tr("태그 대전 시작"):tr("대전 시작")
- by('tip').hidden=!portrait||!!game||ui.book||ui.pause
- const touch=by('touchDraft')
- touch.hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
- if(!touch.hidden){
-  const pair=[ui.first,ui.second],group=pair.concat(ui.mirror?pair:Tide.partners(...pair,ui.reserves))
-  touch.querySelectorAll('button').forEach((b,n)=>{
-   const c=Tide.cast[group[n]]
-   b.hidden=n>1&&ui.format==='single'
-   b.querySelector('b').textContent=tr(c.name)+(ui.mirror&&n>1?' Ⅱ':'')
-   b.style.setProperty('--accent',c.col)
-  })
- }
- by('mobileOptions').hidden=!!ui.cup||!portrait||!!game||ui.book||ui.pause
- for(const b of by('mobileOptions').querySelectorAll('button:not([data-language])'))b.setAttribute('aria-pressed',String(b.dataset.ui===ui.mode||b.dataset.ui===ui.format))
+ by('tip').hidden=menu||!portrait||!!game||ui.book||ui.pause
  by('mobileStart').dataset.ui=game?.phase==='result'?'again':'start'
  by('tip').textContent=ui.cup&&!game?tr("8팀 태그전  ·  매 경기 두 라운드를 먼저 이기면 승리합니다."):game?(local?tr("1P와 2P의 조작부를 동시에 사용할 수 있습니다."):game.tag?tr("가까이서 ")+(ui.easy?tr("10연타를"):tr("연속기를 두 번"))+tr(" 누른 후 태그가 빛날 때 합동기를 누르세요."):tr("방향 패드를 위로 밀어 점프하고 아래로 밀어 앉습니다.")):ui.mode==='local'&&padPref?tr("두 사람이 같은 화면에서 플레이합니다. 가로 화면을 권장합니다."):padPref?tr("이름을 눌러 선수를 바꾸세요. 경기 시작 후 터치 패드가 나타납니다."):tr("이름을 눌러 선수를 바꾸세요. 화면 버튼은 터치 패드를 켜면 나타납니다.")
  by('sound').textContent=ui.muted?tr("소리 끔"):tr("소리 켬")
@@ -249,7 +240,7 @@ function updateLayout(bounds=viewportBounds()){
  by('padBtn').title=padPref?tr("터치 패드 숨기기"):tr("경기 중 터치 패드 표시")
  by('padBtn').hidden=!!(game&&(ui.director||ui.demo||game.phase==='result'))
  by('fx').hidden=!!(pad&&screenEl.clientWidth<540)
- by('bar').hidden=pad||landscapeGame||!by('results').hidden
+ by('bar').hidden=menu||pad||landscapeGame||!by('results').hidden
  by('readMoves').hidden=!!game||ui.pause||ui.book||!!ui.cup
  by('pause').hidden=game?.phase==='result'
  by('pause').textContent=ui.book?tr("설정으로"):ui.pause?(game?tr("계속하기"):tr("닫기")):tr("설정")
@@ -259,17 +250,18 @@ function updateLayout(bounds=viewportBounds()){
  by('targets').inert=ui.fullscreenHelp||friends.shown
  by('padSettings').inert=ui.fullscreenHelp
  by('bar').inert=ui.fullscreenHelp||friends.shown
- for(const id of ['touchDraft','mobileOptions','mobileStart','results'])by(id).inert=ui.fullscreenHelp||friends.shown
+ for(const id of ['mobileStart','results'])by(id).inert=ui.fullscreenHelp||friends.shown
  let css=getComputedStyle(screenEl),vw=screenEl.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)
  let vh=screenEl.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)
- for(const id of ['bar','tip','results','mobileStart','mobileOptions','touchDraft']){
+ for(const id of ['bar','tip','results','mobileStart']){
   const el=by(id)
   if(el.hidden)continue
   const style=getComputedStyle(el)
   if(style.display==='none')continue
   vh-=el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0)
  }
- const fill=expanded||landscapeGame
+ lobby.sync(menu)
+ const fill=menu||expanded||landscapeGame
  const dw=Math.max(0,Math.floor(fill?vw:Math.min(vw,vh*16/9)))
  const dh=fill?Math.floor(vh):dw*9/16
  ui.wideScale=landscapeGame&&dw?Math.min(1,(dh*16/9)/dw):1
@@ -311,6 +303,10 @@ function render(){
  if(game?.tag&&(game.f[ui.online?friends.side:0].id!==document.body.dataset.fighter||game.f[ui.online?1-friends.side:1].id!==document.body.dataset.rival))updateLayout()
  if(ui.book){movePanel.show(ui);return}
  movePanel.hide()
+ if(!game&&!ui.cup){
+  if(buttonCache){by('targets').textContent='';buttonCache=''}
+  return
+ }
  painter.paint(ui,game);targets()
  if(game&&!by('pad').hidden)controls.sync(game,ui.easy)
 }
@@ -398,6 +394,7 @@ function useSheet(id){
 }
 function showStatus(message,retry,cancel){
  loading.hidden=false
+ by('front').inert=true
  loading.dataset.busy=retry?'no':'yes'
  by('msg').textContent=message
  by('retryLoad').hidden=!retry
@@ -480,12 +477,6 @@ function select(id){
  if(!painter||!id||stopped||waitForFight)return
  if(id==='language'){switchLanguage();return}
  setupAudio()
- if(!game&&!ui.pause&&!ui.book&&!ui.cup&&['cycle0','cycle1'].includes(id)){
-  let second=id==='cycle1',who=second?ui.second:ui.first,opp=second?ui.first:ui.second
-  let next=(roster.indexOf(who)+1)%roster.length
-  if(roster[next]===opp)next=(next+1)%roster.length
-  id=(second?'vs_':'')+roster[next]
- }
  if(id==='wide'){toggleFullscreen();return}
  if(id==='closeFullscreen'){showFullscreenHelp(false);return}
  if(ui.fullscreenHelp||friends.shown)return
@@ -496,11 +487,15 @@ function select(id){
   if(ui.second===lead||ui.second===mate)ui.second=roster.find(v=>v!==lead&&v!==mate)
   ui.mode='training';ui.format=mate?'tag':'single';ui.mirror=mate===lead
   if(mate)ui.reserves=Tide.partners(lead,ui.second,[mate])
+  lobby.returnToPick()
   bookLink(null);ui.book=ui.pause=ui.padSettings=false
   movePanel.hide();updateLayout();render()
   start();return
  }
  if(League44.visible())return
+ if(!game&&!ui.cup&&!ui.book&&lobby.handle(id)){
+  sound('snap',.15,.87);updateLayout();render();return
+ }
  if(id==='world'&&!game){League44.open();return}
  if(id==='friends'&&!game){friends.show();return}
  if(ui.ranked&&(id==='title'||id==='again')){if(id==='title')League44.cancel();return}
@@ -532,22 +527,8 @@ function select(id){
  if(['guide','quickGuide','readMoves'].includes(id)){
   bookOrigin=id==='quickGuide'?'quick':id==='readMoves'?'lobby':'settings'
   ui.padSettings=false;ui.pause=true;ui.book=true
-  ui.guide=game?.f[ui.online?friends.side:0].id||ui.first;clearPlay()
+  ui.guide=game?.f[ui.online?friends.side:0].id||lobby.focusId();clearPlay()
  }
- else if(['single','tag','cup'].includes(id)&&!game&&!ui.cup){
-  ui.format=id
-  if(id==='cup'){ui.mode='cpu';ui.mirror=false}
- }
- else if((id==='partner0'||id==='partner1'||id==='swap')&&!game){
-  let r=Tide.partners(ui.first,ui.second,ui.reserves),side=Number(id.at(-1))
-  if(id==='swap'){if(!ui.mirror)r.reverse()}
-  else{
-   let list=roster.filter(x=>x!==ui.first&&x!==ui.second&&x!==r[1-side])
-   r[side]=list[(list.indexOf(r[side])+1)%list.length]
-  }
-  ui.reserves=r;ui.mirror=false
- }
- else if(id==='mirror'&&!game&&!ui.cup&&ui.format==='tag')ui.mirror=!ui.mirror
  else if((id==='tag0'||id==='tag1')&&canPlay()){
   const side=+id[3]
   if(ui.online){if(side===friends.side)friends.duel?.key('tag',true)}
@@ -559,7 +540,7 @@ function select(id){
   ui.pause=ui.padSettings||bookOrigin==='settings'&&game?.phase!=='result'
   bookOrigin='settings'
  }
- else if(id==='start')start(false,ui.cup?.director||false)
+ else if(id==='start')start(false,ui.cup?.director??lobby.watch())
  else if(id==='demo'){ui.cup=null;start(true)}
  else if(id==='director')start(false,true)
  else if(id==='speed'&&ui.director)ui.speed=ui.speed===1?.5:ui.speed===.5?.25:1
@@ -570,15 +551,8 @@ function select(id){
   else start()
  }
  else if(id==='again')start(ui.demo,ui.director)
- else if(id==='title'){clearPlay();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
- else if(roster.includes(id)){
-  if(ui.book){ui.guide=id;bookLink(id)}
-  else if(!game&&!ui.pause){if(id===ui.second)ui.second=ui.first;ui.first=id}
- }else if(id.startsWith('vs_')&&roster.includes(id.slice(3))&&!game&&!ui.pause){
-  const next=id.slice(3);if(next===ui.first)ui.first=ui.second;ui.second=next
- }
- else if(!game&&!ui.cup&&['local','cpu','training'].includes(id)){ui.mode=id;if(ui.format==='cup'&&id!=='cpu')ui.format='single'}
- else if(id==='level')ui.level=(ui.level+1)%3
+ else if(id==='title'){clearPlay();lobby.returnToPick();ui.cup=null;game=null;discardOutside([]);ui.pause=ui.demo=ui.director=ui.book=ui.padSettings=false}
+ else if(roster.includes(id)&&ui.book){ui.guide=id;bookLink(id)}
  else if(id==='mute'){ui.muted=!ui.muted;if(!ui.muted)setupAudio()}
  else if(id==='quiet')ui.quiet=!ui.quiet
  else if(id==='effects')ui.reduced=!ui.reduced
@@ -671,7 +645,7 @@ function keydown(ev){
   if(pane){ev.preventDefault();const n=k.startsWith('Page')?pane.clientHeight*.88:54;pane.scrollTop=k==='Home'?0:k==='End'?pane.scrollHeight:pane.scrollTop+(k.endsWith('Up')?-n:n)}
   return
  }
- if(document.activeElement?.id==='padOpacity'&&k!=='Escape')return
+ if(['padOpacity','lobbyOpacity'].includes(document.activeElement?.id)&&k!=='Escape')return
  if((k==='Space'||k==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON')return
  const num=/^(?:Digit|Numpad)([1-9])$/.exec(k)
  const found=ui.easy&&num?[1,['j','k','auto','y','u','i','t','n','m'][+num[1]-1]]:dict[k]
@@ -681,6 +655,7 @@ function keydown(ev){
  setupAudio()
  if(ui.fullscreenHelp){if(k==='Escape')select('closeFullscreen');return}
  if(ui.padSettings){if(k==='Escape')select('quickMenu');return}
+ if(!game&&!ui.cup&&!ui.book){lobby.keys(ev);return}
  if(k==='Escape'&&!game&&ui.cup&&!ui.pause&&!ui.book){select('title');return}
  if(k==='Escape'){select(ui.book?'back':(game&&game.phase)==='result'?'title':'pause');return}
  const cycle=(id,left)=>roster[(roster.indexOf(id)+(left?roster.length-1:1))%roster.length]
@@ -695,11 +670,6 @@ function keydown(ev){
  if(k==='KeyF')return select('wide')
  if(!game){
   if(k==='Space'||k==='Enter'){select('start');return}
-  if(ui.cup)return
-  if(ui.format!=='single'&&['KeyQ','Digit0','Numpad0'].includes(k))select(k==='KeyQ'?'partner0':'partner1')
-  if(['KeyA','KeyD'].includes(k))select(cycle(ui.first,k==='KeyA'))
-  if(['ArrowLeft','ArrowRight'].includes(k))select('vs_'+cycle(ui.second,k==='ArrowLeft'))
-  if(['ArrowUp','ArrowDown','KeyW','KeyS'].includes(k))select(['cpu','local','training'][(['cpu','local','training'].indexOf(ui.mode)+(['ArrowUp','KeyW'].includes(k)?2:1))%3])
   return
  }
  if(game.opts.mode==='online'&&game.phase!=='result'){
@@ -747,7 +717,7 @@ function register(){
  window.addEventListener('pagehide',stopBlur)
  // Some embedded browsers report a mouse until their first real touch.
  window.addEventListener('pointerdown',ev=>{
-  if(ev.pointerType==='touch'&&!padManual&&!padPref&&ev.target!==by('padBtn')){
+  if(ev.pointerType==='touch'&&!padManual&&!padPref&&!ev.target.closest?.('[data-ui=pad]')){
    padPref=true;updateLayout()
   }
  },true)
@@ -769,7 +739,8 @@ function register(){
  screenEl.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-ui]')
   if(!b||stopped||waitForFight||ui.fullscreenHelp&&!b.closest('#fullscreenHelp'))return
-  b.blur();select(b.dataset.ui)
+  if(ev.detail||!b.closest('#front'))b.blur()
+  select(b.dataset.ui)
  })
 
 }
@@ -809,7 +780,8 @@ function advanceMatch(before){
 function frame(ms){
  if(stopped)return
  try{
-  if(ui.ranked&&game){
+  if(!game&&!ui.cup){stamp=0}
+  else if(ui.ranked&&game){
    // Competition runs on its own 60 Hz clock. A throttled paint loop on
    // a phone / embedded window must not hold up the other fighter.
    if(!document.hidden)render()
@@ -825,7 +797,10 @@ function boot(){
  setPadOpacity(padOpacity)
  by('cancelLoad').onclick=undoStart
  const showLobby=TideLaunch.apply(location,ui,roster)
- const requested=new URLSearchParams(location.search).get('moves')
+ if(showLobby)lobby.handle(ui.format)
+ const options=new URLSearchParams(location.search)
+ if(!showLobby&&!friends.invitation&&!options.has('league')&&!options.has('moves')&&options.get('select')==='1')lobby.handle('lobby:cpu')
+ const requested=options.get('moves')
  if(roster.includes(requested)&&!friends.invitation){bookOrigin='link';ui.guide=requested;ui.pause=ui.book=true
   const move=new URLSearchParams(location.search).get('show')
   if(move==='super'||roster.includes(move))ui.featured=move}

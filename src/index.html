@@ -18,9 +18,6 @@ body{margin:0;overflow:hidden;background:var(--bg);color:#fff6e0;font-family:'Ap
 html,body{width:100%;height:100%;overscroll-behavior:none}
 body,main{min-height:0}
 main>*{flex-shrink:0}
-#mobileOptions{height:62px;padding:15px 2% 2px;display:flex;gap:7px;width:91%;max-width:600px}
-#mobileOptions button{font:17px TideKR,sans-serif;flex:1;background:#171323;color:#fff2de;border:1px solid #938b94;transform:skew(-7deg)}
-#mobileOptions button[aria-pressed=true]{color:#ffdd73;border-color:var(--y);background:#423228}
 #screen{position:absolute;top:var(--screen-top,0px);left:var(--screen-left,0px);width:var(--screen-width,100%);height:100vh;height:var(--screen-height,100dvh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:radial-gradient(ellipse at 50% 35%,#30213a 0,#100d1d 55%,#070610 100%)}
 button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;touch-action:none;padding:0}
 button:focus-visible,button:focus-visible .hot{outline:3px solid var(--y);outline-offset:0}
@@ -63,14 +60,8 @@ canvas,#targets{width:100%;height:100%;position:absolute;inset:0;display:block}
  #brief{display:none}
 }
 
-#touchDraft{width:min(96%,540px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 0}
-#touchDraft button{border:1px solid var(--accent);border-left-width:4px;font:19px TideKR,sans-serif;text-align:right;position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 9px;height:clamp(39px,6.6dvh,54px);background:#181323}
-#touchDraft button:active{background:#3e3259}
-#touchDraft small{font:13px TideKR,sans-serif;color:var(--accent)}
-#touchDraft b{font-weight:400}
-#touchDraft b::after{content:" ›";color:var(--accent);font-weight:900}
 
-#mobileStart:active,#mobileOptions button:active,#bar button:active{filter:brightness(1.35);transform:translateY(2px)}
+#mobileStart:active,#bar button:active{filter:brightness(1.35);transform:translateY(2px)}
 /* The controls occupy their own space, outside the 16:9 playfield. */
 body{-webkit-touch-callout:none}
 #pad{
@@ -220,9 +211,6 @@ body.touching #bar{width:100%;justify-content:center}
 body.touching #bar nav{justify-content:center}
 body.touching #simple{display:none}
 #bar button{min-width:40px}
-#mobileOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 1% 0;height:auto}
-#mobileOptions button{min-height:38px;min-width:0;font-size:clamp(13px,3.15vw,17px)}
-#mobileOptions button[data-ui=cup]{grid-column:span 2}
 #tip{max-width:96%;word-break:keep-all;text-wrap:balance}
 body[data-theme="1"]{--y:#53f5ff}
 body[data-theme="2"]{--y:#fff1d6}
@@ -245,13 +233,9 @@ body.portrait.touching #screen,body.portrait.preview-pad #screen{padding-top:env
 body.portrait.dual #pad{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:100%;gap:5px;height:clamp(168px,39%,274px)}
 body.portrait.dual .deck+.deck{border:0;padding-left:0}
 body.portrait #tip{width:min(100%,620px);padding:7px 12px}
-body.portrait #mobileOptions{height:auto;width:min(96%,540px);margin-top:7px}
 body.portrait #mobileStart{margin:10px 0 3px;width:min(94%,540px);height:48px;transform:none;border-radius:8px}
 body.portrait.short #bar{height:38px}
 body.portrait.short #tip{display:none}
-body.portrait.short #touchDraft{gap:4px;margin-top:5px}
-body.portrait.short #touchDraft button{height:31px}
-body.portrait.short #mobileOptions button{min-height:31px}
 body.portrait.short #mobileStart{height:40px;margin-block:6px 2px;font-size:19px}
 #results{
  width:min(calc(100% - 20px),540px);margin:10px 0 0;padding:14px;
@@ -300,6 +284,9 @@ body.portrait.short #resultActions button{min-height:42px}
 #friendLobby[hidden],#friendLobby [hidden],#friendReconnect[hidden]{display:none}
 #friendCard{width:min(100%,500px);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#151126;border:1px solid #a08d72;border-top:4px solid var(--y);border-radius:9px;padding:clamp(13px,3vmin,25px);box-shadow:0 12px 42px #050411}
 #friendTitle{font:clamp(25px,5vw,36px)/1.15 TideKR,sans-serif;color:var(--y);margin:0 0 10px}
+#friendFormat{display:flex;gap:5px;margin:10px 0}
+#friendFormat button{flex:1}
+#friendLobby #friendFormat button[aria-pressed=true]{background:#ffd667;border-color:#ffefbb;color:#0c0a19}
 #friendStatus,#friendOpponent{font-size:15px;line-height:1.45;margin:7px 0;color:#f8efdf}
 #friendOpponent:empty{display:none}
 #friendTeam label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
@@ -315,11 +302,13 @@ body.portrait.short #resultActions button{min-height:42px}
 @MOVES@
 @WORLDCSS@
 @LANGCSS@
+@LOBBYCSS@
 </style>
 </head>
 <body><main id="screen">
 <section id="arena" aria-label="아이언 타이드 2D">
 <canvas id="fight" width="1280" height="720" aria-label="아이언 타이드 2D 대전"></canvas>
+@LOBBYHTML@
 <div id="targets" role="group" aria-label="게임 메뉴"></div>
 <div id="pad" role="group" hidden aria-label="터치 조작"></div>
 <div id="gameTools" hidden>
@@ -363,13 +352,6 @@ body.portrait.short #resultActions button{min-height:42px}
  <div class="actions"><button type="button" id="retryLoad" hidden>다시 시도</button><button type="button" id="cancelLoad" hidden>뒤로</button>@RESCUE@</div>
 </div>
 </section>
-<div id="touchDraft" hidden aria-label="선수 바꾸기">
-<button data-ui="cycle0"><small>1P</small><b></b></button>
-<button data-ui="cycle1"><small>상대</small><b></b></button>
-<button data-ui="partner0"><small>1P 동료</small><b></b></button>
-<button data-ui="partner1"><small>상대 동료</small><b></b></button>
-</div>
-<div id="mobileOptions" hidden aria-label="대전 종류"><button data-ui="single">일반</button><button data-ui="tag">태그</button><button data-ui="cup">8강 태그전</button><button data-ui="cpu">CPU 대전</button><button data-ui="local">2인 대전</button><button data-ui="training">연습</button><button data-ui="director">감독 모드</button><button data-ui="friends">친구 대전</button><button data-ui="world">세계 랭킹전  ·  자동 매칭</button><button type="button" data-ui="language" data-language>ENGLISH</button></div>
 <button id="mobileStart" data-ui="start" hidden>대전 시작</button>
 <section id="results" hidden aria-label="경기 결과">
  <strong id="resultWinner"></strong>
@@ -398,6 +380,7 @@ body.portrait.short #resultActions button{min-height:42px}
 <section id="friendLobby" hidden role="dialog" aria-modal="true" aria-labelledby="friendTitle">
  <div id="friendCard">
   <div class="languageLine"><h2 id="friendTitle" tabindex="-1">친구 대전</h2><button type="button" data-ui="language" data-language>ENGLISH</button></div>
+  <div id="friendFormat" role="group" aria-label="경기 형식"><button type="button" data-format="single">일반전</button><button type="button" data-format="tag">태그전</button></div>
   <p id="friendStatus" role="status"></p>
   <div id="friendLinkBox" hidden>
    <label for="friendLink">친구 초대 링크</label>

@@ -178,13 +178,6 @@ function Painter(ctx,images,atlas){
   }
   C.restore()
  }
- function logo(x,y,s){
-  C.save();C.translate(x,y);C.scale(s,s)
-  word('IRON TIDE',0,0,100,ivory,D,'left',4)
-  slash(371,-72,109,80,red,18)
-  word('2D',433,-5,86,ink,D,'center')
-  C.restore()
- }
  function portrait(id,x,y,w,h,dir=1,focus=0){
   let img=A[id+'Face']
   if(!img||!img.width){
@@ -3109,52 +3102,6 @@ function signature(id,t,scale=1){
   }
  }
 
- function draft(ui,ids,opp,prime){
-  const fmt=ui.format||'single',cup=fmt==='cup',tag=fmt==='tag'||cup,mode=ui.mode
-  const reserve=Tide.partners(...ids,ui.reserves)
-  const px=theme===1?'#060822f7':'#0d0a1bf4'
-  poly([347,158,933,158,974,631,306,631],px,theme===1?'#47f3eb9e':theme===2?'#efe6ccab':'#fae19677',2)
-  ;[['single',tr("일반전")],['tag',tr("태그전")],['cup',tr("태그 토너먼트")]].forEach(([id,name],j)=>box(id,364+j*186,173,179,51,name,fmt===id?yellow:ivory,fmt===id,24))
-  for(let j=0;j<2;j++){
-   const y=239+j*62,id=ids[j],c=cast[id],label=j?opp:'1P'
-   word(TideLang.en&&j&&mode==='training'?'CPU':label,377,y+34,label===tr("연습")?20:26,c.col,label===tr("연습")?K:D,'center')
-   roster.forEach((k,n)=>{
-    let x=407+65*n
-    const sel=k===id,over=click((j?'vs_':'')+k,x,y,61,49)
-    slash(x,y,58,49,sel||over?cast[k].lite:'#252236',4,sel?ivory:cast[k].col+'b8',sel?2:1.2)
-    if(sel)slash(x-1,y+46,59,4,c.col,1)
-    word(cast[k].name,x+31,y+33,21,sel||over?ink:ivory,K,'center',0,54)
-   })
-   if(tag){
-    let who=ui.mirror?id:reserve[j],e=cast[who],x=j?1006:20
-    const over=click('partner'+j,x,271,254,106)
-    C.save();C.translate(j?1280:0,0);C.scale(j?-1:1,1)
-    slash(22,271,244,106,over?'#241736':'#09081bf5',12, e.col,2)
-    C.save();path([38,274,133,274,124,374,25,374]);C.clip()
-    portrait(who,12,273,130,102,1,.37);C.restore();C.restore()
-    let tx=x+(j?70:182)
-    word(ui.mirror?'ECHO':TideLang.en?tr('변경'):e.name+'  변경',tx,302,20,e.col,ui.mirror?D:K,'center',0,116)
-    word(e.eng+'  ›',tx,347,37,ivory,D,'center',0,122)
-    word(Tide.recipe(id,who).name,x+129,257,25,ivory,K,'center',5,249)
-   }
-  }
-  if(tag){
-   box('swap',369,366,240,42,ui.mirror?tr("동료 태그"):tr("양쪽 파트너 교환"),ivory,false,21)
-   if(cup)word(tr("8팀  /  2인 1조 태그전"),764,395,21,yellow,K,'center')
-   else box('mirror',617,366,286,42,ui.mirror?tr("분신 태그  ON"):tr("분신 태그  OFF"),yellow,!!ui.mirror,21)
-  }else word(touch?tr("왼쪽 패드로 이동하고 오른쪽 버튼으로 공격하세요"):simple?tr("J  주먹    K  발차기    L  10연타    Y  원거리    I  필살기"):tr("근접 L 두 번은 10연타    ·    기력 100에서 I 필살기"),640,396,21,cast[ui.first].lite,K,'center',0,520)
-  if(!cup){
-   ;[['cpu',tr("CPU 대전")],['local',tr("2인 대전")],['training',tr("연습")],['friends',tr("친구 대전")]].forEach(([v,label],j)=>box(v,367+j*138,420,130,44,label,mode===v||v==='friends'?yellow:ivory,mode===v,21))
-  }else{
-   word(tr("8강부터 결승까지 · 매 경기 2라운드 선승"),573,452,20,ivory,K,'center',0,387)
-   box('friends',790,420,130,44,tr("친구 대전"),yellow,false,21)
-  }
-  if(mode==='cpu')box('level',367,473,548,40,tr("난이도    ")+[tr("쉬움"),tr("보통"),tr("어려움")][ui.level]+(tag?tr("      /      초상화를 눌러 동료 변경"):''),ivory,false,21)
-  else word(touch?(mode==='local'?tr("두 사람이 한 화면에서 터치로 대전합니다"):tr("연습  ·  거리와 상대 행동은 화면에서 바꿀 수 있습니다")):tag?(mode==='local'?tr("1P   Q      /      2P   숫자 0      ·      태그 공격"):tr("Q  태그    ·    C  거리 변경    ·    B  상대 행동")):mode==='local'?tr("키보드 하나로 두 명이 대전합니다"):tr("기력 무제한    ·    C로 연습 거리 변경"),640,502,21,ivory,K,'center',0,550)
-  if(tag&&ui.first==='mira'&&!cup&&simple)word(touch?tr("미라   앞 + 발차기  4연각    뒤 + 발차기  회전 뒤차기    앞 + 강펀치  파워 펀치"):tr("미라    앞 + K  4연각     뒤 + K  회전 뒤차기     앞 + M  파워 펀치"),640,541,20,cast.mira.lite,K,'center',1,553)
-  else if(tag)word(touch?(simple?tr("근접 10연타 중 태그를 눌러 합동기를 쓰세요"):tr("근접 연속기 두 번  ·  태그가 빛날 때 누르면 합동기")):(simple?'L':tr("L 두 번"))+tr("  10연타 명중 중  Q      /      공중 연계  +  합동 필살기"),640,542,21,yellow,K,'center',1,560)
-  box('start',365,tag?553:534,550,tag?58:71,cup?tr("8강 대진표 보기"):mode==='training'?tr("연습 시작"):tag?tr("태그 대전 시작"):tr("대전 시작"),yellow,true,33)
- }
  function bracket(ui){
   const cup=ui.cup,done=cup.done,active=done?6:cup.index
   const accent=theme===1?'#4feaea':theme===2?'#ffdfae':yellow
@@ -3360,46 +3307,6 @@ function signature(id,t,scale=1){
    }
   }
  }
- function lobby(ui){
-  let t=ui.t,mode=ui.mode,ids=[ui.first,ui.second],opp=mode==='local'?'2P':mode==='training'?tr("연습"):'CPU'
-  stage(t,0,.16)
-  solid(0,0,W,H,grad(0,0,0,H,'#0a0620ba','#140c1812','#09091ae9'))
-  const prime=theme===1?az:theme===2?paper:yellow
-  for(let i=0;i<2;i++){
-   let id=ids[i],c=cast[id]
-   let x=i?1280:0,d=i?-1:1
-   C.save();C.translate(x,0);C.scale(d,1)
-   const edge=theme===2?paper:theme===1?i?pink:az:c.col
-   if(theme===1){C.shadowColor=edge;C.shadowBlur=32}
-   poly([-12,0,384,0,294,649,-12,649],edge)
-   C.shadowBlur=0
-   C.save();path([-12,0,374,0,284,649,-12,649]);C.clip()
-   portrait(id,-63-4*Math.cos(t*.015+i),-5,466,675,1,.397)
-   solid(0,0,480,650,grad(0,140,0,650,'#08061100','#120f1c11','#140e1cdb','#0b0917'))
-   for(let j=0;j<7;j++)poly([0,634-j*10,0,641-j*10,169,599-j*10],c.col+'43')
-   if(theme===2)brush(0,470,320,136,'#151313da')
-   C.restore()
-   for(let j=0;j<3;j++)slash(304+11*j,552,6,69,edge,-9)
-   C.restore()
-   const tx=i?1253:27,alignment=i?'right':'left'
-   word(c.eng,tx,555,119,ivory,D,alignment,6,260)
-   word(TideLang.en?tr(c.style):c.name+'  /  '+c.style,tx,605,26,c.lite,K,alignment,5,264)
-   const label=i?opp:'1P'
-   slash(i?1156:28,395,87,49,edge,10,ink,3)
-   word(TideLang.en&&i&&mode==='training'?'CPU':label,i?1204:76,433,label===tr("연습")?26:38,ink,label===tr("연습")?K:D,'center')
-  }
-  logo(419,102,.88)
-  word(tr("1P   홈 무대     /     ")+tr(courts[home]),640,142,23,cast[home].lite,K,'center',4)
-  draft(ui,ids,opp,prime)
-  solid(0,649,W,71,'#0b0918f7')
-  word('V.4.4',26,696,27,prime)
-  box('world',111,658,159,51,tr("세계 랭킹전"),theme===1?az:yellow,true,22)
-  box('director',285,661,176,45,tr("감독 모드"),prime,false,21)
-  box('easy',475,661,213,45,simple?tr("간편 조작  /  변경"):tr("기존 조작  /  변경"),ivory,false,21)
-  box('settings',702,661,199,45,touch?tr("설정"):tr("설정    ESC"),ivory,false,21)
-  box('mute',915,661,140,45,ui.muted?tr("소리 켜기"):tr("소리 끄기"),ivory,false,20)
-  box('language',1069,658,185,51,TideLang.label,az,false,23)
- }
  function settings(ui,g){
   solid(0,0,W,H,'#060412db')
   const pale=theme===1?az:theme===2?paper:yellow
@@ -3456,7 +3363,7 @@ function signature(id,t,scale=1){
   wideScale=ui.wideScale||1;menuInset=ui.menuInset||0;hudInset=ui.hudInset||0
   buttons=[];quiet=!!ui.quiet;weaker=!!ui.reduced;theme=ui.theme||0;pressed=ui.pressed||'';time=ui.t
   C.save();C.scale(C.canvas.width/W,C.canvas.height/frameHeight)
-  if(!g){if(ui.cup){stage(time,0,.15);bracket(ui)}else lobby(ui)}
+  if(!g){stage(time,0,.15);if(ui.cup)bracket(ui)}
   else{
    battle(g)
    if(ui.director&&g.phase!=='result'&&!g.cut){

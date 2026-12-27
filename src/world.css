@@ -1,4 +1,3 @@
-#mobileOptions button[data-ui=world]{grid-column:span 3;background:linear-gradient(110deg,#ffe991,#ffc043);border:none;color:#180e24;letter-spacing:.02em}
 #world,#world *{touch-action:pan-y}
 #world{--acid:#62fff0;--gold:#ffcf57;--fg:#fff7eb;--muted:#c0bacc;--panel:#171327;--hl:#fa61cd;--dim:#771760;--bg:transparent;margin:0;inset:0;position:fixed;width:100%;height:100%;max-width:100%;max-height:100%;border:none;padding:max(env(safe-area-inset-top),12px) max(env(safe-area-inset-right),18px) max(env(safe-area-inset-bottom),12px) max(env(safe-area-inset-left),18px);background:radial-gradient(ellipse at 15% 54%,#352344aa,transparent 66%),linear-gradient(#0a0815df,#0c0916f5),var(--bg) center/cover;color:var(--fg);overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.42;word-break:keep-all;color-scheme:dark}
 #world[open]{display:flex;flex-direction:column}

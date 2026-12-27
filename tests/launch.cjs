@@ -34,3 +34,26 @@ const bad={first:'mira',second:'kai'}
 assert(!L.apply(new URL(home+'/?friends=invalid&lead=unknown&mates=wrong'),bad,Tide.fighters))
 assert.deepEqual(bad,{first:'mira',second:'kai'})
 console.log('GitHub Pages and online lobby handoff passed for',checks,'language, fighter and format combinations.')
+// All four seats share the same roster. A trade must update the eventual
+// match, leave uninvolved fighters in place and never duplicate a fighter.
+const lineup=new Function('Tide',fs.readFileSync('src/lobby.js','utf8')+';return Lineup')(Tide)
+let lineupChecks=0
+for(const seat of [0,1,2,3])for(const id of Tide.fighters){
+ const ui={first:'mira',second:'kai',reserves:['sora','ryu'],mirror:false}
+ const original=lineup.team(ui),expected=original.slice(),other=original.indexOf(id)
+ expected[seat]=id
+ if(other>=0)expected[other]=original[seat]
+ lineup.assign(ui,seat,id)
+ assert.deepEqual(lineup.team(ui),expected)
+ const match=new Tide.Fight({mode:'cpu',tag:true,first:ui.first,second:ui.second,partners:ui.reserves,seed:19})
+ assert.deepEqual(match.f.map(f=>f.id),expected.slice(0,2))
+ assert.deepEqual(match.pair,expected.slice(2))
+ for(const step of [-1,1]){
+  const before=lineup.team(ui)[seat]
+  lineup.next(ui,seat,step)
+  assert.notEqual(lineup.team(ui)[seat],before)
+  assert.equal(new Set(lineup.team(ui)).size,4)
+ }
+ lineupChecks++
+}
+console.log('Shared roster passed for',lineupChecks,'slot and fighter combinations, including active/partner trades.')

@@ -18,6 +18,8 @@ const friends={
  refresh(){
   const duel=this.duel,room=this.room
   if(!this.available)by('friendWeb').href=TideLaunch.destination('friends',ui,TideLang.en?'en':'ko',this.invitation)
+  by('friendFormat').hidden=!!room||this.opening
+  for(const b of by('friendFormat').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.format===ui.format))
   by('friendCreate').hidden=!!room||!this.available
   by('friendCreate').disabled=this.opening
   by('friendExit').textContent=room?tr("방 나가기"):tr("닫기")
@@ -134,6 +136,12 @@ const friends={
    const el=by(id)
    for(const f of roster){const option=document.createElement('option');option.value=f;option.textContent=names[f];el.append(option)}
    el.onchange=()=>this.choose()
+  }
+  for(const b of by('friendFormat').querySelectorAll('button'))b.onclick=()=>{
+   if(this.room||this.opening)return
+   ui.format=b.dataset.format
+   lobby.handle(ui.format)
+   this.refresh()
   }
   by('friendReady').onclick=()=>{setupAudio();this.duel?.ready();this.refresh()}
   by('friendCreate').onclick=()=>this.open()
